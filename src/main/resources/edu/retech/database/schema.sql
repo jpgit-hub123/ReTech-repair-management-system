@@ -69,6 +69,7 @@ create table repair_parts (
 	FOREIGN KEY (part_id) REFERENCES spare_parts(part_id)
 );
 
+.
 CREATE TABLE invoices (
     invoice_id INT PRIMARY KEY AUTO_INCREMENT,
     repair_id INT NOT NULL UNIQUE,
