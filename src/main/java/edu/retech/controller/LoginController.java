@@ -93,4 +93,22 @@ public class LoginController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    public void handleJoinNow(ActionEvent event) {
+        try {
+
+            Parent root = FXMLLoader.load(
+                    Objects.requireNonNull(getClass().getResource("/edu/retech/view/UserRegistration.fxml"))
+            );
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setWidth(1200);
+            stage.setHeight(750);
+            stage.setScene(new Scene(root));
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }

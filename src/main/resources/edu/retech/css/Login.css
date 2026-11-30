@@ -32,7 +32,7 @@
 .image-overlay {
     -fx-background-color: rgba(3, 20, 43, 0.76);
 
-    -fx-background-radius: 25 0 0 25;
+    /*-fx-background-radius: 25 0 0 25;*/
 }
 
 .welcome-content {
@@ -103,14 +103,10 @@
 .input-field {
     -fx-font-family: "Poppins";
     -fx-font-size: 12px;
-
     -fx-padding: 13;
-
     -fx-background-color: #F8FAFC;
-
     -fx-border-color: #DCE3EC;
     -fx-border-width: 1;
-
     -fx-border-radius: 7;
     -fx-background-radius: 7;
 }
@@ -159,12 +155,9 @@
 
 .back-button {
     -fx-background-color: transparent;
-
     -fx-text-fill: #2563EB;
-
     -fx-font-family: "Poppins";
     -fx-font-size: 11px;
-
     -fx-cursor: hand;
 }
 

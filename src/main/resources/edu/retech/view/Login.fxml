@@ -126,7 +126,8 @@
                     styleClass="login-button"/>
 
             <!-- Join now -->
-            <Hyperlink text="Don't have an account? Join now"
+            <Hyperlink  onAction="#handleJoinNow"
+                        text="Don't have an account? Sign Up"
                         styleClass="back-button"/>
 
             <!-- Error Message -->

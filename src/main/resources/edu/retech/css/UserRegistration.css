@@ -1,0 +1,175 @@
+.root {
+    -fx-font-family: "Poppins";
+    -fx-background-color: linear-gradient(
+          to bottom right,
+          #07519A,
+          #03172D
+    );
+    -fx-padding: 35;
+}
+
+.registration-card {
+    -fx-background-color: white;
+    -fx-background-radius: 25;
+    -fx-effect: dropshadow(
+          three-pass-box,
+          rgba(0, 0, 0, 0.35),
+          30,
+          0,
+          0,
+          10
+    );
+}
+
+.visual-panel {
+    -fx-background-image: url("../images/welcome_bg.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+}
+
+.image-overlay {
+    -fx-background-color: rgba(3, 20, 43, 0.76);
+}
+
+.branding-content {
+    -fx-padding: 35px;
+}
+
+.branding-title {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #38BDF8;
+}
+
+.branding-subtitle {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.branding-description {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 14px;
+    -fx-text-fill: #DCE7F5;
+}
+
+.form-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 35px 40px 35px 40px;
+    -fx-background-radius: 0 25 25 0;
+}
+
+.form-logo {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2563EB;
+}
+
+.logo-subtitle {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748B;
+}
+
+.form-heading {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.form-description {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 11px;
+    -fx-text-fill: #94A3B8;
+}
+
+.field-label {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.input-field {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 12px;
+    -fx-padding: 9;
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #DCE3EC;
+    -fx-border-width: 1;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+}
+
+.input-field:focused {
+    -fx-background-color: white;
+    -fx-border-color: #2563EB;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(37, 99, 235, 0.12),
+        6,
+        0,
+        0,
+        0
+    );
+}
+
+.check-box {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748B;
+}
+
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #94A3B8;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #0759B5;
+    -fx-border-color: #0759B5;
+}
+
+.login-button {
+    -fx-background-color: #0759B5;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7px;
+    -fx-padding: 13px;
+    -fx-cursor: hand;
+}
+
+.login-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.login-button:pressed {
+    -fx-background-color: #1E40AF;
+}
+
+.back-button {
+    -fx-border-color: transparent;
+    -fx-underline: false;
+    -fx-text-fill: #2563EB;
+    -fx-font-family: "Poppins";
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+
+.back-button:hover {
+    -fx-text-fill: #1D4ED8;
+    -fx-underline: true;
+}
