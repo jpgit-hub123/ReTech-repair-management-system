@@ -17,9 +17,7 @@ public class Main extends Application {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/edu/retech/view/Welcome.fxml")
         );
-
         Scene scene = new Scene(loader.load());
-
         stage.setTitle("ReTech - Electronic Device Repair Management");
         stage.setScene(scene);
         stage.setWidth(1000);
