@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="edu.retech.controller.LoginController"
+           stylesheets="@../css/Login.css"
+           styleClass="login-root">
+
+    <!-- Main Login Card -->
+    <HBox maxWidth="1100"
+          maxHeight="580"
+          prefWidth="1100"
+          prefHeight="580"
+          styleClass="login-card">
+
+        <!-- LEFT PANEL -->
+        <StackPane prefWidth="680"
+                   minWidth="0"
+                   styleClass="visual-panel">
+
+            <!-- Dark overlay -->
+            <Region styleClass="image-overlay"/>
+
+            <!-- Welcome Content -->
+            <VBox alignment="BOTTOM_LEFT"
+                  spacing="12"
+                  styleClass="welcome-content">
+
+                <Label text="ReTech"
+                       styleClass="brand-name"/>
+
+                <Label text="Repair. Restore. Reconnect."
+                       styleClass="welcome-heading"/>
+
+                <Label text="Professional device repair management, made simple."
+                       wrapText="true"
+                       maxWidth="480"
+                       styleClass="welcome-description"/>
+
+            </VBox>
+
+        </StackPane>
+
+
+        <!-- RIGHT PANEL -->
+        <VBox alignment="CENTER"
+              spacing="22"
+              prefWidth="420"
+              minWidth="360"
+              styleClass="form-panel">
+
+            <!-- Branding -->
+            <VBox spacing="5">
+                <Label text="ReTech"
+                       styleClass="form-logo"/>
+
+                <Label text="DEVICE REPAIR MANAGEMENT"
+                       styleClass="logo-subtitle"/>
+            </VBox>
+
+
+            <!-- Heading -->
+            <VBox spacing="7">
+                <Label text="Sign In"
+                       styleClass="form-heading"/>
+
+                <Label text="Enter your credentials to access your account."
+                       wrapText="true"
+                       styleClass="form-description"/>
+            </VBox>
+
+            <!-- Username -->
+            <VBox spacing="9">
+                <Label text="Username"
+                       styleClass="field-label"/>
+
+                <TextField fx:id="usernameField"
+                           promptText="Enter your username"
+                           styleClass="input-field"/>
+            </VBox>
+
+
+            <!-- Password -->
+            <VBox spacing="9">
+                <Label text="Password"
+                       styleClass="field-label"/>
+
+                <StackPane>
+
+                    <PasswordField fx:id="passwordField"
+                                   promptText="Enter your password"
+                                   styleClass="input-field"/>
+
+                    <TextField fx:id="visiblePasswordField"
+                               promptText="Enter your password"
+                               visible="false"
+                               managed="false"
+                               styleClass="input-field"/>
+
+                </StackPane>
+
+            </VBox>
+
+
+            <!-- Remember Me -->
+            <HBox alignment="CENTER_LEFT"
+                  spacing="125">
+                <CheckBox fx:id="showPasswordCheckBox"
+                          text="Show Password"
+                          onAction="#handleShowPassword"
+                          styleClass="check-box"/>
+
+                <CheckBox fx:id="rememberMeCheckBox"
+                          text="Remember Me"
+                          styleClass="check-box"/>
+
+            </HBox>
+
+            <!-- Login Button -->
+            <Button text="SIGN IN"
+                    onAction="#handleLogin"
+                    maxWidth="Infinity"
+                    styleClass="login-button"/>
+
+            <!-- Join now -->
+            <Hyperlink text="Don't have an account? Join now"
+                        styleClass="back-button"/>
+
+            <!-- Error Message -->
+            <Label fx:id="messageLabel"
+                   wrapText="true"
+                   styleClass="error-message"/>
+
+
+            <!-- Back Button -->
+            <Button text="← Back to Welcome"
+                    onAction="#handleBackToWelcome"
+                    styleClass="back-button"/>
+
+        </VBox>
+
+    </HBox>
+
+</StackPane>

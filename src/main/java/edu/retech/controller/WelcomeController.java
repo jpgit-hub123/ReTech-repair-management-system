@@ -22,8 +22,6 @@ public class WelcomeController {
                     Objects.requireNonNull(getClass().getResource("/edu/retech/view/Login.fxml"))
             );
 
-            final Object source = event.getSource();
-
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setWidth(1200);
             stage.setHeight(750);
