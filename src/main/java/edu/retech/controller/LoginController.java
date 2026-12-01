@@ -1,5 +1,9 @@
 package edu.retech.controller;
 
+import edu.retech.model.dto.AuthenticationResultDTO;
+import edu.retech.model.dto.LoginDTO;
+import edu.retech.service.UserService;
+import edu.retech.service.impl.UserServiceImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -32,6 +36,8 @@ public class LoginController {
     @FXML
     private Label messageLabel;
 
+    @FXML
+    private final UserService userService = new UserServiceImpl();
 
     @FXML
     private void handleShowPassword(ActionEvent event) {
@@ -63,7 +69,6 @@ public class LoginController {
     private void handleLogin(ActionEvent event) {
 
         String username = usernameField.getText().trim();
-
         String password = showPasswordCheckBox.isSelected() ? visiblePasswordField.getText() : passwordField.getText();
 
         if (username.isEmpty() || password.isEmpty()) {
@@ -71,9 +76,9 @@ public class LoginController {
             return;
         }
 
-        messageLabel.setText("Login functionality will be implemented soon.");
-    }
+        final AuthenticationResultDTO authenticate = userService.authenticate(new LoginDTO(username, password));
 
+    }
 
     @FXML
     private void handleBackToWelcome(ActionEvent event) {
