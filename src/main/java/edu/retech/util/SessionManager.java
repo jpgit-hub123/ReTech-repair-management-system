@@ -1,0 +1,24 @@
+package edu.retech.util;
+
+import edu.retech.model.dto.UserDTO;
+
+public class SessionManager {
+
+    private static UserDTO currentUser;
+
+    public static void setCurrentUser(UserDTO user) {
+        currentUser = user;
+    }
+
+    public static UserDTO getCurrentUser() {
+        return currentUser;
+    }
+
+    public static boolean isLoggedIn() {
+        return currentUser != null;
+    }
+
+    public static void clearSession() {
+        currentUser = null;
+    }
+}

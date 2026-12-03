@@ -5,17 +5,17 @@ import edu.retech.enums.RoleName;
 public class UserCreateDTO {
 
     private String fullName;
+    private RoleName roleName;
     private String username;
     private String email;
     private String password;
-    private RoleName roleName;
 
     public UserCreateDTO() {
     }
 
-    public UserCreateDTO(String username, String fullName, String email, String password, RoleName roleName) {
-        this.username = username;
+    public UserCreateDTO(String fullName, String username, String email, String password, RoleName roleName) {
         this.fullName = fullName;
+        this.username = username;
         this.email = email;
         this.password = password;
         this.roleName = roleName;

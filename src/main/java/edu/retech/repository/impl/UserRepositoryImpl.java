@@ -4,10 +4,7 @@ import edu.retech.db.DBConnection;
 import edu.retech.model.User;
 import edu.retech.repository.UserRepository;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.Optional;
 
 public class UserRepositoryImpl implements UserRepository {
@@ -47,5 +44,65 @@ public class UserRepositoryImpl implements UserRepository {
             throw new RuntimeException("Error finding user by username", e);
         }
         return Optional.empty();
+    }
+
+    @Override
+    public boolean existsByUsernameOrEmail(String username, String email) {
+
+        String sqlQuery = "SELECT COUNT(*) FROM users WHERE username = ? OR email = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sqlQuery)) {
+
+            statement.setString(1, username);
+            statement.setString(2, email);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (resultSet.next()) {
+                    return resultSet.getInt(1) > 0;
+                }
+
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error checking existing username or email", e);
+        }
+        return false;
+    }
+
+    @Override
+    public int save(User user) {
+
+        String sqlQuery = "INSERT INTO users (role_id, full_name, username, email, password_hash) VALUES " +
+                "(?, ?, ?, ?, ?)";
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sqlQuery, Statement.RETURN_GENERATED_KEYS)) {
+
+            statement.setInt(1, user.getRoleId());
+            statement.setString(2, user.getFullName());
+            statement.setString(3, user.getUsername());
+            statement.setString(4, user.getEmail());
+            statement.setString(5, user.getPasswordHash());
+
+            int affectedRows = statement.executeUpdate();
+
+            if (affectedRows != 1) {
+                return -1;
+            }
+
+            try (ResultSet resultSet = statement.getGeneratedKeys()) {
+
+                if (resultSet.next()) {
+                    return resultSet.getInt(1);
+                }
+            }
+
+            return -1;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Database error occurred while saving user.", e);
+        }
     }
 }

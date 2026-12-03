@@ -8,10 +8,14 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.io.IOException;
 import java.util.Objects;
 
 public class WelcomeController {
+
+    private static final Logger logger = Logger.getLogger(WelcomeController.class.getName());
 
     @FXML
     private void handleGetStarted(ActionEvent event) {
@@ -28,7 +32,7 @@ public class WelcomeController {
             stage.setScene(new Scene(root));
 
         } catch (IOException e) {
-            e.printStackTrace();
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }
     }
 }

@@ -1,6 +1,7 @@
 package edu.retech.service.impl;
 
 import edu.retech.enums.AuthenticationStatus;
+import edu.retech.enums.RoleName;
 import edu.retech.mapper.UserViewMapper;
 import edu.retech.model.Role;
 import edu.retech.model.User;
@@ -14,6 +15,7 @@ import edu.retech.repository.impl.RoleRepositoryImpl;
 import edu.retech.repository.impl.UserRepositoryImpl;
 import edu.retech.service.UserService;
 import edu.retech.util.PasswordUtil;
+import edu.retech.util.SessionManager;
 
 import java.util.Optional;
 
@@ -24,14 +26,53 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public boolean createUser(UserCreateDTO userCreateDTO) {
-        return false;
+        if (userCreateDTO == null) {
+            return false;
+        }
+        final UserDTO currentUser = SessionManager.getCurrentUser();
+        if (currentUser == null) {
+            return false;
+        }
+        if (currentUser.getRoleName() == null || currentUser.getRoleName() != RoleName.ADMIN) {
+            return false;
+        }
+        if (userCreateDTO.getFullName() == null || userCreateDTO.getUsername() == null || userCreateDTO.getEmail()  == null
+                || userCreateDTO.getPassword() == null || userCreateDTO.getRoleName() == null) {
+            return false;
+        }
+        String fullName = userCreateDTO.getFullName().trim();
+        String username = userCreateDTO.getUsername().trim();
+        String email = userCreateDTO.getEmail().trim();
+        String password = userCreateDTO.getPassword();
+        RoleName roleName = userCreateDTO.getRoleName();
+        if (fullName.isBlank() || username.isBlank() || email.isBlank() || password.isBlank()) {
+            return false;
+        }
+        if (!fullName.matches("^[A-Za-z ]+$") || !username.matches("^[A-Za-z0-9_]{4,30}$") ||
+            !email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$") || !password.matches(
+                    "^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$"
+        )) {
+            return false;
+        }
+        if (userRepository.existsByUsernameOrEmail(username, email)) {
+            return false;
+        }
+        final Optional<Role> role = roleRepository.findByRoleName(roleName);
+        if (role.isEmpty()) {
+            return false;
+        }
+        userCreateDTO.setFullName(fullName);
+        userCreateDTO.setUsername(username);
+        userCreateDTO.setEmail(email);
+        userCreateDTO.setPassword(PasswordUtil.hashPassword(password));
+        int userId = userRepository.save(UserViewMapper.toUser(userCreateDTO, role.get()));
+        return userId > 0;
     }
 
     @Override
     public AuthenticationResultDTO authenticate(LoginDTO loginDTO) {
         final Optional<User> user = userRepository.findByUsername(loginDTO.getUsername());
         if (user.isEmpty()) {
-            System.out.println("Invalid Username or Password!");
             return new AuthenticationResultDTO(
                     AuthenticationStatus.USER_NOT_FOUND,
                     "Invalid Username or Password!"
@@ -39,14 +80,12 @@ public class UserServiceImpl implements UserService {
         }
         final User foundUser = user.get();
         if (!foundUser.getActive()) {
-            System.out.println("Your account is inactive! Please contact the administrator.");
             return new AuthenticationResultDTO(
                     AuthenticationStatus.ACCOUNT_INACTIVE,
                     "Your account is inactive! Please contact the administrator."
             );
         }
         if (!PasswordUtil.verifyPassword(loginDTO.getPassword(), foundUser.getPasswordHash())) {
-            System.out.println("Invalid Username or Password!");
             return new AuthenticationResultDTO(
                     AuthenticationStatus.INVALID_PASSWORD,
                     "Invalid Username or Password!"
@@ -56,8 +95,6 @@ public class UserServiceImpl implements UserService {
         if (role.isEmpty()) {
             throw new IllegalStateException("Role not found for user ID: " + foundUser.getUserId());
         }
-        System.out.println("Authentication successful!");
-        System.out.println("Role name: -" + role.get().getRoleName());
         return new AuthenticationResultDTO(
                 AuthenticationStatus.SUCCESS,
                 "Authentication successful!",

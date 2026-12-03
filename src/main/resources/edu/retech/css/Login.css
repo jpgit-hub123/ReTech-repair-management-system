@@ -123,6 +123,22 @@
     -fx-text-fill: #64748B;
 }
 
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #94A3B8;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #0759B5;
+    -fx-border-color: #0759B5;
+}
+
 .login-button {
     -fx-background-color: #0759B5;
 

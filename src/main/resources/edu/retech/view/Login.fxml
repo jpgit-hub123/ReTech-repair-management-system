@@ -125,11 +125,6 @@
                     maxWidth="Infinity"
                     styleClass="login-button"/>
 
-            <!-- Join now -->
-            <Hyperlink  onAction="#handleJoinNow"
-                        text="Don't have an account? Sign Up"
-                        styleClass="back-button"/>
-
             <!-- Error Message -->
             <Label fx:id="messageLabel"
                    wrapText="true"

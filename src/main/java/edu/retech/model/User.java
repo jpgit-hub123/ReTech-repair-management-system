@@ -16,13 +16,12 @@ public class User {
     public User() {
     }
 
-    public User(int roleId, String fullName, String username, String email, String passwordHash, boolean active) {
+    public User(int roleId, String fullName, String username, String email, String passwordHash) {
         this.roleId = roleId;
         this.fullName = fullName;
         this.username = username;
         this.email = email;
         this.passwordHash = passwordHash;
-        this.active = active;
     }
     public User(int userId, int roleId, String fullName, String username, String email, String passwordHash,
                 boolean active, LocalDateTime createdAt) {

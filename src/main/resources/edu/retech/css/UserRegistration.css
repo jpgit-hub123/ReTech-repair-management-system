@@ -63,28 +63,28 @@
 
 .form-logo {
     -fx-font-family: "Poppins";
-    -fx-font-size: 32px;
+    -fx-font-size: 30px;
     -fx-font-weight: bold;
     -fx-text-fill: #2563EB;
 }
 
 .logo-subtitle {
     -fx-font-family: "Poppins";
-    -fx-font-size: 9px;
+    -fx-font-size: 8px;
     -fx-font-weight: bold;
     -fx-text-fill: #64748B;
 }
 
 .form-heading {
     -fx-font-family: "Poppins";
-    -fx-font-size: 27px;
+    -fx-font-size: 25px;
     -fx-font-weight: bold;
     -fx-text-fill: #0F172A;
 }
 
 .form-description {
     -fx-font-family: "Poppins";
-    -fx-font-size: 11px;
+    -fx-font-size: 10px;
     -fx-text-fill: #94A3B8;
 }
 
@@ -98,7 +98,7 @@
 .input-field {
     -fx-font-family: "Poppins";
     -fx-font-size: 12px;
-    -fx-padding: 9;
+    -fx-padding: 7;
     -fx-background-color: #F8FAFC;
     -fx-border-color: #DCE3EC;
     -fx-border-width: 1;
@@ -140,6 +140,12 @@
 .check-box:selected .box {
     -fx-background-color: #0759B5;
     -fx-border-color: #0759B5;
+}
+
+.message-label {
+    -fx-font-family: "Poppins";
+    -fx-font-size: 11px;
+    -fx-text-fill: #DC2626;
 }
 
 .login-button {

@@ -3,7 +3,6 @@ package edu.retech.repository.impl;
 import edu.retech.db.DBConnection;
 import edu.retech.enums.RoleName;
 import edu.retech.model.Role;
-import edu.retech.model.User;
 import edu.retech.repository.RoleRepository;
 
 import java.sql.Connection;
@@ -39,6 +38,35 @@ public class RoleRepositoryImpl implements RoleRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException("Error finding Role by roleId", e);
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<Role> findByRoleName(RoleName roleName) {
+
+        String sqlQuery = "SELECT * FROM roles WHERE role_name = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sqlQuery)) {
+
+            statement.setString(1,roleName.toString());
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (resultSet.next()) {
+                    return Optional.of(
+                            new Role(
+                                    resultSet.getInt("role_id"),
+                                    RoleName.valueOf(resultSet.getString("role_name")),
+                                    resultSet.getString("description")
+                            )
+                    );
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error finding Role by roleName", e);
         }
         return Optional.empty();
     }
