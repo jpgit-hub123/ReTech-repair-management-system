@@ -56,6 +56,9 @@ public class DashboardController {
     public Button addCustomerButton;
 
     @FXML
+    public Button allRepairsButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -115,6 +118,7 @@ public class DashboardController {
         dashboardButton.getStyleClass().remove("menu-button-active");
         allCustomersButton.getStyleClass().remove("submenu-button-active");
         addCustomerButton.getStyleClass().remove("submenu-button-active");
+        allRepairsButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
             dashboardButton.getStyleClass().add("menu-button-active");
@@ -122,6 +126,8 @@ public class DashboardController {
             allCustomersButton.getStyleClass().add("submenu-button-active");
         } else if (selectedButton == addCustomerButton) {
             addCustomerButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == allRepairsButton) {
+            allRepairsButton.getStyleClass().add("submenu-button-active");
         }
     }
 
@@ -207,6 +213,27 @@ public class DashboardController {
             );
             pageContent.getChildren().setAll(page);
             setActiveMenuItem(addCustomerButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    @FXML
+    public void openAllRepairs() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/AllRepairs.fxml"
+                    )
+            );
+            Parent page = loader.load();
+            page.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/AllRepairs.css"
+                    )).toExternalForm()
+            );
+            pageContent.getChildren().setAll(page);
+            setActiveMenuItem(allRepairsButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.retech.controller.AllRepairsController"
+            styleClass="repairs-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="repairs-scroll">
+
+            <VBox styleClass="repairs-content"
+                  spacing="22">
+
+                <VBox spacing="12">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Repairs"
+                               styleClass="breadcrumb-current"/>
+
+                    </HBox>
+
+                    <VBox spacing="6">
+
+                        <Label text="Repair Management"
+                               styleClass="page-title"/>
+
+                        <Label text="Track and manage all repair requests in your service center."
+                               styleClass="page-subtitle"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <GridPane hgap="15" vgap="15"
+                          styleClass="summary-grid">
+
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                    </columnConstraints>
+
+                    <VBox GridPane.columnIndex="0"
+                          styleClass="summary-card">
+
+                        <Label text="TOTAL REPAIRS"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="totalRepairsLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="1"
+                          styleClass="summary-card">
+
+                        <Label text="RECEIVED"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="receivedRepairsLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="2"
+                          styleClass="summary-card">
+
+                        <Label text="IN PROGRESS"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="inProgressRepairsLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="3"
+                          styleClass="summary-card">
+
+                        <Label text="READY FOR COLLECTION"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="readyRepairsLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                </GridPane>
+
+                <VBox styleClass="repairs-section"
+                      spacing="18">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="12">
+
+                        <VBox spacing="5">
+
+                            <Label text="All Repair Requests"
+                                   styleClass="section-title"/>
+
+                            <Label text="View and manage all registered repairs."
+                                   styleClass="section-subtitle"/>
+
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="+  New Repair"
+                                fx:id="newRepairButton"
+                                styleClass="primary-button"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12"
+                          styleClass="filter-container">
+
+                        <TextField fx:id="searchField"
+                                   promptText="Search repair ID, customer or device..."
+                                   styleClass="search-field"
+                                   HBox.hgrow="ALWAYS"/>
+
+                        <ComboBox fx:id="statusFilterComboBox"
+                                  prefWidth="165"
+                                  promptText="All Status"
+                                  styleClass="filter-combo"/>
+
+                        <Button text="Clear Filters"
+                                fx:id="clearFiltersButton"
+                                styleClass="secondary-button"/>
+
+                    </HBox>
+
+                    <TableView fx:id="repairsTable"
+                               styleClass="repairs-table"
+                               prefHeight="420">
+
+                        <columns>
+
+                            <TableColumn fx:id="repairIdColumn"
+                                         text="Repair ID"
+                                         prefWidth="100"/>
+
+                            <TableColumn fx:id="customerColumn"
+                                         text="Customer"
+                                         prefWidth="150"/>
+
+                            <TableColumn fx:id="deviceColumn"
+                                         text="Device"
+                                         prefWidth="125"/>
+
+                            <TableColumn fx:id="modelColumn"
+                                         text="Model"
+                                         prefWidth="120"/>
+
+                            <TableColumn fx:id="technicianColumn"
+                                         text="Technician"
+                                         prefWidth="130"/>
+
+                            <TableColumn fx:id="receivedDateColumn"
+                                         text="Received Date"
+                                         prefWidth="125"/>
+
+                            <TableColumn fx:id="expectedDateColumn"
+                                         text="Expected Date"
+                                         prefWidth="125"/>
+
+                            <TableColumn fx:id="statusColumn"
+                                         text="Status"
+                                         prefWidth="145"/>
+
+                            <TableColumn fx:id="actionsColumn"
+                                         text="Actions"
+                                         prefWidth="100"/>
+
+                        </columns>
+
+                        <placeholder>
+                            <Label text="No repair requests found."
+                                   styleClass="table-placeholder"/>
+                        </placeholder>
+
+                    </TableView>
+
+                    <HBox alignment="CENTER_RIGHT"
+                          spacing="15"
+                          styleClass="pagination-container">
+
+                        <Label text="Showing"
+                               styleClass="pagination-text"/>
+
+                        <Label fx:id="showingCountLabel"
+                               text="0 - 0"
+                               styleClass="pagination-value"/>
+
+                        <Label text="of"
+                               styleClass="pagination-text"/>
+
+                        <Label fx:id="totalCountLabel"
+                               text="0"
+                               styleClass="pagination-value"/>
+
+                        <Button text="Previous"
+                                fx:id="previousPageButton"
+                                styleClass="pagination-button"/>
+
+                        <Label fx:id="currentPageLabel"
+                               text="1"
+                               styleClass="page-number"/>
+
+                        <Button text="Next"
+                                fx:id="nextPageButton"
+                                styleClass="pagination-button"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

@@ -84,7 +84,9 @@
                       managed="false">
 
                     <Button text="All Repairs"
-                            styleClass="submenu-button"/>
+                            fx:id="allRepairsButton"
+                            styleClass="submenu-button"
+                            onAction="#openAllRepairs"/>
 
                     <Button text="Received"
                             styleClass="submenu-button"/>
