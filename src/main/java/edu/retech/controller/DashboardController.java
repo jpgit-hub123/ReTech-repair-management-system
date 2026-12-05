@@ -234,6 +234,29 @@ public class DashboardController {
             );
             pageContent.getChildren().setAll(page);
             setActiveMenuItem(allRepairsButton);
+            AllRepairsController controller = loader.getController();
+            controller.setNewRepairNavigation(this::openNewRepair);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    @FXML
+    private void openNewRepair() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/NewRepair.fxml"
+                    )
+            );
+            Parent newRepairPage = loader.load();
+            newRepairPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/NewRepair.css"
+                    )).toExternalForm()
+            );
+            pageContent.getChildren().setAll(newRepairPage);
+            setActiveMenuItem(allRepairsButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }

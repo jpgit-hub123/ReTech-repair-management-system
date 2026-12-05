@@ -109,9 +109,15 @@ public class AllRepairsController {
         previousPageButton.setDisable(true);
         nextPageButton.setDisable(true);
 
-        // Modern JavaFX 21 resize policy
         repairsTable.setColumnResizePolicy(
                 TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
         );
+    }
+
+    public void setNewRepairNavigation(Runnable navigationOnAction) {
+        newRepairButton.setOnAction(event ->
+        {
+            navigationOnAction.run();
+        });
     }
 }

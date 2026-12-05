@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.retech.controller.NewRepairController"
+            styleClass="new-repair-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="new-repair-scroll">
+
+            <VBox styleClass="new-repair-content"
+                  spacing="22">
+
+                <VBox spacing="12">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Repairs"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="New Repair"
+                               styleClass="breadcrumb-current"/>
+
+                    </HBox>
+
+                    <VBox spacing="6">
+
+                        <Label text="New Repair Registration"
+                               styleClass="page-title"/>
+
+                        <Label text="Register a new device repair request."
+                               styleClass="page-subtitle"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <VBox styleClass="form-card"
+                      spacing="20">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="01"
+                                   styleClass="section-number"/>
+
+                            <Label text="Customer Information"
+                                   styleClass="section-title"/>
+
+                        </HBox>
+
+                        <Label text="Select the customer who submitted the device for repair."
+                               styleClass="section-subtitle"/>
+
+                    </VBox>
+
+                    <VBox spacing="8">
+
+                        <Label text="Customer *"
+                               styleClass="field-label"/>
+
+                        <ComboBox fx:id="customerComboBox"
+                                  promptText="Select a customer"
+                                  maxWidth="Infinity"
+                                  styleClass="form-combo"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <VBox styleClass="form-card"
+                      spacing="20">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="02"
+                                   styleClass="section-number"/>
+
+                            <Label text="Device Information"
+                                   styleClass="section-title"/>
+
+                        </HBox>
+
+                        <Label text="Enter the details of the device submitted for repair."
+                               styleClass="section-subtitle"/>
+
+                    </VBox>
+
+
+                    <GridPane hgap="20" vgap="18">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Device Type *"
+                                   styleClass="field-label"/>
+
+                            <ComboBox fx:id="deviceTypeComboBox"
+                                      promptText="Select device type"
+                                      maxWidth="Infinity"
+                                      styleClass="form-combo"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Brand *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="brandField"
+                                       promptText="e.g. Samsung, Apple, Dell"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Device Model *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="modelField"
+                                       promptText="Enter device model"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Serial Number / IMEI"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="serialNumberField"
+                                       promptText="Enter serial number or IMEI"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                </VBox>
+
+                <VBox styleClass="form-card"
+                      spacing="20">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="03"
+                                   styleClass="section-number"/>
+
+                            <Label text="Repair Information"
+                                   styleClass="section-title"/>
+
+                        </HBox>
+
+                        <Label text="Describe the problem reported by the customer."
+                               styleClass="section-subtitle"/>
+
+                    </VBox>
+
+
+                    <VBox spacing="8">
+
+                        <Label text="Reported Issue *"
+                               styleClass="field-label"/>
+
+                        <TextArea fx:id="reportedIssueArea"
+                                  promptText="Describe the problem reported by the customer..."
+                                  prefRowCount="4"
+                                  wrapText="true"
+                                  styleClass="form-text-area"/>
+
+                    </VBox>
+
+
+                    <VBox spacing="8">
+
+                        <Label text="Accessories Received"
+                               styleClass="field-label"/>
+
+                        <TextField fx:id="accessoriesField"
+                                   promptText="e.g. Charger, Battery, Device Cover"
+                                   styleClass="form-text-field"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <VBox styleClass="form-card"
+                      spacing="20">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="04"
+                                   styleClass="section-number"/>
+
+                            <Label text="Repair Assignment"
+                                   styleClass="section-title"/>
+
+                        </HBox>
+
+                        <Label text="Set the repair schedule and assign a technician."
+                               styleClass="section-subtitle"/>
+
+                    </VBox>
+
+
+                    <GridPane hgap="20"
+                              vgap="18">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Received Date *"
+                                   styleClass="field-label"/>
+
+                            <DatePicker fx:id="receivedDatePicker"
+                                        maxWidth="Infinity"
+                                        styleClass="form-date-picker"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Expected Completion Date"
+                                   styleClass="field-label"/>
+
+                            <DatePicker fx:id="expectedDatePicker"
+                                        maxWidth="Infinity"
+                                        styleClass="form-date-picker"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Priority"
+                                   styleClass="field-label"/>
+
+                            <ComboBox fx:id="priorityComboBox"
+                                      maxWidth="Infinity"
+                                      styleClass="form-combo"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Assigned Technician"
+                                   styleClass="field-label"/>
+
+                            <ComboBox fx:id="technicianComboBox"
+                                      maxWidth="Infinity"
+                                      styleClass="form-combo"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                </VBox>
+
+                <Label text="* Required fields"
+                       styleClass="required-note"/>
+
+                <HBox alignment="CENTER_RIGHT"
+                      spacing="12"
+                      styleClass="form-footer">
+
+                    <Button text="Cancel"
+                            fx:id="cancelButton"
+                            styleClass="secondary-button"/>
+
+                    <Button text="Register Repair"
+                            fx:id="registerRepairButton"
+                            styleClass="primary-button"/>
+
+                </HBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>
