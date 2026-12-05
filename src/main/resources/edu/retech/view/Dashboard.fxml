@@ -48,7 +48,8 @@
 
                 <Button text="Dashboard"
                         fx:id="dashboardButton"
-                        styleClass="menu-button-active"/>
+                        styleClass="menu-button-active"
+                        onAction="#openDashboard"/>
 
                 <Button text="Customers"
                         fx:id="customersButton"
@@ -62,7 +63,8 @@
 
                     <Button text="All Customers"
                             fx:id="allCustomersButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openAllCustomers"/>
 
                     <Button text="Add Customer"
                             fx:id="addCustomerButton"
@@ -298,482 +300,486 @@
 
             <center>
 
-                <ScrollPane fitToWidth="true"
-                            hbarPolicy="NEVER"
-                            styleClass="dashboard-scroll">
+                <StackPane fx:id="pageContent">
 
-                    <content>
+                    <ScrollPane fitToWidth="true"
+                                hbarPolicy="NEVER"
+                                styleClass="dashboard-scroll">
 
-                        <VBox styleClass="dashboard-content">
+                        <content>
 
-                            <VBox styleClass="section-heading">
+                            <VBox styleClass="dashboard-content">
 
-                                <Label  text="Dashboard"
-                                        styleClass="section-title"/>
+                                <VBox styleClass="section-heading">
 
-                                <Label  text="Monitor your repair center performance"
-                                        styleClass="section-subtitle"/>
+                                    <Label  text="Dashboard"
+                                            styleClass="section-title"/>
 
-                            </VBox>
-
-                            <GridPane   styleClass="summary-grid"
-                                        hgap="15"
-                                        vgap="15">
-
-                                <columnConstraints>
-                                    <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
-                                    <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
-                                    <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
-                                    <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
-                                    <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
-                                </columnConstraints>
-
-                                <VBox GridPane.columnIndex="0"
-                                      GridPane.rowIndex="0">
-
-                                    <styleClass>
-                                        <String fx:value="summary-card"/>
-                                        <String fx:value="card-blue"/>
-                                    </styleClass>
-
-                                    <HBox styleClass="card-header">
-
-                                        <Label  text="Total Customers"
-                                                styleClass="label-heading"/>
-
-                                        <Region HBox.hgrow="ALWAYS"/>
-
-                                        <Label text="♙">
-
-                                            <styleClass>
-                                                <String fx:value="card-icon"/>
-                                                <String fx:value="icon-blue"/>
-                                            </styleClass>
-
-                                        </Label>
-
-                                    </HBox>
-
-                                    <Label fx:id="totalCustomersLabel"
-                                           text="0"
-                                           styleClass="label-value"/>
+                                    <Label  text="Monitor your repair center performance"
+                                            styleClass="section-subtitle"/>
 
                                 </VBox>
 
-                                <VBox GridPane.columnIndex="1"
-                                      GridPane.rowIndex="0">
+                                <GridPane   styleClass="summary-grid"
+                                            hgap="15"
+                                            vgap="15">
 
-                                    <styleClass>
-                                        <String fx:value="summary-card"/>
-                                        <String fx:value="card-orange"/>
-                                    </styleClass>
+                                    <columnConstraints>
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
+                                    </columnConstraints>
 
-                                    <HBox styleClass="card-header">
+                                    <VBox GridPane.columnIndex="0"
+                                          GridPane.rowIndex="0">
 
-                                        <Label text="Active Repairs"
-                                               styleClass="label-heading"/>
+                                        <styleClass>
+                                            <String fx:value="summary-card"/>
+                                            <String fx:value="card-blue"/>
+                                        </styleClass>
 
-                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <HBox styleClass="card-header">
 
-                                        <Label text="⚙">
+                                            <Label  text="Total Customers"
+                                                    styleClass="label-heading"/>
 
-                                            <styleClass>
-                                                <String fx:value="card-icon"/>
-                                                <String fx:value="icon-orange"/>
-                                            </styleClass>
+                                            <Region HBox.hgrow="ALWAYS"/>
 
-                                        </Label>
+                                            <Label text="♙">
 
-                                    </HBox>
+                                                <styleClass>
+                                                    <String fx:value="card-icon"/>
+                                                    <String fx:value="icon-blue"/>
+                                                </styleClass>
 
-                                    <Label fx:id="activeRepairsLabel"
-                                           text="0"
-                                           styleClass="label-value"/>
+                                            </Label>
 
-                                </VBox>
+                                        </HBox>
 
-                                <VBox GridPane.columnIndex="2"
-                                      GridPane.rowIndex="0">
+                                        <Label fx:id="totalCustomersLabel"
+                                               text="0"
+                                               styleClass="label-value"/>
 
-                                    <styleClass>
-                                        <String fx:value="summary-card"/>
-                                        <String fx:value="card-green"/>
-                                    </styleClass>
+                                    </VBox>
 
-                                    <HBox styleClass="card-header">
+                                    <VBox GridPane.columnIndex="1"
+                                          GridPane.rowIndex="0">
 
-                                        <Label text="Ready for Collection"
-                                               styleClass="label-heading"/>
+                                        <styleClass>
+                                            <String fx:value="summary-card"/>
+                                            <String fx:value="card-orange"/>
+                                        </styleClass>
 
-                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <HBox styleClass="card-header">
 
-                                        <Label text="✓">
+                                            <Label text="Active Repairs"
+                                                   styleClass="label-heading"/>
 
-                                            <styleClass>
-                                                <String fx:value="card-icon"/>
-                                                <String fx:value="icon-green"/>
-                                            </styleClass>
+                                            <Region HBox.hgrow="ALWAYS"/>
 
-                                        </Label>
+                                            <Label text="⚙">
 
-                                    </HBox>
+                                                <styleClass>
+                                                    <String fx:value="card-icon"/>
+                                                    <String fx:value="icon-orange"/>
+                                                </styleClass>
 
-                                    <Label fx:id="readyRepairsLabel"
-                                           text="0"
-                                           styleClass="label-value"/>
+                                            </Label>
 
-                                </VBox>
+                                        </HBox>
 
-                                <VBox GridPane.columnIndex="3"
-                                      GridPane.rowIndex="0">
+                                        <Label fx:id="activeRepairsLabel"
+                                               text="0"
+                                               styleClass="label-value"/>
 
-                                    <styleClass>
-                                        <String fx:value="summary-card"/>
-                                        <String fx:value="card-red"/>
-                                    </styleClass>
+                                    </VBox>
 
-                                    <HBox styleClass="card-header">
+                                    <VBox GridPane.columnIndex="2"
+                                          GridPane.rowIndex="0">
 
-                                        <Label text="Low Stock Items"
-                                               styleClass="label-heading"/>
+                                        <styleClass>
+                                            <String fx:value="summary-card"/>
+                                            <String fx:value="card-green"/>
+                                        </styleClass>
 
-                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <HBox styleClass="card-header">
 
-                                        <Label text="⚠">
+                                            <Label text="Ready for Collection"
+                                                   styleClass="label-heading"/>
 
-                                            <styleClass>
-                                                <String fx:value="card-icon"/>
-                                                <String fx:value="icon-red"/>
-                                            </styleClass>
+                                            <Region HBox.hgrow="ALWAYS"/>
 
-                                        </Label>
+                                            <Label text="✓">
 
-                                    </HBox>
+                                                <styleClass>
+                                                    <String fx:value="card-icon"/>
+                                                    <String fx:value="icon-green"/>
+                                                </styleClass>
 
-                                    <Label fx:id="lowStockLabel"
-                                           text="0"
-                                           styleClass="label-value"/>
+                                            </Label>
 
-                                </VBox>
+                                        </HBox>
 
-                                <VBox GridPane.columnIndex="4"
-                                      GridPane.rowIndex="0">
+                                        <Label fx:id="readyRepairsLabel"
+                                               text="0"
+                                               styleClass="label-value"/>
 
-                                    <styleClass>
-                                        <String fx:value="summary-card"/>
-                                        <String fx:value="card-purple"/>
-                                    </styleClass>
+                                    </VBox>
 
-                                    <HBox styleClass="card-header">
+                                    <VBox GridPane.columnIndex="3"
+                                          GridPane.rowIndex="0">
 
-                                        <Label text="Today's Revenue"
-                                               styleClass="label-heading"/>
+                                        <styleClass>
+                                            <String fx:value="summary-card"/>
+                                            <String fx:value="card-red"/>
+                                        </styleClass>
 
-                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <HBox styleClass="card-header">
 
-                                        <Label text="Rs.">
+                                            <Label text="Low Stock Items"
+                                                   styleClass="label-heading"/>
 
-                                            <styleClass>
-                                                <String fx:value="card-icon"/>
-                                                <String fx:value="icon-purple"/>
-                                            </styleClass>
+                                            <Region HBox.hgrow="ALWAYS"/>
 
-                                        </Label>
+                                            <Label text="⚠">
 
-                                    </HBox>
+                                                <styleClass>
+                                                    <String fx:value="card-icon"/>
+                                                    <String fx:value="icon-red"/>
+                                                </styleClass>
 
-                                    <Label fx:id="todayRevenueLabel"
-                                           text="Rs. 0.00"
-                                           styleClass="label-value"/>
+                                            </Label>
 
-                                </VBox>
+                                        </HBox>
 
-                            </GridPane>
+                                        <Label fx:id="lowStockLabel"
+                                               text="0"
+                                               styleClass="label-value"/>
 
-                            <VBox styleClass="dashboard-section">
+                                    </VBox>
 
-                                <VBox spacing="5">
-                                    <Label text="Quick Actions"
-                                           styleClass="section-title"/>
+                                    <VBox GridPane.columnIndex="4"
+                                          GridPane.rowIndex="0">
 
-                                    <Label text="Quick access to frequently used operations"
-                                           styleClass="section-subtitle"/>
-                                </VBox>
+                                        <styleClass>
+                                            <String fx:value="summary-card"/>
+                                            <String fx:value="card-purple"/>
+                                        </styleClass>
 
-                                <HBox spacing="15">
+                                        <HBox styleClass="card-header">
 
-                                    <Button text="+  Add Customer"
-                                            styleClass="quick-action-button"/>
+                                            <Label text="Today's Revenue"
+                                                   styleClass="label-heading"/>
 
-                                    <Button text="+  New Repair"
-                                            styleClass="quick-action-button"/>
+                                            <Region HBox.hgrow="ALWAYS"/>
 
-                                    <Button text="+  Add Spare Part"
-                                            styleClass="quick-action-button"/>
+                                            <Label text="Rs.">
 
-                                    <Button text="+  Create Invoice"
-                                            styleClass="quick-action-button"/>
+                                                <styleClass>
+                                                    <String fx:value="card-icon"/>
+                                                    <String fx:value="icon-purple"/>
+                                                </styleClass>
 
-                                </HBox>
+                                            </Label>
 
-                            </VBox>
+                                        </HBox>
 
-                            <VBox styleClass="dashboard-section">
+                                        <Label fx:id="todayRevenueLabel"
+                                               text="Rs. 0.00"
+                                               styleClass="label-value"/>
 
-                                <VBox spacing="5">
+                                    </VBox>
 
-                                    <Label text="Recent Activities"
-                                           styleClass="section-title"/>
+                                </GridPane>
 
-                                    <Label text="Latest activities in your service center"
-                                           styleClass="section-subtitle"/>
+                                <VBox styleClass="dashboard-section">
 
-                                </VBox>
-
-                                <VBox spacing="15"
-                                      styleClass="activity-list">
-
-                                    <HBox spacing="12"
-                                          alignment="CENTER_LEFT">
-
-                                        <Label text="👤"
-                                               styleClass="activity-icon"/>
-
-                                        <VBox spacing="4">
-
-                                            <Label text="New customer registered"
-                                                   styleClass="activity-title"/>
-
-                                            <Label text="A new customer was added to the system"
-                                                   styleClass="activity-description"/>
-
-                                        </VBox>
-
-                                        <Region HBox.hgrow="ALWAYS"/>
-
-                                        <Label text="Just now"
-                                               styleClass="activity-time"/>
-
-                                    </HBox>
-
-                                    <HBox spacing="12"
-                                          alignment="CENTER_LEFT">
-
-                                        <Label text="🔧"
-                                               styleClass="activity-icon"/>
-
-                                        <VBox spacing="4">
-
-                                            <Label text="New repair registered"
-                                                   styleClass="activity-title"/>
-
-                                            <Label text="A new device repair request was created"
-                                                   styleClass="activity-description"/>
-
-                                        </VBox>
-
-                                        <Region HBox.hgrow="ALWAYS"/>
-
-                                        <Label text="10 min ago"
-                                               styleClass="activity-time"/>
-
-                                    </HBox>
-
-                                    <HBox spacing="12"
-                                          alignment="CENTER_LEFT">
-
-                                        <Label text="📦"
-                                               styleClass="activity-icon"/>
-
-                                        <VBox spacing="4">
-
-                                            <Label text="Spare part added"
-                                                   styleClass="activity-title"/>
-
-                                            <Label text="A new spare part was added to inventory"
-                                                   styleClass="activity-description"/>
-
-                                        </VBox>
-
-                                        <Region HBox.hgrow="ALWAYS"/>
-
-                                        <Label text="30 min ago"
-                                               styleClass="activity-time"/>
-
-                                    </HBox>
-
-                                    <HBox spacing="12"
-                                          alignment="CENTER_LEFT">
-
-                                        <Label text="💰"
-                                               styleClass="activity-icon"/>
-
-                                        <VBox spacing="4">
-
-                                            <Label text="Payment received"
-                                                   styleClass="activity-title"/>
-
-                                            <Label text="A repair payment was successfully recorded"
-                                                   styleClass="activity-description"/>
-
-                                        </VBox>
-
-                                        <Region HBox.hgrow="ALWAYS"/>
-
-                                        <Label text="1 hour ago"
-                                               styleClass="activity-time"/>
-
-                                    </HBox>
-
-                                </VBox>
-
-                            </VBox>
-
-                            <VBox styleClass="dashboard-section">
-
-                                <HBox styleClass="section-header">
-                                    <VBox>
-                                        <Label text="Recent Repairs"
+                                    <VBox spacing="5">
+                                        <Label text="Quick Actions"
                                                styleClass="section-title"/>
 
-                                        <Label text="Recently registered repair requests"
+                                        <Label text="Quick access to frequently used operations"
                                                styleClass="section-subtitle"/>
                                     </VBox>
 
-                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <HBox spacing="15">
 
-                                    <Button text="View All"
-                                            styleClass="view-all-button"/>
-                                </HBox>
+                                        <Button text="+  Add Customer"
+                                                styleClass="quick-action-button"/>
 
-                                <TableView fx:id="recentRepairsTable"
-                                           styleClass="recent-repairs-table"
-                                           prefHeight="280">
+                                        <Button text="+  New Repair"
+                                                styleClass="quick-action-button"/>
 
-                                    <columns>
+                                        <Button text="+  Add Spare Part"
+                                                styleClass="quick-action-button"/>
 
-                                        <TableColumn fx:id="repairIdColumn"
-                                                     text="Repair ID"
-                                                     prefWidth="100"/>
+                                        <Button text="+  Create Invoice"
+                                                styleClass="quick-action-button"/>
 
-                                        <TableColumn fx:id="customerColumn"
-                                                     text="Customer"
-                                                     prefWidth="160"/>
+                                    </HBox>
 
-                                        <TableColumn fx:id="deviceColumn"
-                                                     text="Device"
-                                                     prefWidth="160"/>
+                                </VBox>
 
-                                        <TableColumn fx:id="receivedDateColumn"
-                                                     text="Received Date"
-                                                     prefWidth="130"/>
+                                <VBox styleClass="dashboard-section">
 
-                                        <TableColumn fx:id="statusColumn"
-                                                     text="Status"
-                                                     prefWidth="140"/>
+                                    <VBox spacing="5">
 
-                                    </columns>
+                                        <Label text="Recent Activities"
+                                               styleClass="section-title"/>
 
-                                </TableView>
+                                        <Label text="Latest activities in your service center"
+                                               styleClass="section-subtitle"/>
+
+                                    </VBox>
+
+                                    <VBox spacing="15"
+                                          styleClass="activity-list">
+
+                                        <HBox spacing="12"
+                                              alignment="CENTER_LEFT">
+
+                                            <Label text="👤"
+                                                   styleClass="activity-icon"/>
+
+                                            <VBox spacing="4">
+
+                                                <Label text="New customer registered"
+                                                       styleClass="activity-title"/>
+
+                                                <Label text="A new customer was added to the system"
+                                                       styleClass="activity-description"/>
+
+                                            </VBox>
+
+                                            <Region HBox.hgrow="ALWAYS"/>
+
+                                            <Label text="Just now"
+                                                   styleClass="activity-time"/>
+
+                                        </HBox>
+
+                                        <HBox spacing="12"
+                                              alignment="CENTER_LEFT">
+
+                                            <Label text="🔧"
+                                                   styleClass="activity-icon"/>
+
+                                            <VBox spacing="4">
+
+                                                <Label text="New repair registered"
+                                                       styleClass="activity-title"/>
+
+                                                <Label text="A new device repair request was created"
+                                                       styleClass="activity-description"/>
+
+                                            </VBox>
+
+                                            <Region HBox.hgrow="ALWAYS"/>
+
+                                            <Label text="10 min ago"
+                                                   styleClass="activity-time"/>
+
+                                        </HBox>
+
+                                        <HBox spacing="12"
+                                              alignment="CENTER_LEFT">
+
+                                            <Label text="📦"
+                                                   styleClass="activity-icon"/>
+
+                                            <VBox spacing="4">
+
+                                                <Label text="Spare part added"
+                                                       styleClass="activity-title"/>
+
+                                                <Label text="A new spare part was added to inventory"
+                                                       styleClass="activity-description"/>
+
+                                            </VBox>
+
+                                            <Region HBox.hgrow="ALWAYS"/>
+
+                                            <Label text="30 min ago"
+                                                   styleClass="activity-time"/>
+
+                                        </HBox>
+
+                                        <HBox spacing="12"
+                                              alignment="CENTER_LEFT">
+
+                                            <Label text="💰"
+                                                   styleClass="activity-icon"/>
+
+                                            <VBox spacing="4">
+
+                                                <Label text="Payment received"
+                                                       styleClass="activity-title"/>
+
+                                                <Label text="A repair payment was successfully recorded"
+                                                       styleClass="activity-description"/>
+
+                                            </VBox>
+
+                                            <Region HBox.hgrow="ALWAYS"/>
+
+                                            <Label text="1 hour ago"
+                                                   styleClass="activity-time"/>
+
+                                        </HBox>
+
+                                    </VBox>
+
+                                </VBox>
+
+                                <VBox styleClass="dashboard-section">
+
+                                    <HBox styleClass="section-header">
+                                        <VBox>
+                                            <Label text="Recent Repairs"
+                                                   styleClass="section-title"/>
+
+                                            <Label text="Recently registered repair requests"
+                                                   styleClass="section-subtitle"/>
+                                        </VBox>
+
+                                        <Region HBox.hgrow="ALWAYS"/>
+
+                                        <Button text="View All"
+                                                styleClass="view-all-button"/>
+                                    </HBox>
+
+                                    <TableView fx:id="recentRepairsTable"
+                                               styleClass="recent-repairs-table"
+                                               prefHeight="280">
+
+                                        <columns>
+
+                                            <TableColumn fx:id="repairIdColumn"
+                                                         text="Repair ID"
+                                                         prefWidth="100"/>
+
+                                            <TableColumn fx:id="customerColumn"
+                                                         text="Customer"
+                                                         prefWidth="160"/>
+
+                                            <TableColumn fx:id="deviceColumn"
+                                                         text="Device"
+                                                         prefWidth="160"/>
+
+                                            <TableColumn fx:id="receivedDateColumn"
+                                                         text="Received Date"
+                                                         prefWidth="130"/>
+
+                                            <TableColumn fx:id="statusColumn"
+                                                         text="Status"
+                                                         prefWidth="140"/>
+
+                                        </columns>
+
+                                    </TableView>
+
+                                </VBox>
+
+                                <VBox styleClass="dashboard-section">
+
+                                    <VBox spacing="5">
+
+                                        <Label text="Repair Status Overview"
+                                               styleClass="section-title"/>
+
+                                        <Label text="Current repair distribution by status"
+                                               styleClass="section-subtitle"/>
+
+                                    </VBox>
+
+                                    <VBox spacing="8">
+
+                                        <HBox alignment="CENTER_LEFT">
+
+                                            <Label text="Received"
+                                                   styleClass="status-label"/>
+
+                                            <Region HBox.hgrow="ALWAYS"/>
+
+                                            <Label text="0" fx:id="receivedCountLabel"
+                                                   styleClass="status-count"/>
+
+                                        </HBox>
+
+                                        <ProgressBar fx:id="receivedProgressBar"
+                                                     progress="0.6"
+                                                     styleClass="status-progress-blue"/>
+                                    </VBox>
+
+                                    <VBox spacing="8">
+
+                                        <HBox alignment="CENTER_LEFT">
+
+                                            <Label text="Diagnosing"
+                                                   styleClass="status-label"/>
+
+                                            <Region HBox.hgrow="ALWAYS"/>
+
+                                            <Label text="0" fx:id="diagnosingCountLabel"
+                                                   styleClass="status-count"/>
+
+                                        </HBox>
+
+                                        <ProgressBar fx:id="diagnosingProgressBar"
+                                                     progress="0.8"
+                                                     styleClass="status-progress-orange"/>
+                                    </VBox>
+
+                                    <VBox spacing="8">
+
+                                        <HBox alignment="CENTER_LEFT">
+
+                                            <Label text="In Progress"
+                                                   styleClass="status-label"/>
+
+                                            <Region HBox.hgrow="ALWAYS"/>
+
+                                            <Label text="0" fx:id="inProgressCountLabel"
+                                                   styleClass="status-count"/>
+
+                                        </HBox>
+
+                                        <ProgressBar fx:id="inProgressProgressBar"
+                                                     progress="3.0"
+                                                     styleClass="status-progress-purple"/>
+
+                                    </VBox>
+
+                                    <VBox spacing="8">
+
+                                        <HBox alignment="CENTER_LEFT">
+
+                                            <Label text="Ready for Collection"
+                                                   styleClass="status-label"/>
+
+                                            <Region HBox.hgrow="ALWAYS"/>
+
+                                            <Label text="0" fx:id="readyCountLabel"
+                                                   styleClass="status-count"/>
+
+                                        </HBox>
+
+                                        <ProgressBar fx:id="readyProgressBar"
+                                                     progress="1.0"
+                                                     styleClass="status-progress-green"/>
+                                    </VBox>
+
+                                </VBox>
 
                             </VBox>
 
-                            <VBox styleClass="dashboard-section">
+                        </content>
 
-                                <VBox spacing="5">
+                    </ScrollPane>
 
-                                    <Label text="Repair Status Overview"
-                                           styleClass="section-title"/>
-
-                                    <Label text="Current repair distribution by status"
-                                           styleClass="section-subtitle"/>
-
-                                </VBox>
-
-                                <VBox spacing="8">
-
-                                    <HBox alignment="CENTER_LEFT">
-
-                                        <Label text="Received"
-                                               styleClass="status-label"/>
-
-                                        <Region HBox.hgrow="ALWAYS"/>
-
-                                        <Label text="0" fx:id="receivedCountLabel"
-                                               styleClass="status-count"/>
-
-                                    </HBox>
-
-                                    <ProgressBar fx:id="receivedProgressBar"
-                                                 progress="0.6"
-                                                 styleClass="status-progress-blue"/>
-                                </VBox>
-
-                                <VBox spacing="8">
-
-                                    <HBox alignment="CENTER_LEFT">
-
-                                        <Label text="Diagnosing"
-                                               styleClass="status-label"/>
-
-                                        <Region HBox.hgrow="ALWAYS"/>
-
-                                        <Label text="0" fx:id="diagnosingCountLabel"
-                                               styleClass="status-count"/>
-
-                                    </HBox>
-
-                                    <ProgressBar fx:id="diagnosingProgressBar"
-                                                 progress="0.8"
-                                                 styleClass="status-progress-orange"/>
-                                </VBox>
-
-                                <VBox spacing="8">
-
-                                    <HBox alignment="CENTER_LEFT">
-
-                                        <Label text="In Progress"
-                                               styleClass="status-label"/>
-
-                                        <Region HBox.hgrow="ALWAYS"/>
-
-                                        <Label text="0" fx:id="inProgressCountLabel"
-                                               styleClass="status-count"/>
-
-                                    </HBox>
-
-                                    <ProgressBar fx:id="inProgressProgressBar"
-                                                 progress="3.0"
-                                                 styleClass="status-progress-purple"/>
-
-                                </VBox>
-
-                                <VBox spacing="8">
-
-                                    <HBox alignment="CENTER_LEFT">
-
-                                        <Label text="Ready for Collection"
-                                               styleClass="status-label"/>
-
-                                        <Region HBox.hgrow="ALWAYS"/>
-
-                                        <Label text="0" fx:id="readyCountLabel"
-                                               styleClass="status-count"/>
-
-                                    </HBox>
-
-                                    <ProgressBar fx:id="readyProgressBar"
-                                                 progress="1.0"
-                                                 styleClass="status-progress-green"/>
-                                </VBox>
-
-                            </VBox>
-
-                        </VBox>
-
-                    </content>
-
-                </ScrollPane>
+                </StackPane>
 
             </center>
 

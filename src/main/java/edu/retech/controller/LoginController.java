@@ -92,9 +92,31 @@ public class LoginController {
             } else {
                 preferences.remove("remembered_username");
             }
-            // dashboard navigation implementation is soon!
+            loadDashboard();
         } else {
             messageLabel.setText(authenticationResult.getMessage());
+        }
+    }
+
+    private void loadDashboard() {
+        try {
+            Parent root = FXMLLoader.load(
+                    Objects.requireNonNull(
+                            getClass().getResource("/edu/retech/view/Dashboard.fxml")
+                    )
+            );
+            Stage stage = (Stage) usernameField.getScene().getWindow();
+            stage.setWidth(1300);
+            stage.setHeight(750);
+            Scene scene = new Scene(root);
+            scene.getStylesheets().add(
+                    Objects.requireNonNull(
+                            getClass().getResource("/edu/retech/css/Dashboard.css")
+                    ).toExternalForm()
+            );
+            stage.setScene(scene);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load dashboard.", e);
         }
     }
 

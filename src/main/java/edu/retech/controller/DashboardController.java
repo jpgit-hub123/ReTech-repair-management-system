@@ -3,16 +3,24 @@ package edu.retech.controller;
 import edu.retech.model.dto.UserDTO;
 import edu.retech.util.SessionManager;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Side;
 import javafx.scene.Node;
-import javafx.scene.control.ContextMenu;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.SeparatorMenuItem;
+import javafx.scene.Parent;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
+import java.io.IOException;
+import java.net.URL;
+import java.util.Objects;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 public class DashboardController {
+
+    private static final Logger logger = Logger.getLogger(DashboardController.class.getName());
 
     @FXML
     public Label userInitialsLabel;
@@ -36,6 +44,15 @@ public class DashboardController {
     public VBox reportsSubmenu;
 
     @FXML
+    public Button allCustomersButton;
+
+    @FXML
+    public StackPane pageContent;
+
+    @FXML
+    public Button dashboardButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -43,6 +60,8 @@ public class DashboardController {
 
     @FXML
     private final ContextMenu profileMenu = new ContextMenu();
+
+    private Node dashboardContent;
 
     @FXML
     private void showProfileMenu(MouseEvent event) {
@@ -69,6 +88,7 @@ public class DashboardController {
 
     @FXML
     private void initialize() {
+        dashboardContent = pageContent.getChildren().getFirst();
         UserDTO currentUser = SessionManager.getCurrentUser();
         if (currentUser != null) {
             welcomeLabel.setText("Welcome back, " + currentUser.getFullName() + "!");
@@ -84,6 +104,28 @@ public class DashboardController {
                     .substring(0, 1).toUpperCase();
         }
         userInitialsLabel.setText(initials);
+        setActiveMenuItem(dashboardButton);
+    }
+
+    private void setActiveMenuItem(Button selectedButton) {
+
+        dashboardButton.getStyleClass().remove("menu-button-active");
+
+        if (!dashboardButton.getStyleClass().contains("menu-button")) {
+            dashboardButton.getStyleClass().add("menu-button");
+        }
+
+        allCustomersButton.getStyleClass().remove("submenu-button-active");
+
+        if (selectedButton == dashboardButton) {
+
+            dashboardButton.getStyleClass().remove("menu-button");
+            dashboardButton.getStyleClass().add("menu-button-active");
+
+        } else if (selectedButton == allCustomersButton) {
+
+            allCustomersButton.getStyleClass().add("submenu-button-active");
+        }
     }
 
     @FXML
@@ -127,4 +169,36 @@ public class DashboardController {
         reportsSubmenu.setVisible(isExpanded);
         reportsSubmenu.setManaged(isExpanded);
     }
+
+    @FXML
+    private void openAllCustomers() {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/edu/retech/view/AllCustomers.fxml")
+            );
+
+            Parent customersPage = loader.load();
+
+            URL cssResource = Objects.requireNonNull(
+                    getClass().getResource("/edu/retech/css/AllCustomers.css")
+            );
+
+            customersPage.getStylesheets().add(cssResource.toExternalForm());
+
+            pageContent.getChildren().setAll(customersPage);
+
+            setActiveMenuItem(allCustomersButton);
+
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    @FXML
+    public void openDashboard() {
+        pageContent.getChildren().setAll(dashboardContent);
+        setActiveMenuItem(dashboardButton);
+    }
 }
+

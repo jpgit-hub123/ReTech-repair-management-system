@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Pagination?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.ScrollPane?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.retech.controller.AllCustomersController"
+            styleClass="customers-root">
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="customers-scroll">
+
+            <VBox styleClass="customers-content"
+                  spacing="25">
+
+                <padding>
+                    <Insets top="25"
+                            right="25"
+                            bottom="25"
+                            left="25"/>
+                </padding>
+
+                <!-- PAGE HEADER -->
+                <VBox spacing="8">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Customers"
+                               styleClass="breadcrumb-active"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <VBox spacing="5">
+
+                            <Label text="Customer Management"
+                                   styleClass="page-title"/>
+
+                            <Label text="Manage and organize your customer information."
+                                   styleClass="page-subtitle"/>
+
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="+  Add Customer"
+                                fx:id="addCustomerButton"
+                                styleClass="primary-button"/>
+
+                    </HBox>
+
+                </VBox>
+
+
+                <!-- SUMMARY CARDS -->
+                <GridPane hgap="18"
+                          vgap="18"
+                          styleClass="summary-grid">
+
+                    <columnConstraints>
+
+                        <ColumnConstraints hgrow="ALWAYS"
+                                           minWidth="180"/>
+
+                        <ColumnConstraints hgrow="ALWAYS"
+                                           minWidth="180"/>
+
+                        <ColumnConstraints hgrow="ALWAYS"
+                                           minWidth="180"/>
+
+                    </columnConstraints>
+
+
+                    <!-- TOTAL CUSTOMERS -->
+                    <VBox GridPane.columnIndex="0"
+                          styleClass="customer-summary-card">
+
+                        <HBox alignment="CENTER_LEFT">
+
+                            <Label text="Total Customers"
+                                   styleClass="summary-title"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <StackPane styleClass="summary-icon-blue">
+                                <Label text="👥"/>
+                            </StackPane>
+
+                        </HBox>
+
+                        <Label text="0"
+                               fx:id="totalCustomersLabel"
+                               styleClass="summary-value"/>
+
+                        <Label text="Registered customers"
+                               styleClass="summary-description"/>
+
+                    </VBox>
+
+
+                    <!-- NEW CUSTOMERS -->
+                    <VBox GridPane.columnIndex="1"
+                          styleClass="customer-summary-card">
+
+                        <HBox alignment="CENTER_LEFT">
+
+                            <Label text="New Customers"
+                                   styleClass="summary-title"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <StackPane styleClass="summary-icon-orange">
+                                <Label text="✚"/>
+                            </StackPane>
+
+                        </HBox>
+
+                        <Label text="0"
+                               fx:id="newCustomersLabel"
+                               styleClass="summary-value"/>
+
+                        <Label text="Registered this month"
+                               styleClass="summary-description"/>
+
+                    </VBox>
+
+
+                    <!-- ACTIVE CUSTOMERS -->
+                    <VBox GridPane.columnIndex="2"
+                          styleClass="customer-summary-card">
+
+                        <HBox alignment="CENTER_LEFT">
+
+                            <Label text="Active Customers"
+                                   styleClass="summary-title"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <StackPane styleClass="summary-icon-green">
+                                <Label text="✓"/>
+                            </StackPane>
+
+                        </HBox>
+
+                        <Label text="0"
+                               fx:id="activeCustomersLabel"
+                               styleClass="summary-value"/>
+
+                        <Label text="Currently active"
+                               styleClass="summary-description"/>
+
+                    </VBox>
+
+                    <padding>
+                        <Insets bottom="0"/>
+                    </padding>
+
+                </GridPane>
+
+
+                <!-- CUSTOMER LIST SECTION -->
+                <VBox styleClass="customer-list-section"
+                      spacing="20">
+
+                    <!-- SECTION HEADER -->
+                    <HBox alignment="CENTER_LEFT">
+
+                        <VBox spacing="5">
+
+                            <Label text="All Customers"
+                                   styleClass="section-title"/>
+
+                            <Label text="View, search and manage registered customers."
+                                   styleClass="section-subtitle"/>
+
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                    </HBox>
+
+
+                    <!-- SEARCH AND FILTER -->
+                    <HBox spacing="12"
+                          alignment="CENTER_LEFT">
+
+                        <!-- SEARCH FIELD -->
+                        <StackPane styleClass="customer-search-container">
+
+                            <TextField fx:id="searchField"
+                                       promptText="Search by customer ID, name or phone..."
+                                       styleClass="customer-search-field"/>
+
+                            <Label text="⌕"
+                                   styleClass="search-icon"
+                                   StackPane.alignment="CENTER_LEFT"/>
+
+                        </StackPane>
+
+
+                        <!-- STATUS FILTER -->
+                        <ComboBox fx:id="statusFilterComboBox"
+                                  promptText="All Status"
+                                  prefWidth="155"
+                                  styleClass="customer-filter"/>
+
+
+                        <!-- CLEAR FILTERS -->
+                        <Button text="Clear Filters"
+                                fx:id="clearFiltersButton"
+                                styleClass="secondary-button"/>
+
+                    </HBox>
+
+
+                    <!-- CUSTOMER TABLE -->
+                    <TableView fx:id="customersTable"
+                               styleClass="customers-table"
+                               prefHeight="430"
+                               minHeight="350">
+
+                        <columns>
+
+                            <!-- CUSTOMER ID -->
+                            <TableColumn fx:id="customerIdColumn"
+                                         text="Customer ID"
+                                         prefWidth="110"
+                                         minWidth="90"/>
+
+                            <!-- CUSTOMER NAME -->
+                            <TableColumn fx:id="customerNameColumn"
+                                         text="Customer Name"
+                                         prefWidth="180"
+                                         minWidth="140"/>
+
+                            <!-- PHONE -->
+                            <TableColumn fx:id="phoneColumn"
+                                         text="Phone Number"
+                                         prefWidth="140"
+                                         minWidth="120"/>
+
+                            <!-- EMAIL -->
+                            <TableColumn fx:id="emailColumn"
+                                         text="Email Address"
+                                         prefWidth="190"
+                                         minWidth="150"/>
+
+                            <!-- ADDRESS -->
+                            <TableColumn fx:id="addressColumn"
+                                         text="Address"
+                                         prefWidth="170"
+                                         minWidth="120"/>
+
+                            <!-- STATUS -->
+                            <TableColumn fx:id="statusColumn"
+                                         text="Status"
+                                         prefWidth="100"
+                                         minWidth="85"/>
+
+                            <!-- ACTIONS -->
+                            <TableColumn fx:id="actionsColumn"
+                                         text="Actions"
+                                         prefWidth="130"
+                                         minWidth="110"
+                                         sortable="false"/>
+
+                        </columns>
+
+                        <placeholder>
+                            <Label text="No customers found."
+                                   styleClass="table-placeholder"/>
+                        </placeholder>
+
+                    </TableView>
+
+
+                    <!-- TABLE FOOTER -->
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="10">
+
+                        <Label text="Showing"
+                               styleClass="footer-label"/>
+
+                        <Label fx:id="showingCountLabel"
+                               text="0 - 0"
+                               styleClass="footer-highlight"/>
+
+                        <Label text="of"
+                               styleClass="footer-label"/>
+
+                        <Label fx:id="totalCountLabel"
+                               text="0"
+                               styleClass="footer-highlight"/>
+
+                        <Label text="customers"
+                               styleClass="footer-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="Previous"
+                                fx:id="previousPageButton"
+                                styleClass="pagination-button"/>
+
+                        <Label fx:id="currentPageLabel"
+                               text="1"
+                               styleClass="current-page-label"/>
+
+                        <Button text="Next"
+                                fx:id="nextPageButton"
+                                styleClass="pagination-button"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

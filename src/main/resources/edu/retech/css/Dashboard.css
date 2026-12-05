@@ -591,3 +591,10 @@
     -fx-border-radius: 8px;
     -fx-padding: 0 12px 0 42px;
 }
+
+.submenu-button-active {
+    -fx-background-color: #263F68;
+    -fx-text-fill: #60A5FA;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7px;
+}
