@@ -78,6 +78,15 @@ public class DashboardController {
     public Button cancelledRepairsButton;
 
     @FXML
+    public Button allSparePartsButton;
+
+    @FXML
+    public Button addSparePartButton;
+
+    @FXML
+    public Button lowStockPartsButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -144,6 +153,9 @@ public class DashboardController {
         readyForCollectionButton.getStyleClass().remove("submenu-button-active");
         collectedRepairsButton.getStyleClass().remove("submenu-button-active");
         cancelledRepairsButton.getStyleClass().remove("submenu-button-active");
+        allSparePartsButton.getStyleClass().remove("submenu-button-active");
+        addSparePartButton.getStyleClass().remove("submenu-button-active");
+        lowStockPartsButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
             dashboardButton.getStyleClass().add("menu-button-active");
@@ -159,6 +171,10 @@ public class DashboardController {
                 || selectedButton == readyForCollectionButton
                 || selectedButton == collectedRepairsButton
                 || selectedButton == cancelledRepairsButton) {
+            selectedButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == allSparePartsButton
+                || selectedButton == addSparePartButton
+                || selectedButton == lowStockPartsButton) {
             selectedButton.getStyleClass().add("submenu-button-active");
         }
     }
@@ -323,6 +339,38 @@ public class DashboardController {
             controller.setStatusFilter(status);
             controller.setNewRepairNavigation(this::openNewRepair);
             controller.setRepairDetailsNavigation(this::openRepairDetails);
+            setActiveMenuItem(selectedButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    @FXML
+    public void openAllSpareParts() {
+        loadSparePartsPage("All Stock", allSparePartsButton);
+    }
+
+    @FXML
+    public void openLowStockParts() {
+        loadSparePartsPage("Low Stock", lowStockPartsButton);
+    }
+
+    private void loadSparePartsPage(String stockStatus, Button selectedButton) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/AllSpareParts.fxml"
+                    )
+            );
+            Parent sparePartsPage = loader.load();
+            sparePartsPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/AllSpareParts.css"
+                    )).toExternalForm()
+            );
+            AllSparePartsController controller = loader.getController();
+            controller.setStockFilter(stockStatus);
+            pageContent.getChildren().setAll(sparePartsPage);
             setActiveMenuItem(selectedButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);

@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.retech.controller.AllSparePartsController"
+            styleClass="spare-parts-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="spare-parts-scroll">
+
+            <VBox styleClass="spare-parts-content"
+                  spacing="22">
+
+                <VBox spacing="12">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Spare Parts"
+                               styleClass="breadcrumb-current"/>
+
+                    </HBox>
+
+                    <VBox spacing="6">
+
+                        <Label text="Spare Parts Management"
+                               styleClass="page-title"/>
+
+                        <Label text="Manage your spare parts inventory and monitor stock levels."
+                               styleClass="page-subtitle"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <GridPane hgap="15"
+                          vgap="15"
+                          styleClass="summary-grid">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                    </columnConstraints>
+
+
+                    <VBox GridPane.columnIndex="0"
+                          styleClass="summary-card">
+
+                        <Label text="TOTAL SPARE PARTS"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="totalPartsLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="1"
+                          styleClass="summary-card">
+
+                        <Label text="IN STOCK"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="inStockLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="2"
+                          styleClass="summary-card">
+
+                        <Label text="LOW STOCK"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="lowStockLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="3"
+                          styleClass="summary-card">
+
+                        <Label text="OUT OF STOCK"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="outOfStockLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                </GridPane>
+
+                <VBox styleClass="spare-parts-section"
+                      spacing="18">
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <VBox spacing="5">
+
+                            <Label fx:id="partsSectionTitle"
+                                   text="All Spare Parts"
+                                   styleClass="section-title"/>
+
+                            <Label fx:id="partsSectionSubtitle"
+                                   text="View and manage your spare parts inventory."
+                                   styleClass="section-subtitle"/>
+
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="+  Add Spare Part"
+                                fx:id="addPartButton"
+                                styleClass="primary-button"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="12"
+                          styleClass="filter-container">
+
+                        <TextField fx:id="searchField"
+                                   promptText="Search part ID, name or brand..."
+                                   styleClass="search-field"
+                                   HBox.hgrow="ALWAYS"/>
+
+                        <ComboBox fx:id="categoryFilterComboBox"
+                                  prefWidth="160"
+                                  promptText="All Categories"
+                                  styleClass="filter-combo"/>
+
+                        <ComboBox fx:id="stockFilterComboBox"
+                                  prefWidth="150"
+                                  promptText="All Stock"
+                                  styleClass="filter-combo"/>
+
+                        <Button text="Clear Filters"
+                                fx:id="clearFiltersButton"
+                                styleClass="secondary-button"/>
+
+                    </HBox>
+
+                    <TableView fx:id="sparePartsTable"
+                               styleClass="spare-parts-table"
+                               prefHeight="420">
+
+                        <columns>
+
+                            <TableColumn fx:id="partIdColumn"
+                                         text="Part ID"
+                                         prefWidth="90"/>
+
+                            <TableColumn fx:id="partNameColumn"
+                                         text="Part Name"
+                                         prefWidth="155"/>
+
+                            <TableColumn fx:id="categoryColumn"
+                                         text="Category"
+                                         prefWidth="125"/>
+
+                            <TableColumn fx:id="brandColumn"
+                                         text="Brand"
+                                         prefWidth="105"/>
+
+                            <TableColumn fx:id="unitPriceColumn"
+                                         text="Unit Price"
+                                         prefWidth="110"/>
+
+                            <TableColumn fx:id="availableQtyColumn"
+                                         text="Available Qty"
+                                         prefWidth="110"/>
+
+                            <TableColumn fx:id="reorderLevelColumn"
+                                         text="Reorder Level"
+                                         prefWidth="110"/>
+
+                            <TableColumn fx:id="stockStatusColumn"
+                                         text="Stock Status"
+                                         prefWidth="120"/>
+
+                            <TableColumn fx:id="actionsColumn"
+                                         text="Actions"
+                                         prefWidth="100"/>
+
+                        </columns>
+
+                        <placeholder>
+
+                            <Label text="No spare parts found."
+                                   styleClass="table-placeholder"/>
+
+                        </placeholder>
+
+                    </TableView>
+
+                    <HBox alignment="CENTER_RIGHT"
+                          spacing="15"
+                          styleClass="pagination-container">
+
+                        <Label text="Showing"
+                               styleClass="pagination-text"/>
+
+                        <Label fx:id="showingCountLabel"
+                               text="0 - 0"
+                               styleClass="pagination-value"/>
+
+                        <Label text="of"
+                               styleClass="pagination-text"/>
+
+                        <Label fx:id="totalCountLabel"
+                               text="0"
+                               styleClass="pagination-value"/>
+
+                        <Button text="Previous"
+                                fx:id="previousPageButton"
+                                styleClass="pagination-button"/>
+
+                        <Label fx:id="currentPageLabel"
+                               text="1"
+                               styleClass="page-number"/>
+
+                        <Button text="Next"
+                                fx:id="nextPageButton"
+                                styleClass="pagination-button"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

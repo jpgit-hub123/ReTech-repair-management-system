@@ -132,7 +132,8 @@
 
                     <Button text="All Spare Parts"
                             fx:id="allSparePartsButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openAllSpareParts"/>
 
                     <Button text="Add Spare Part"
                             fx:id="addSparePartButton"
@@ -140,7 +141,8 @@
 
                     <Button text="Low Stock Parts"
                             fx:id="lowStockPartsButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openLowStockParts"/>
 
                 </VBox>
 
