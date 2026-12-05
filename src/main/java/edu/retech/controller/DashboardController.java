@@ -2,6 +2,7 @@ package edu.retech.controller;
 
 import edu.retech.model.dto.UserDTO;
 import edu.retech.util.SessionManager;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Side;
@@ -57,6 +58,24 @@ public class DashboardController {
 
     @FXML
     public Button allRepairsButton;
+
+    @FXML
+    public Button receivedRepairsButton;
+
+    @FXML
+    public Button diagnosingRepairsButton;
+
+    @FXML
+    public Button inProgressRepairsButton;
+
+    @FXML
+    public Button readyForCollectionButton;
+
+    @FXML
+    public Button collectedRepairsButton;
+
+    @FXML
+    public Button cancelledRepairsButton;
 
     @FXML
     private Label welcomeLabel;
@@ -119,6 +138,12 @@ public class DashboardController {
         allCustomersButton.getStyleClass().remove("submenu-button-active");
         addCustomerButton.getStyleClass().remove("submenu-button-active");
         allRepairsButton.getStyleClass().remove("submenu-button-active");
+        receivedRepairsButton.getStyleClass().remove("submenu-button-active");
+        diagnosingRepairsButton.getStyleClass().remove("submenu-button-active");
+        inProgressRepairsButton.getStyleClass().remove("submenu-button-active");
+        readyForCollectionButton.getStyleClass().remove("submenu-button-active");
+        collectedRepairsButton.getStyleClass().remove("submenu-button-active");
+        cancelledRepairsButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
             dashboardButton.getStyleClass().add("menu-button-active");
@@ -128,6 +153,13 @@ public class DashboardController {
             addCustomerButton.getStyleClass().add("submenu-button-active");
         } else if (selectedButton == allRepairsButton) {
             allRepairsButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == receivedRepairsButton
+                || selectedButton == diagnosingRepairsButton
+                || selectedButton == inProgressRepairsButton
+                || selectedButton == readyForCollectionButton
+                || selectedButton == collectedRepairsButton
+                || selectedButton == cancelledRepairsButton) {
+            selectedButton.getStyleClass().add("submenu-button-active");
         }
     }
 
@@ -220,26 +252,7 @@ public class DashboardController {
 
     @FXML
     public void openAllRepairs() {
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/edu/retech/view/AllRepairs.fxml"
-                    )
-            );
-            Parent page = loader.load();
-            page.getStylesheets().add(
-                    Objects.requireNonNull(getClass().getResource(
-                            "/edu/retech/css/AllRepairs.css"
-                    )).toExternalForm()
-            );
-            pageContent.getChildren().setAll(page);
-            setActiveMenuItem(allRepairsButton);
-            AllRepairsController controller = loader.getController();
-            controller.setNewRepairNavigation(this::openNewRepair);
-            controller.setRepairDetailsNavigation(this::openRepairDetails);
-        } catch (IOException e) {
-            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
-        }
+        loadRepairsPage("All Status", allRepairsButton);
     }
 
     @FXML
@@ -281,6 +294,36 @@ public class DashboardController {
             controller.setBackNavigation(this::openAllRepairs);
             pageContent.getChildren().setAll(repairDetailsPage);
             setActiveMenuItem(allRepairsButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+    @FXML
+    private void openStatusRepairs(ActionEvent event) {
+        Button selectedButton = (Button) event.getSource();
+        String repairStatus = selectedButton.getText();
+        loadRepairsPage(repairStatus, selectedButton);
+    }
+
+    private void loadRepairsPage(String status, Button selectedButton) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/AllRepairs.fxml"
+                    )
+            );
+            Parent repairsPage = loader.load();
+            repairsPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/AllRepairs.css"
+                    )).toExternalForm()
+            );
+            pageContent.getChildren().setAll(repairsPage);
+            AllRepairsController controller = loader.getController();
+            controller.setStatusFilter(status);
+            controller.setNewRepairNavigation(this::openNewRepair);
+            controller.setRepairDetailsNavigation(this::openRepairDetails);
+            setActiveMenuItem(selectedButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }

@@ -89,22 +89,34 @@
                             onAction="#openAllRepairs"/>
 
                     <Button text="Received"
-                            styleClass="submenu-button"/>
+                            fx:id="receivedRepairsButton"
+                            styleClass="submenu-button"
+                            onAction="#openStatusRepairs"/>
 
                     <Button text="Diagnosing"
-                            styleClass="submenu-button"/>
+                            fx:id="diagnosingRepairsButton"
+                            styleClass="submenu-button"
+                            onAction="#openStatusRepairs"/>
 
                     <Button text="In Progress"
-                            styleClass="submenu-button"/>
+                            fx:id="inProgressRepairsButton"
+                            styleClass="submenu-button"
+                            onAction="#openStatusRepairs"/>
 
                     <Button text="Ready for Collection"
-                            styleClass="submenu-button"/>
+                            fx:id="readyForCollectionButton"
+                            styleClass="submenu-button"
+                            onAction="#openStatusRepairs"/>
 
                     <Button text="Collected"
-                            styleClass="submenu-button"/>
+                            fx:id="collectedRepairsButton"
+                            styleClass="submenu-button"
+                            onAction="#openStatusRepairs"/>
 
                     <Button text="Cancelled"
-                            styleClass="submenu-button"/>
+                            fx:id="cancelledRepairsButton"
+                            styleClass="submenu-button"
+                            onAction="#openStatusRepairs"/>
 
                 </VBox>
 

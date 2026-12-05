@@ -113,10 +113,12 @@
 
                         <VBox spacing="5">
 
-                            <Label text="All Repair Requests"
+                            <Label fx:id="repairsSectionTitle"
+                                   text="All Repair Requests"
                                    styleClass="section-title"/>
 
-                            <Label text="View and manage all registered repairs."
+                            <Label fx:id="repairsSectionSubtitle"
+                                   text="View and manage all registered repairs."
                                    styleClass="section-subtitle"/>
 
                         </VBox>

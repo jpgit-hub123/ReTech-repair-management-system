@@ -14,6 +14,12 @@ public class AllRepairsController {
     public Button previewDetailsButton;
 
     @FXML
+    public Label repairsSectionTitle;
+
+    @FXML
+    public Label repairsSectionSubtitle;
+
+    @FXML
     private Label totalRepairsLabel;
 
     @FXML
@@ -130,4 +136,20 @@ public class AllRepairsController {
             navigationOnAction.run();
         });
     }
+
+    public void setStatusFilter(String status) {
+        statusFilterComboBox.setValue(status);
+        if (status.equals("All Status")) {
+            repairsSectionTitle.setText("All Repair Requests");
+            repairsSectionSubtitle.setText(
+                    "View and manage all registered repairs."
+            );
+        } else {
+            repairsSectionTitle.setText(status + " Repairs");
+            repairsSectionSubtitle.setText(
+                    "View repair requests with " + status + " status."
+            );
+        }
+    }
+
 }
