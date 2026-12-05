@@ -137,7 +137,8 @@
 
                     <Button text="Add Spare Part"
                             fx:id="addSparePartButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openAddSparePart"/>
 
                     <Button text="Low Stock Parts"
                             fx:id="lowStockPartsButton"

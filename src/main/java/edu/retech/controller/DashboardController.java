@@ -355,6 +355,29 @@ public class DashboardController {
         loadSparePartsPage("Low Stock", lowStockPartsButton);
     }
 
+    @FXML
+    private void openAddSparePart() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/AddSparePart.fxml"
+                    )
+            );
+            Parent addSparePartPage = loader.load();
+            addSparePartPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/AddSparePart.css"
+                    )).toExternalForm()
+            );
+            AddSparePartController controller = loader.getController();
+            controller.setBackNavigation(this::openAllSpareParts);
+            pageContent.getChildren().setAll(addSparePartPage);
+            setActiveMenuItem(addSparePartButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
     private void loadSparePartsPage(String stockStatus, Button selectedButton) {
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -370,11 +393,13 @@ public class DashboardController {
             );
             AllSparePartsController controller = loader.getController();
             controller.setStockFilter(stockStatus);
+            controller.setAddPartNavigation(this::openAddSparePart);
             pageContent.getChildren().setAll(sparePartsPage);
             setActiveMenuItem(selectedButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }
     }
+
 }
 

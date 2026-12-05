@@ -148,4 +148,10 @@ public class AllSparePartsController {
         }
     }
 
+    public void setAddPartNavigation(Runnable navigationAction) {
+        addPartButton.setOnAction(event ->
+                navigationAction.run()
+        );
+    }
+
 }
