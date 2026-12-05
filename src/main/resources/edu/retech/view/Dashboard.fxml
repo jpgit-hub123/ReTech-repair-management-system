@@ -48,7 +48,7 @@
 
                 <Button text="Dashboard"
                         fx:id="dashboardButton"
-                        styleClass="menu-button-active"
+                        styleClass="menu-button"
                         onAction="#openDashboard"/>
 
                 <Button text="Customers"
@@ -68,7 +68,8 @@
 
                     <Button text="Add Customer"
                             fx:id="addCustomerButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openAddCustomer"/>
 
                 </VBox>
 

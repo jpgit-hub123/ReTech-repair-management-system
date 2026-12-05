@@ -53,6 +53,9 @@ public class DashboardController {
     public Button dashboardButton;
 
     @FXML
+    public Button addCustomerButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -110,21 +113,15 @@ public class DashboardController {
     private void setActiveMenuItem(Button selectedButton) {
 
         dashboardButton.getStyleClass().remove("menu-button-active");
-
-        if (!dashboardButton.getStyleClass().contains("menu-button")) {
-            dashboardButton.getStyleClass().add("menu-button");
-        }
-
         allCustomersButton.getStyleClass().remove("submenu-button-active");
+        addCustomerButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
-
-            dashboardButton.getStyleClass().remove("menu-button");
             dashboardButton.getStyleClass().add("menu-button-active");
-
         } else if (selectedButton == allCustomersButton) {
-
             allCustomersButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == addCustomerButton) {
+            addCustomerButton.getStyleClass().add("submenu-button-active");
         }
     }
 
@@ -172,24 +169,17 @@ public class DashboardController {
 
     @FXML
     private void openAllCustomers() {
-
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/edu/retech/view/AllCustomers.fxml")
             );
-
             Parent customersPage = loader.load();
-
             URL cssResource = Objects.requireNonNull(
                     getClass().getResource("/edu/retech/css/AllCustomers.css")
             );
-
             customersPage.getStylesheets().add(cssResource.toExternalForm());
-
             pageContent.getChildren().setAll(customersPage);
-
             setActiveMenuItem(allCustomersButton);
-
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }
@@ -199,6 +189,27 @@ public class DashboardController {
     public void openDashboard() {
         pageContent.getChildren().setAll(dashboardContent);
         setActiveMenuItem(dashboardButton);
+    }
+
+    @FXML
+    public void openAddCustomer() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/AddCustomer.fxml"
+                    )
+            );
+            Parent page = loader.load();
+            page.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/AddCustomer.css"
+                    )).toExternalForm()
+            );
+            pageContent.getChildren().setAll(page);
+            setActiveMenuItem(addCustomerButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
     }
 }
 
