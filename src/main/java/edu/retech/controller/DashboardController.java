@@ -87,6 +87,9 @@ public class DashboardController {
     public Button lowStockPartsButton;
 
     @FXML
+    public Button allInvoicesButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -156,6 +159,7 @@ public class DashboardController {
         allSparePartsButton.getStyleClass().remove("submenu-button-active");
         addSparePartButton.getStyleClass().remove("submenu-button-active");
         lowStockPartsButton.getStyleClass().remove("submenu-button-active");
+        allInvoicesButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
             dashboardButton.getStyleClass().add("menu-button-active");
@@ -176,6 +180,8 @@ public class DashboardController {
                 || selectedButton == addSparePartButton
                 || selectedButton == lowStockPartsButton) {
             selectedButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == allInvoicesButton) {
+            allInvoicesButton.getStyleClass().add("submenu-button-active");
         }
     }
 
@@ -401,5 +407,25 @@ public class DashboardController {
         }
     }
 
+    @FXML
+    public void openAllInvoices() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/AllInvoices.fxml"
+                    )
+            );
+            Parent invoicesPage = loader.load();
+            invoicesPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/AllInvoices.css"
+                    )).toExternalForm()
+            );
+            pageContent.getChildren().setAll(invoicesPage);
+            setActiveMenuItem(allInvoicesButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
 }
 
