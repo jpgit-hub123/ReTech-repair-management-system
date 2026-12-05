@@ -123,6 +123,10 @@
 
                         <Region HBox.hgrow="ALWAYS"/>
 
+                        <Button text="Preview Details"
+                                fx:id="previewDetailsButton"
+                                styleClass="secondary-button"/>
+
                         <Button text="+  New Repair"
                                 fx:id="newRepairButton"
                                 styleClass="primary-button"/>

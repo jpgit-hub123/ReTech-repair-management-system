@@ -11,6 +11,9 @@ import javafx.scene.control.TextField;
 public class AllRepairsController {
 
     @FXML
+    public Button previewDetailsButton;
+
+    @FXML
     private Label totalRepairsLabel;
 
     @FXML
@@ -116,6 +119,13 @@ public class AllRepairsController {
 
     public void setNewRepairNavigation(Runnable navigationOnAction) {
         newRepairButton.setOnAction(event ->
+        {
+            navigationOnAction.run();
+        });
+    }
+
+    public void setRepairDetailsNavigation(Runnable navigationOnAction) {
+        previewDetailsButton.setOnAction(event ->
         {
             navigationOnAction.run();
         });

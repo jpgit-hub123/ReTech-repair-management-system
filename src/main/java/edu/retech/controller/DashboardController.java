@@ -236,6 +236,7 @@ public class DashboardController {
             setActiveMenuItem(allRepairsButton);
             AllRepairsController controller = loader.getController();
             controller.setNewRepairNavigation(this::openNewRepair);
+            controller.setRepairDetailsNavigation(this::openRepairDetails);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }
@@ -256,6 +257,29 @@ public class DashboardController {
                     )).toExternalForm()
             );
             pageContent.getChildren().setAll(newRepairPage);
+            setActiveMenuItem(allRepairsButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    @FXML
+    private void openRepairDetails() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/RepairDetails.fxml"
+                    )
+            );
+            Parent repairDetailsPage = loader.load();
+            repairDetailsPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/RepairDetails.css"
+                    )).toExternalForm()
+            );
+            RepairDetailsController controller = loader.getController();
+            controller.setBackNavigation(this::openAllRepairs);
+            pageContent.getChildren().setAll(repairDetailsPage);
             setActiveMenuItem(allRepairsButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
