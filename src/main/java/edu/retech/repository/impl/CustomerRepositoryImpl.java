@@ -5,6 +5,8 @@ import edu.retech.model.Customer;
 import edu.retech.repository.CustomerRepository;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CustomerRepositoryImpl implements CustomerRepository {
 
@@ -38,6 +40,35 @@ public class CustomerRepositoryImpl implements CustomerRepository {
             return true;
 
         }
+    }
+
+    @Override
+    public List<Customer> findAll() throws SQLException {
+
+        List<Customer> customers = new ArrayList<>();
+
+        String sql = "SELECT customer_id, full_name, phone, email, address, created_at, is_active FROM customers " +
+                "ORDER BY created_at DESC";
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
+            ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+                Customer customer = new Customer(
+                        resultSet.getInt("customer_id"),
+                        resultSet.getString("full_name"),
+                        resultSet.getString("phone"),
+                        resultSet.getString("email"),
+                        resultSet.getString("address"),
+                        resultSet.getBoolean("is_active"),
+                        resultSet.getTimestamp("created_at").toLocalDateTime()
+                );
+                customers.add(customer);
+            }
+            return customers;
+        }
+
     }
 
     private void setNullableString(PreparedStatement statement, int parameterIndex, String value) throws SQLException {

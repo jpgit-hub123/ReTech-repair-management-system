@@ -300,6 +300,8 @@ public class DashboardController {
                     getClass().getResource("/edu/retech/css/AllCustomers.css")
             );
             customersPage.getStylesheets().add(cssResource.toExternalForm());
+            AllCustomersController controller = loader.getController();
+            controller.setAddCustomerNavigation(this::openAddCustomer);
             pageContent.getChildren().setAll(customersPage);
             setActiveMenuItem(allCustomersButton);
         } catch (IOException e) {

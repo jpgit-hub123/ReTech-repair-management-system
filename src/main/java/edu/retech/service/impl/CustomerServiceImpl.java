@@ -7,6 +7,8 @@ import edu.retech.repository.impl.CustomerRepositoryImpl;
 import edu.retech.service.CustomerService;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CustomerServiceImpl implements CustomerService {
 
@@ -40,6 +42,29 @@ public class CustomerServiceImpl implements CustomerService {
 
             throw e;
         }
+    }
+
+    @Override
+    public List<CustomerDTO> findAllCustomers() throws SQLException {
+
+        List<Customer> customers = customerRepository.findAll();
+
+        List<CustomerDTO> customerDTOs = new ArrayList<>();
+
+        for (Customer customer : customers) {
+            CustomerDTO customerDTO = new CustomerDTO(
+                    customer.getCustomerId(),
+                    customer.getFullName(),
+                    customer.getPhone(),
+                    customer.getEmail(),
+                    customer.getAddress(),
+                    customer.isActive(),
+                    customer.getCreatedAt()
+            );
+            customerDTOs.add(customerDTO);
+        }
+
+        return customerDTOs;
     }
 
     private String normalize(String value) {
