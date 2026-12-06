@@ -102,6 +102,9 @@ public class DashboardController {
     public Button allEmployeesButton;
 
     @FXML
+    public Button addEmployeeButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -559,11 +562,32 @@ public class DashboardController {
                             "/edu/retech/css/AllEmployees.css"
                     )).toExternalForm()
             );
+            AllEmployeesController controller = loader.getController();
+            controller.setAddEmployeeNavigation(this::openAddEmployee);
             pageContent.getChildren().setAll(invoiceDetailsPage);
             setActiveMenuItem(allEmployeesButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }
     }
+
+    @FXML
+    private void openAddEmployee() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/UserRegistration.fxml"
+                    )
+            );
+            Parent registrationPage = loader.load();
+            UserRegistrationController controller = loader.getController();
+            controller.setCancelNavigation(this::openAllEmployees);
+            pageContent.getChildren().setAll(registrationPage);
+            setActiveMenuItem(addEmployeeButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
 }
 

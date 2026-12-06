@@ -196,7 +196,8 @@
 
                     <Button text="Add Employee"
                             fx:id="addEmployeeButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openAddEmployee"/>
 
                 </VBox>
 

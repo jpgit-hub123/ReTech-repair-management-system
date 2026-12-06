@@ -114,4 +114,10 @@ public class AllEmployeesController {
                 TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
         );
     }
+
+    public void setAddEmployeeNavigation(Runnable navigationAction) {
+        addEmployeePageButton.setOnAction(event ->
+                navigationAction.run()
+        );
+    }
 }
