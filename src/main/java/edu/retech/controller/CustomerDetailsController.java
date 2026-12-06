@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 public class CustomerDetailsController {
 
@@ -40,6 +41,10 @@ public class CustomerDetailsController {
 
     private Runnable backNavigation;
 
+    private CustomerDTO customer;
+
+    private Consumer<CustomerDTO> editNavigation;
+
     public void setCustomer(CustomerDTO customer) {
 
         if (customer == null) {
@@ -47,6 +52,9 @@ public class CustomerDetailsController {
                     "Customer information cannot be null."
             );
         }
+
+        this.customer = customer;
+
         customerNameLabel.setText(customer.getFullName());
         customerIdLabel.setText("Customer ID: " + customer.getId());
         fullNameLabel.setText(customer.getFullName());
@@ -81,4 +89,15 @@ public class CustomerDetailsController {
         }
     }
 
+    public void setEditNavigation(Consumer<CustomerDTO> navigation) {
+        this.editNavigation = navigation;
+    }
+
+
+    @FXML
+    private void handleEdit() {
+        if (customer != null && editNavigation != null) {
+            editNavigation.accept(customer);
+        }
+    }
 }

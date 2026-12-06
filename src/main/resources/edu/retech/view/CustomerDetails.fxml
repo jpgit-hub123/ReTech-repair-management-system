@@ -55,10 +55,17 @@
 
                         <Region HBox.hgrow="ALWAYS"/>
 
-                        <Button text="← Back to Customers"
-                                fx:id="backButton"
-                                onAction="#handleBack"
-                                styleClass="secondary-button"/>
+                        <HBox spacing="10">
+
+                            <Button text="Edit Customer"
+                                    onAction="#handleEdit"
+                                    styleClass="primary-button"/>
+
+                            <Button text="← Back to Customers"
+                                    onAction="#handleBack"
+                                    styleClass="secondary-button"/>
+
+                        </HBox>
 
                     </HBox>
 

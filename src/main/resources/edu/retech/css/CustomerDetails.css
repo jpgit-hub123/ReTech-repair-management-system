@@ -95,3 +95,21 @@
 .secondary-button:hover {
     -fx-background-color: #334155;
 }
+
+.primary-button {
+    -fx-background-color: #3B82F6;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 18;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #2563EB;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #1D4ED8;
+}

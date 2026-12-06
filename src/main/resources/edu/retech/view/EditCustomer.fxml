@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.retech.controller.EditCustomerController"
+            styleClass="edit-customer-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="edit-customer-scroll">
+
+            <VBox spacing="25"
+                  styleClass="edit-customer-content">
+
+                <padding>
+                    <Insets top="25" right="30"
+                            bottom="30" left="30"/>
+                </padding>
+
+                <VBox spacing="10">
+
+                    <HBox spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"/>
+
+                        <Label text="Customers"/>
+
+                        <Label text="/"/>
+
+                        <Label text="Edit Customer"
+                               styleClass="breadcrumb-active"/>
+
+                    </HBox>
+
+                    <VBox spacing="6">
+
+                        <Label text="Edit Customer"
+                               styleClass="page-title"/>
+
+                        <Label text="Update customer information and save your changes."
+                               styleClass="page-subtitle"
+                               wrapText="true"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <VBox spacing="22"
+                      styleClass="form-panel">
+
+                    <VBox spacing="6">
+
+                        <Label text="Customer Information"
+                               styleClass="section-title"/>
+
+                        <Label text="Update the customer's personal and contact details."
+                               styleClass="section-subtitle"/>
+
+                    </VBox>
+
+                    <VBox spacing="8">
+
+                        <Label text="Customer ID"
+                               styleClass="field-label"/>
+
+                        <Label fx:id="customerIdLabel"
+                               text="Customer ID: —"
+                               styleClass="customer-id-label"/>
+
+                    </VBox>
+
+                    <VBox spacing="8">
+
+                        <Label text="Full Name *"
+                               styleClass="field-label"/>
+
+                        <TextField fx:id="fullNameField"
+                                   promptText="Enter customer full name"
+                                   styleClass="input-field"/>
+
+                    </VBox>
+
+                    <GridPane hgap="20" vgap="18">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Phone Number *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="phoneNumberField"
+                                       promptText="Enter phone number"
+                                       styleClass="input-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Email Address"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="emailField"
+                                       promptText="Enter email address"
+                                       styleClass="input-field"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                    <VBox spacing="8">
+
+                        <Label text="Address"
+                               styleClass="field-label"/>
+
+                        <TextArea fx:id="addressField"
+                                  promptText="Enter customer address"
+                                  prefRowCount="3"
+                                  wrapText="true"
+                                  styleClass="input-area"/>
+
+                    </VBox>
+
+                    <Label text="* Required fields"
+                           styleClass="required-label"/>
+
+                </VBox>
+
+                <HBox alignment="CENTER_RIGHT"
+                      spacing="12">
+
+                    <Button text="Cancel"
+                            onAction="#handleCancel"
+                            styleClass="secondary-button"/>
+
+                    <Button text="Save Changes"
+                            fx:id="saveChangesButton"
+                            styleClass="primary-button"/>
+
+                </HBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

@@ -748,6 +748,7 @@ public class DashboardController {
             CustomerDetailsController controller = loader.getController();
             controller.setCustomer(customer);
             controller.setBackNavigation(this::openAllCustomers);
+            controller.setEditNavigation(this::openEditCustomer);
             pageContent.getChildren().setAll(customerDetailsPage);
             setActiveMenuItem(allCustomersButton);
         } catch (IOException e) {
@@ -759,5 +760,36 @@ public class DashboardController {
         }
     }
 
+    @FXML
+    private void openEditCustomer(CustomerDTO customer) {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/EditCustomer.fxml"
+                    )
+            );
+            Parent editCustomerPage = loader.load();
+            editCustomerPage.getStylesheets().add(
+                    Objects.requireNonNull(
+                            getClass().getResource(
+                                    "/edu/retech/css/EditCustomer.css"
+                            )
+                    ).toExternalForm()
+            );
+            EditCustomerController controller = loader.getController();
+            controller.setCustomer(customer);
+            controller.setCancelNavigation(() -> openCustomerDetails(customer));
+            pageContent.getChildren().setAll(editCustomerPage);
+            setActiveMenuItem(allCustomersButton);
+        } catch (IOException e) {
+
+            logger.log(
+                    Level.SEVERE,
+                    "Failed to load edit customer page.",
+                    e
+            );
+        }
+    }
 }
 

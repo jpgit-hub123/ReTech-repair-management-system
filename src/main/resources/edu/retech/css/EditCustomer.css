@@ -1,0 +1,122 @@
+.edit-customer-root,
+.edit-customer-scroll,
+.edit-customer-scroll > .viewport,
+.edit-customer-content {
+    -fx-background-color: #0F172A;
+}
+
+.edit-customer-scroll {
+    -fx-border-color: transparent;
+}
+
+.page-title {
+    -fx-text-fill: #F8FAFC;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 13px;
+}
+
+.breadcrumb-label {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 12px;
+}
+
+.breadcrumb-active {
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 12px;
+}
+
+.form-panel {
+    -fx-background-color: #1E293B;
+    -fx-background-radius: 10;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10;
+    -fx-padding: 25;
+}
+
+.section-title {
+    -fx-text-fill: #F8FAFC;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.section-subtitle {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 12px;
+}
+
+.field-label {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.customer-id-label {
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.required-label {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 11px;
+}
+
+.input-field,
+.input-area {
+    -fx-background-color: #263449;
+    -fx-text-fill: #F8FAFC;
+    -fx-prompt-text-fill: #64748B;
+    -fx-font-size: 13px;
+    -fx-background-radius: 7;
+    -fx-border-color: #334155;
+    -fx-border-radius: 7;
+    -fx-padding: 11;
+}
+
+.input-field:focused,
+.input-area:focused {
+    -fx-border-color: #3B82F6;
+}
+
+.input-area .content {
+    -fx-background-color: #263449;
+}
+
+.input-area {
+    -fx-padding: 5;
+}
+
+.primary-button {
+    -fx-background-color: #3B82F6;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 22;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #2563EB;
+}
+
+.secondary-button {
+    -fx-background-color: #263449;
+    -fx-text-fill: #F8FAFC;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 22;
+    -fx-background-radius: 7;
+    -fx-border-color: #334155;
+    -fx-border-radius: 7;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #334155;
+}
