@@ -179,6 +179,7 @@ public class DashboardController {
         allPaymentsButton.getStyleClass().remove("submenu-button-active");
         paymentHistoryButton.getStyleClass().remove("submenu-button-active");
         allEmployeesButton.getStyleClass().remove("submenu-button-active");
+        addEmployeeButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
             dashboardButton.getStyleClass().add("menu-button-active");
@@ -209,6 +210,8 @@ public class DashboardController {
             paymentHistoryButton.getStyleClass().add("submenu-button-active");
         } else if (selectedButton == allEmployeesButton) {
             allEmployeesButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == addEmployeeButton) {
+            addEmployeeButton.getStyleClass().add("submenu-button-active");
         }
     }
 
@@ -606,12 +609,36 @@ public class DashboardController {
             );
             EmployeeDetailsController controller = loader.getController();
             controller.setBackNavigation(this::openAllEmployees);
+            controller.setEditNavigation(this::openEditEmployee);
             pageContent.getChildren().setAll(employeeDetailsPage);
             setActiveMenuItem(allEmployeesButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }
-
     }
+
+    @FXML
+    private void openEditEmployee() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/EditEmployee.fxml"
+                    )
+            );
+            Parent editEmployeePage = loader.load();
+            editEmployeePage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/EditEmployee.css"
+                    )).toExternalForm()
+            );
+            EditEmployeeController controller = loader.getController();
+            controller.setCancelNavigation(this::openEmployeeDetails);
+            pageContent.getChildren().setAll(editEmployeePage);
+            setActiveMenuItem(allEmployeesButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
 }
 

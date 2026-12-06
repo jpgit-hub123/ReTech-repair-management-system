@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.retech.controller.EditEmployeeController"
+            styleClass="edit-employee-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="edit-employee-scroll">
+
+            <VBox spacing="22"
+                  styleClass="edit-employee-content">
+
+                <VBox spacing="12">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="User Management"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Edit Employee"
+                               styleClass="breadcrumb-current"/>
+
+                    </HBox>
+
+                    <VBox spacing="6">
+
+                        <Label text="Edit Employee"
+                               styleClass="page-title"/>
+
+                        <Label text="Update employee account information and access settings."
+                               styleClass="page-subtitle"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <VBox styleClass="form-card"
+                      spacing="20">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="01"
+                                   styleClass="section-number"/>
+
+                            <Label text="Employee Information"
+                                   styleClass="form-section-title"/>
+
+                        </HBox>
+
+                        <Label text="Review and update the employee's personal and account information."
+                               styleClass="form-section-description"/>
+
+                    </VBox>
+
+                    <GridPane hgap="20" vgap="18">
+
+                        <columnConstraints>
+
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+
+                        </columnConstraints>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Employee ID"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="employeeIdField"
+                                       editable="false"
+                                       promptText="Employee ID"
+                                       styleClass="read-only-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Username"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="usernameField"
+                                       editable="false"
+                                       promptText="Username"
+                                       styleClass="read-only-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Full Name *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="fullNameField"
+                                       promptText="Enter employee full name"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Email Address *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="emailField"
+                                       promptText="Enter email address"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                </VBox>
+
+                <VBox styleClass="form-card"
+                      spacing="20">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="02"
+                                   styleClass="section-number"/>
+
+                            <Label text="Account Settings"
+                                   styleClass="form-section-title"/>
+
+                        </HBox>
+
+                        <Label text="Manage employee role and account availability."
+                               styleClass="form-section-description"/>
+
+                    </VBox>
+
+
+                    <GridPane hgap="20" vgap="18">
+
+                        <columnConstraints>
+
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+
+                        </columnConstraints>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Employee Role *"
+                                   styleClass="field-label"/>
+
+                            <ComboBox fx:id="roleComboBox"
+                                      promptText="Select employee role"
+                                      maxWidth="Infinity"
+                                      styleClass="form-combo"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Account Status *"
+                                   styleClass="field-label"/>
+
+                            <ComboBox fx:id="statusComboBox"
+                                      promptText="Select account status"
+                                      maxWidth="Infinity"
+                                      styleClass="form-combo"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="10"
+                          styleClass="information-box">
+
+                        <Label text="ⓘ"
+                               styleClass="information-icon"/>
+
+                        <Label text="Deactivating an account prevents the employee from logging into ReTech."
+                               styleClass="information-text"
+                               wrapText="true"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <Label fx:id="messageLabel"
+                       wrapText="true"
+                       styleClass="message-label"/>
+
+                <Label text="* Required fields"
+                       styleClass="required-note"/>
+
+                <HBox alignment="CENTER_RIGHT"
+                      spacing="12"
+                      styleClass="form-footer">
+
+                    <Button text="Cancel"
+                            fx:id="cancelButton"
+                            styleClass="secondary-button"/>
+
+                    <Button text="Save Changes"
+                            fx:id="saveChangesButton"
+                            styleClass="primary-button"/>
+
+                </HBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>
