@@ -213,23 +213,28 @@
 
                     <Button text="Repair Reports"
                             fx:id="repairReportsButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openReport"/>
 
                     <Button text="Revenue Reports"
                             fx:id="revenueReportsButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openReport"/>
 
                     <Button text="Spare Parts Reports"
                             fx:id="sparePartsReportsButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openReport"/>
 
                     <Button text="Customer Reports"
                             fx:id="customerReportsButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openReport"/>
 
                     <Button text="Technician Reports"
                             fx:id="technicianReportsButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openReport"/>
 
                 </VBox>
 

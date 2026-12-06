@@ -105,6 +105,21 @@ public class DashboardController {
     public Button addEmployeeButton;
 
     @FXML
+    public Button repairReportsButton;
+
+    @FXML
+    public Button revenueReportsButton;
+
+    @FXML
+    public Button sparePartsReportsButton;
+
+    @FXML
+    public Button customerReportsButton;
+
+    @FXML
+    public Button technicianReportsButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -180,6 +195,11 @@ public class DashboardController {
         paymentHistoryButton.getStyleClass().remove("submenu-button-active");
         allEmployeesButton.getStyleClass().remove("submenu-button-active");
         addEmployeeButton.getStyleClass().remove("submenu-button-active");
+        repairReportsButton.getStyleClass().remove("submenu-button-active");
+        revenueReportsButton.getStyleClass().remove("submenu-button-active");
+        sparePartsReportsButton.getStyleClass().remove("submenu-button-active");
+        customerReportsButton.getStyleClass().remove("submenu-button-active");
+        technicianReportsButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
             dashboardButton.getStyleClass().add("menu-button-active");
@@ -212,6 +232,12 @@ public class DashboardController {
             allEmployeesButton.getStyleClass().add("submenu-button-active");
         } else if (selectedButton == addEmployeeButton) {
             addEmployeeButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == repairReportsButton
+                || selectedButton == revenueReportsButton
+                || selectedButton == sparePartsReportsButton
+                || selectedButton == customerReportsButton
+                || selectedButton == technicianReportsButton) {
+            selectedButton.getStyleClass().add("submenu-button-active");
         }
     }
 
@@ -640,5 +666,31 @@ public class DashboardController {
         }
     }
 
+    @FXML
+    private void openReport(ActionEvent event) {
+        Button selectedButton = (Button) event.getSource();
+        String reportType = selectedButton.getText();
+        loadReportPage(reportType, selectedButton);
+    }
+
+    private void loadReportPage(String reportType, Button selectedButton) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/edu/retech/view/Reports.fxml")
+            );
+            Parent reportsPage = loader.load();
+            reportsPage.getStylesheets().add(
+                    Objects.requireNonNull(
+                            getClass().getResource("/edu/retech/css/Reports.css")
+                    ).toExternalForm()
+            );
+            ReportsController controller = loader.getController();
+            controller.setReportType(reportType);
+            pageContent.getChildren().setAll(reportsPage);
+            setActiveMenuItem(selectedButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
 }
 

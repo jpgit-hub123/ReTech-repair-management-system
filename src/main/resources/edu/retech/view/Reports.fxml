@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.retech.controller.ReportsController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            styleClass="reports-scroll">
+
+    <VBox spacing="22"
+          styleClass="reports-page">
+
+        <padding>
+            <Insets top="25" right="30" bottom="30" left="30"/>
+        </padding>
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="15">
+
+            <VBox spacing="6">
+
+                <Label fx:id="reportTitleLabel"
+                       text="Repair Reports"
+                       styleClass="page-title"/>
+
+                <Label fx:id="reportDescriptionLabel"
+                       text="View and analyze repair center performance."
+                       styleClass="page-description"
+                       wrapText="true"/>
+
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Export Report"
+                    styleClass="secondary-button"/>
+
+        </HBox>
+
+        <HBox spacing="15"
+              alignment="CENTER_LEFT"
+              styleClass="filter-panel">
+
+            <VBox spacing="7">
+
+                <Label text="From Date"
+                       styleClass="field-label"/>
+
+                <DatePicker fx:id="fromDatePicker"
+                            prefWidth="155"/>
+
+            </VBox>
+
+            <VBox spacing="7">
+
+                <Label text="To Date"
+                       styleClass="field-label"/>
+
+                <DatePicker fx:id="toDatePicker"
+                            prefWidth="155"/>
+
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox spacing="7">
+
+                <Label text=" "
+                       styleClass="field-label"/>
+
+                <Button text="Generate Report"
+                        styleClass="primary-button"/>
+
+            </VBox>
+
+        </HBox>
+
+        <GridPane hgap="15"
+                  vgap="15">
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <VBox GridPane.columnIndex="0"
+                  styleClass="summary-card"
+                  spacing="12">
+
+                <Label fx:id="card1Title"
+                       text="Total Repairs"
+                       styleClass="card-title"/>
+
+                <Label fx:id="card1Value"
+                       text="125"
+                       styleClass="card-value"/>
+
+            </VBox>
+
+            <VBox GridPane.columnIndex="1"
+                  styleClass="summary-card"
+                  spacing="12">
+
+                <Label fx:id="card2Title"
+                       text="Completed"
+                       styleClass="card-title"/>
+
+                <Label fx:id="card2Value"
+                       text="85"
+                       styleClass="card-value"/>
+
+            </VBox>
+
+            <VBox GridPane.columnIndex="2"
+                  styleClass="summary-card"
+                  spacing="12">
+
+                <Label fx:id="card3Title"
+                       text="In Progress"
+                       styleClass="card-title"/>
+
+                <Label fx:id="card3Value"
+                       text="25"
+                       styleClass="card-value"/>
+
+            </VBox>
+
+            <VBox GridPane.columnIndex="3"
+                  styleClass="summary-card"
+                  spacing="12">
+
+                <Label fx:id="card4Title"
+                       text="Pending"
+                       styleClass="card-title"/>
+
+                <Label fx:id="card4Value"
+                       text="15"
+                       styleClass="card-value"/>
+
+            </VBox>
+
+        </GridPane>
+
+        <VBox spacing="15"
+              styleClass="content-panel">
+
+            <HBox alignment="CENTER_LEFT">
+
+                <Label fx:id="chartTitleLabel"
+                       text="Repairs by Month"
+                       styleClass="section-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Sample Preview Data"
+                       styleClass="preview-label"/>
+
+            </HBox>
+
+            <BarChart fx:id="reportChart"
+                      animated="false"
+                      legendVisible="false"
+                      prefHeight="280"
+                      minHeight="250">
+
+                <xAxis>
+                    <CategoryAxis fx:id="chartXAxis"
+                                  label="Period"/>
+                </xAxis>
+
+                <yAxis>
+                    <NumberAxis fx:id="chartYAxis"
+                                label="Count"/>
+                </yAxis>
+
+            </BarChart>
+
+        </VBox>
+
+        <VBox spacing="15"
+              styleClass="content-panel">
+
+            <HBox alignment="CENTER_LEFT">
+
+                <Label fx:id="tableTitleLabel"
+                       text="Repair Records"
+                       styleClass="section-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Report Details"
+                       styleClass="preview-label"/>
+
+            </HBox>
+
+            <TableView fx:id="reportTable"
+                       prefHeight="300"
+                       minHeight="250">
+
+                <placeholder>
+                    <Label text="No report records available."
+                           styleClass="table-placeholder"/>
+                </placeholder>
+
+            </TableView>
+
+        </VBox>
+
+    </VBox>
+
+</ScrollPane>
