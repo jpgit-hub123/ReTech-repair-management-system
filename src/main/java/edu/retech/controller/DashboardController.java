@@ -93,6 +93,9 @@ public class DashboardController {
     public Button createInvoiceButton;
 
     @FXML
+    public Button allPaymentsButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -164,6 +167,7 @@ public class DashboardController {
         lowStockPartsButton.getStyleClass().remove("submenu-button-active");
         allInvoicesButton.getStyleClass().remove("submenu-button-active");
         createInvoiceButton.getStyleClass().remove("submenu-button-active");
+        allPaymentsButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
             dashboardButton.getStyleClass().add("menu-button-active");
@@ -188,6 +192,8 @@ public class DashboardController {
             allInvoicesButton.getStyleClass().add("submenu-button-active");
         } else if (selectedButton == createInvoiceButton) {
             createInvoiceButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == allPaymentsButton) {
+            allPaymentsButton.getStyleClass().add("submenu-button-active");
         }
     }
 
@@ -478,6 +484,27 @@ public class DashboardController {
             controller.setBackNavigation(this::openAllInvoices);
             pageContent.getChildren().setAll(invoiceDetailsPage);
             setActiveMenuItem(allInvoicesButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    @FXML
+    private void openAllPayments() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/AllPayments.fxml"
+                    )
+            );
+            Parent invoiceDetailsPage = loader.load();
+            invoiceDetailsPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/AllPayments.css"
+                    )).toExternalForm()
+            );
+            pageContent.getChildren().setAll(invoiceDetailsPage);
+            setActiveMenuItem(allPaymentsButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }

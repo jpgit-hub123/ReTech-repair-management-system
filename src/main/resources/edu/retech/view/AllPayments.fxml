@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.retech.controller.AllPaymentsController"
+            styleClass="payments-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="payments-scroll">
+
+            <VBox styleClass="payments-content"
+                  spacing="22">
+
+                <VBox spacing="12">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Invoices &amp; Payments"
+                               styleClass="breadcrumb-current"/>
+
+                    </HBox>
+
+                    <VBox spacing="6">
+
+                        <Label text="Payment Management"
+                               styleClass="page-title"/>
+
+                        <Label text="Monitor and manage all payments received from customers."
+                               styleClass="page-subtitle"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <GridPane hgap="15"
+                          vgap="15"
+                          styleClass="summary-grid">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                    </columnConstraints>
+
+                    <VBox GridPane.columnIndex="0"
+                          styleClass="summary-card">
+
+                        <Label text="TOTAL PAYMENTS"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="totalPaymentsLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="1"
+                          styleClass="summary-card">
+
+                        <Label text="CASH PAYMENTS"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="cashPaymentsLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="2"
+                          styleClass="summary-card">
+
+                        <Label text="CARD PAYMENTS"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="cardPaymentsLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="3"
+                          styleClass="summary-card">
+
+                        <Label text="TOTAL COLLECTED"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="totalCollectedLabel"
+                               text="Rs. 0.00"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                </GridPane>
+
+                <VBox styleClass="payments-section"
+                      spacing="18">
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <VBox spacing="5">
+
+                            <Label text="All Payments"
+                                   styleClass="section-title"/>
+
+                            <Label text="View and track all recorded customer payments."
+                                   styleClass="section-subtitle"/>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="12"
+                          styleClass="filter-container">
+
+                        <TextField fx:id="searchField"
+                                   promptText="Search payment ID, invoice ID or customer..."
+                                   styleClass="search-field"
+                                   HBox.hgrow="ALWAYS"/>
+
+                        <ComboBox fx:id="paymentMethodComboBox"
+                                  prefWidth="160"
+                                  promptText="All Methods"
+                                  styleClass="filter-combo"/>
+
+                        <DatePicker fx:id="paymentDatePicker"
+                                    promptText="Payment Date"
+                                    prefWidth="150"
+                                    styleClass="filter-date-picker"/>
+
+                        <Button text="Clear Filters"
+                                fx:id="clearFiltersButton"
+                                styleClass="secondary-button"/>
+
+                    </HBox>
+
+                    <TableView fx:id="paymentsTable"
+                               styleClass="payments-table"
+                               prefHeight="420">
+
+                        <columns>
+
+                            <TableColumn fx:id="paymentIdColumn"
+                                         text="Payment ID"
+                                         prefWidth="110"/>
+
+                            <TableColumn fx:id="invoiceIdColumn"
+                                         text="Invoice ID"
+                                         prefWidth="110"/>
+
+                            <TableColumn fx:id="customerColumn"
+                                         text="Customer"
+                                         prefWidth="165"/>
+
+                            <TableColumn fx:id="paymentDateColumn"
+                                         text="Payment Date"
+                                         prefWidth="140"/>
+
+                            <TableColumn fx:id="paymentMethodColumn"
+                                         text="Payment Method"
+                                         prefWidth="135"/>
+
+                            <TableColumn fx:id="amountColumn"
+                                         text="Amount (LKR)"
+                                         prefWidth="135"/>
+
+                            <TableColumn fx:id="receivedByColumn"
+                                         text="Received By"
+                                         prefWidth="140"/>
+
+                            <TableColumn fx:id="actionsColumn"
+                                         text="Actions"
+                                         prefWidth="90"/>
+
+                        </columns>
+
+                        <placeholder>
+
+                            <Label text="No payment records found."
+                                   styleClass="table-placeholder"/>
+
+                        </placeholder>
+
+                    </TableView>
+
+                    <HBox alignment="CENTER_RIGHT"
+                          spacing="15"
+                          styleClass="pagination-container">
+
+                        <Label text="Showing"
+                               styleClass="pagination-text"/>
+
+                        <Label fx:id="showingCountLabel"
+                               text="0 - 0"
+                               styleClass="pagination-value"/>
+
+                        <Label text="of"
+                               styleClass="pagination-text"/>
+
+                        <Label fx:id="totalCountLabel"
+                               text="0"
+                               styleClass="pagination-value"/>
+
+                        <Button text="Previous"
+                                fx:id="previousPageButton"
+                                styleClass="pagination-button"/>
+
+                        <Label fx:id="currentPageLabel"
+                               text="1"
+                               styleClass="page-number"/>
+
+                        <Button text="Next"
+                                fx:id="nextPageButton"
+                                styleClass="pagination-button"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

@@ -169,7 +169,8 @@
 
                     <Button text="All Payments"
                             fx:id="allPaymentsButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openAllPayments"/>
 
                     <Button text="Payment History"
                             fx:id="paymentHistoryButton"
