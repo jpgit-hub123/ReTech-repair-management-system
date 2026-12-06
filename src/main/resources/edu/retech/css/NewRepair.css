@@ -217,3 +217,32 @@
 .secondary-button:hover {
     -fx-background-color: #334155;
 }
+
+.date-picker-popup {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #334155;
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #263449;
+}
+
+.date-picker-popup .month-year-pane .label,
+.date-picker-popup .month-year-pane .spinner-label {
+    -fx-text-fill: #F8FAFC;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup .month-year-pane .spinner .button {
+    -fx-background-color: transparent;
+}
+
+.date-picker-popup .month-year-pane .spinner .button:hover {
+    -fx-background-color: #334155;
+}
+
+.date-picker-popup .month-year-pane .spinner .button .left-arrow,
+.date-picker-popup .month-year-pane .spinner .button .right-arrow {
+    -fx-background-color: #CBD5E1;
+}
