@@ -12,6 +12,9 @@ import javafx.scene.control.TextField;
 public class AllInvoicesController {
 
     @FXML
+    public Button previewDetailsButton;
+
+    @FXML
     private Label totalInvoicesLabel;
 
     @FXML
@@ -110,6 +113,13 @@ public class AllInvoicesController {
     // Navigation to Create Invoice screen
     public void setCreateInvoiceNavigation(Runnable navigationAction) {
         createInvoiceButton.setOnAction(event ->
+                navigationAction.run()
+        );
+    }
+
+    // Navigation to Invoice details screen
+    public void setInvoiceDetailsNavigation(Runnable navigationAction) {
+        previewDetailsButton.setOnAction(event ->
                 navigationAction.run()
         );
     }

@@ -108,7 +108,8 @@
                 <VBox styleClass="invoices-section"
                       spacing="18">
 
-                    <HBox alignment="CENTER_LEFT">
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="12">
 
                         <VBox spacing="5">
 
@@ -121,6 +122,10 @@
                         </VBox>
 
                         <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="Preview Details"
+                                fx:id="previewDetailsButton"
+                                styleClass="secondary-button"/>
 
                         <Button text="+  Create Invoice"
                                 fx:id="createInvoiceButton"

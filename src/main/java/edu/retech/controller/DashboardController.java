@@ -429,6 +429,7 @@ public class DashboardController {
             );
             AllInvoicesController controller = loader.getController();
             controller.setCreateInvoiceNavigation(this::openCreateInvoice);
+            controller.setInvoiceDetailsNavigation(this::openInvoiceDetails);
             pageContent.getChildren().setAll(invoicesPage);
             setActiveMenuItem(allInvoicesButton);
         } catch (IOException e) {
@@ -454,6 +455,29 @@ public class DashboardController {
             controller.setCancelNavigation(this::openAllInvoices);
             pageContent.getChildren().setAll(createInvoicePage);
             setActiveMenuItem(createInvoiceButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    @FXML
+    private void openInvoiceDetails() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/InvoiceDetails.fxml"
+                    )
+            );
+            Parent invoiceDetailsPage = loader.load();
+            invoiceDetailsPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/InvoiceDetails.css"
+                    )).toExternalForm()
+            );
+            InvoiceDetailsController controller = loader.getController();
+            controller.setBackNavigation(this::openAllInvoices);
+            pageContent.getChildren().setAll(invoiceDetailsPage);
+            setActiveMenuItem(allInvoicesButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }
