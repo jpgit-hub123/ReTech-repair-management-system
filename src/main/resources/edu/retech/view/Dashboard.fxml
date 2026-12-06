@@ -240,7 +240,8 @@
 
                 <Button text="Logout"
                         fx:id="logoutButton"
-                        styleClass="logout-button"/>
+                        styleClass="logout-button"
+                        onAction="#handleLogout"/>
 
             </VBox>
 

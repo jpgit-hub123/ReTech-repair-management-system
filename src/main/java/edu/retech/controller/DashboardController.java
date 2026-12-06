@@ -8,10 +8,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Side;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
@@ -120,6 +122,9 @@ public class DashboardController {
     public Button technicianReportsButton;
 
     @FXML
+    public Button logoutButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -139,6 +144,7 @@ public class DashboardController {
         MenuItem profileItem = new MenuItem("My Profile");
         MenuItem passwordItem = new MenuItem("Change Password");
         MenuItem logoutItem = new MenuItem("Logout");
+        logoutItem.setOnAction(e -> handleLogout());
         profileMenu.getItems().setAll(
                 profileItem,
                 passwordItem,
@@ -692,5 +698,45 @@ public class DashboardController {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }
     }
+
+    @FXML
+    private void handleLogout() {
+
+        try {
+
+            // Load Login screen
+            Parent loginPage = FXMLLoader.load(
+                    Objects.requireNonNull(
+                            getClass().getResource("/edu/retech/view/Login.fxml")
+                    )
+            );
+
+            // Get current application window
+            Stage stage = (Stage) pageContent.getScene().getWindow();
+
+            // Clear current user session
+            SessionManager.clearSession();
+
+            // Hide profile menu if it is open
+            profileMenu.hide();
+
+            // Navigate to Login screen
+            stage.setScene(new Scene(loginPage));
+
+            // Restore Login window dimensions
+            stage.setWidth(1100);
+            stage.setHeight(700);
+            stage.centerOnScreen();
+
+        } catch (IOException e) {
+
+            logger.log(
+                    Level.SEVERE,
+                    "Failed to logout and load the login screen.",
+                    e
+            );
+        }
+    }
+
 }
 
