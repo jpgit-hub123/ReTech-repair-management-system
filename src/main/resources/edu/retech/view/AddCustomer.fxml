@@ -147,8 +147,9 @@
                     <Button text="Cancel"
                             styleClass="secondary-button"/>
 
-                    <Button text="Add Customer"
-                            styleClass="primary-button"/>
+                    <Button text="Save Customer"
+                            styleClass="primary-button"
+                            onAction="#handleSave"/>
 
                 </HBox>
 

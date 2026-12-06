@@ -9,6 +9,7 @@ public class Customer {
     private String phone;
     private String email;
     private String address;
+    private Boolean active;
     private LocalDateTime createdAt;
 
     public Customer() {
@@ -21,12 +22,13 @@ public class Customer {
         this.address = address;
     }
 
-    public Customer(int customerId, String fullName, String phone, String email, String address, LocalDateTime createdAt) {
+    public Customer(int customerId, String fullName, String phone, String email, String address, Boolean active, LocalDateTime createdAt) {
         this.customerId = customerId;
         this.fullName = fullName;
         this.phone = phone;
         this.email = email;
         this.address = address;
+        this.active =active;
         this.createdAt = createdAt;
     }
 
@@ -68,6 +70,14 @@ public class Customer {
 
     public void setAddress(String address) {
         this.address = address;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     public LocalDateTime getCreatedAt() {
