@@ -164,7 +164,8 @@
 
                     <Button text="Create Invoice"
                             fx:id="createInvoiceButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openCreateInvoice"/>
 
                     <Button text="All Payments"
                             fx:id="allPaymentsButton"

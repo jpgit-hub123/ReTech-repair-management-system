@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.retech.controller.CreateInvoiceController"
+            styleClass="create-invoice-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="create-invoice-scroll">
+
+            <VBox styleClass="create-invoice-content"
+                  spacing="22">
+
+                <VBox spacing="12">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Invoices &amp; Payments"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Create Invoice"
+                               styleClass="breadcrumb-current"/>
+
+                    </HBox>
+
+                    <VBox spacing="6">
+
+                        <Label text="Create New Invoice"
+                               styleClass="page-title"/>
+
+                        <Label text="Generate an invoice for a completed repair request."
+                               styleClass="page-subtitle"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <VBox styleClass="form-card"
+                      spacing="18">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="01"
+                                   styleClass="section-number"/>
+
+                            <Label text="Repair Selection"
+                                   styleClass="section-title"/>
+
+                        </HBox>
+
+                        <Label text="Select a repair that is ready for collection."
+                               styleClass="section-subtitle"/>
+
+                    </VBox>
+
+                    <VBox spacing="8">
+
+                        <Label text="Repair Request *"
+                               styleClass="field-label"/>
+
+                        <ComboBox fx:id="repairComboBox"
+                                  promptText="Select a completed repair"
+                                  maxWidth="Infinity"
+                                  styleClass="form-combo"/>
+
+                    </VBox>
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8"
+                          styleClass="information-box">
+
+                        <Label text="ⓘ"
+                               styleClass="information-icon"/>
+
+                        <Label text="Only repairs ready for collection should be invoiced."
+                               styleClass="information-text"
+                               wrapText="true"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <HBox spacing="18">
+
+                    <VBox styleClass="form-card"
+                          spacing="16"
+                          HBox.hgrow="ALWAYS">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+
+                            <Label text="02"
+                                   styleClass="section-number"/>
+
+                            <Label text="Customer Information"
+                                   styleClass="section-title"/>
+
+                        </HBox>
+
+                        <VBox spacing="6">
+
+                            <Label text="Customer Name"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="customerNameLabel"
+                                   text="—"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="6">
+
+                            <Label text="Phone Number"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="customerPhoneLabel"
+                                   text="—"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="6">
+
+                            <Label text="Email Address"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="customerEmailLabel"
+                                   text="—"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                    </VBox>
+
+                    <VBox styleClass="form-card"
+                          spacing="16"
+                          HBox.hgrow="ALWAYS">
+
+                        <Label text="Device Information"
+                               styleClass="section-title"/>
+
+                        <VBox spacing="6">
+
+                            <Label text="Device"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="deviceLabel"
+                                   text="—"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="6">
+
+                            <Label text="Brand &amp; Model"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="deviceModelLabel"
+                                   text="—"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="6">
+
+                            <Label text="Repair ID"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="repairIdLabel"
+                                   text="—"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                    </VBox>
+
+                </HBox>
+
+                <VBox styleClass="form-card"
+                      spacing="18">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="03"
+                                   styleClass="section-number"/>
+
+                            <Label text="Spare Parts &amp; Services"
+                                   styleClass="section-title"/>
+
+                        </HBox>
+
+                        <Label text="Review the spare parts and service charges associated with this repair."
+                               styleClass="section-subtitle"/>
+
+                    </VBox>
+
+                    <Label text="Spare Parts"
+                           styleClass="subsection-title"/>
+
+                    <TableView fx:id="invoicePartsTable"
+                               styleClass="invoice-parts-table"
+                               prefHeight="200">
+
+                        <columns>
+
+                            <TableColumn fx:id="partNameColumn"
+                                         text="Part Name"
+                                         prefWidth="250"/>
+
+                            <TableColumn fx:id="quantityColumn"
+                                         text="Quantity"
+                                         prefWidth="100"/>
+
+                            <TableColumn fx:id="unitPriceColumn"
+                                         text="Unit Price"
+                                         prefWidth="150"/>
+
+                            <TableColumn fx:id="lineTotalColumn"
+                                         text="Total"
+                                         prefWidth="150"/>
+
+                        </columns>
+
+                        <placeholder>
+
+                            <Label text="No spare parts added."
+                                   styleClass="table-placeholder"/>
+
+                        </placeholder>
+
+                    </TableView>
+
+                    <Separator styleClass="invoice-separator"/>
+
+                    <Label text="Service Charges"
+                           styleClass="subsection-title"/>
+
+                    <GridPane hgap="20"
+                              vgap="16">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Labor Charges (LKR)"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="laborChargeField"
+                                       promptText="Enter labor charges"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Additional Charges (LKR)"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="additionalChargesField"
+                                       promptText="Enter additional charges"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                </VBox>
+
+                <VBox styleClass="form-card"
+                      spacing="18">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="10">
+
+                        <Label text="04"
+                               styleClass="section-number"/>
+
+                        <Label text="Invoice Summary"
+                               styleClass="section-title"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <Label text="Spare Parts Subtotal"
+                               styleClass="summary-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="partsSubtotalLabel"
+                               text="Rs. 0.00"
+                               styleClass="summary-value"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <Label text="Labor Charges"
+                               styleClass="summary-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="laborSummaryLabel"
+                               text="Rs. 0.00"
+                               styleClass="summary-value"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <Label text="Additional Charges"
+                               styleClass="summary-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="additionalSummaryLabel"
+                               text="Rs. 0.00"
+                               styleClass="summary-value"/>
+
+                    </HBox>
+
+                    <Separator styleClass="invoice-separator"/>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <Label text="GRAND TOTAL"
+                               styleClass="grand-total-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="grandTotalLabel"
+                               text="Rs. 0.00"
+                               styleClass="grand-total-value"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <VBox styleClass="form-card"
+                      spacing="15">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="10">
+
+                        <Label text="05"
+                               styleClass="section-number"/>
+
+                        <Label text="Payment Information"
+                               styleClass="section-title"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="10">
+
+                        <Label text="Payment Status"
+                               styleClass="field-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label text="UNPAID"
+                               styleClass="unpaid-status"/>
+
+                    </HBox>
+
+                    <Label text="This invoice will be created as unpaid. Record the full payment separately through the Payments section."
+                           styleClass="payment-information"
+                           wrapText="true"/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="8"
+                          styleClass="information-box">
+
+                        <Label text="ⓘ"
+                               styleClass="information-icon"/>
+
+                        <Label text="Partial payments are not supported. Only full payments are accepted."
+                               styleClass="information-text"
+                               wrapText="true"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <Label text="* Required fields"
+                       styleClass="required-note"/>
+
+                <HBox alignment="CENTER_RIGHT"
+                      spacing="12"
+                      styleClass="form-footer">
+
+                    <Button text="Cancel"
+                            fx:id="cancelButton"
+                            styleClass="secondary-button"/>
+
+                    <Button text="Create Invoice"
+                            fx:id="createInvoiceButton"
+                            styleClass="primary-button"/>
+
+                </HBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

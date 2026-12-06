@@ -90,6 +90,9 @@ public class DashboardController {
     public Button allInvoicesButton;
 
     @FXML
+    public Button createInvoiceButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -160,6 +163,7 @@ public class DashboardController {
         addSparePartButton.getStyleClass().remove("submenu-button-active");
         lowStockPartsButton.getStyleClass().remove("submenu-button-active");
         allInvoicesButton.getStyleClass().remove("submenu-button-active");
+        createInvoiceButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
             dashboardButton.getStyleClass().add("menu-button-active");
@@ -182,6 +186,8 @@ public class DashboardController {
             selectedButton.getStyleClass().add("submenu-button-active");
         } else if (selectedButton == allInvoicesButton) {
             allInvoicesButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == createInvoiceButton) {
+            createInvoiceButton.getStyleClass().add("submenu-button-active");
         }
     }
 
@@ -421,8 +427,33 @@ public class DashboardController {
                             "/edu/retech/css/AllInvoices.css"
                     )).toExternalForm()
             );
+            AllInvoicesController controller = loader.getController();
+            controller.setCreateInvoiceNavigation(this::openCreateInvoice);
             pageContent.getChildren().setAll(invoicesPage);
             setActiveMenuItem(allInvoicesButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    @FXML
+    public void openCreateInvoice() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/CreateInvoice.fxml"
+                    )
+            );
+            Parent createInvoicePage = loader.load();
+            createInvoicePage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/CreateInvoice.css"
+                    )).toExternalForm()
+            );
+            CreateInvoiceController controller = loader.getController();
+            controller.setCancelNavigation(this::openAllInvoices);
+            pageContent.getChildren().setAll(createInvoicePage);
+            setActiveMenuItem(createInvoiceButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }
