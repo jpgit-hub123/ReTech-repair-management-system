@@ -564,6 +564,7 @@ public class DashboardController {
             );
             AllEmployeesController controller = loader.getController();
             controller.setAddEmployeeNavigation(this::openAddEmployee);
+            controller.setEmployeeDetailsNavigation(this::openEmployeeDetails);
             pageContent.getChildren().setAll(invoiceDetailsPage);
             setActiveMenuItem(allEmployeesButton);
         } catch (IOException e) {
@@ -589,5 +590,28 @@ public class DashboardController {
         }
     }
 
+    @FXML
+    private void openEmployeeDetails() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/EmployeeDetails.fxml"
+                    )
+            );
+            Parent employeeDetailsPage = loader.load();
+            employeeDetailsPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/EmployeeDetails.css"
+                    )).toExternalForm()
+            );
+            EmployeeDetailsController controller = loader.getController();
+            controller.setBackNavigation(this::openAllEmployees);
+            pageContent.getChildren().setAll(employeeDetailsPage);
+            setActiveMenuItem(allEmployeesButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+
+    }
 }
 

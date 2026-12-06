@@ -11,6 +11,9 @@ import javafx.scene.control.TextField;
 public class AllEmployeesController {
 
     @FXML
+    public Button previewDetailsButton;
+
+    @FXML
     private Label totalEmployeesLabel;
 
     @FXML
@@ -119,5 +122,12 @@ public class AllEmployeesController {
         addEmployeePageButton.setOnAction(event ->
                 navigationAction.run()
         );
+    }
+
+    public void setEmployeeDetailsNavigation(Runnable navigationAction) {
+        previewDetailsButton.setOnAction(event ->
+                navigationAction.run()
+        );
+
     }
 }

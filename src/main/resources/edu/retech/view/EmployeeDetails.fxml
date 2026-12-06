@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.retech.controller.EmployeeDetailsController"
+            styleClass="employee-details-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="employee-details-scroll">
+
+            <VBox spacing="22"
+                  styleClass="employee-details-content">
+
+                <VBox spacing="12">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="User Management"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Employee Details"
+                               styleClass="breadcrumb-current"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <VBox spacing="6">
+
+                            <Label text="Employee Details"
+                                   styleClass="page-title"/>
+
+                            <Label text="View complete information about this employee account."
+                                   styleClass="page-subtitle"/>
+
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="← Back to All Employees"
+                                fx:id="backButton"
+                                styleClass="secondary-button"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <VBox styleClass="details-card"
+                      spacing="20">
+
+                    <Label text="EMPLOYEE OVERVIEW"
+                           styleClass="card-heading"/>
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="20">
+
+                        <StackPane styleClass="employee-avatar">
+
+                            <Label fx:id="employeeInitialsLabel"
+                                   text="KP"
+                                   styleClass="employee-initials"/>
+
+                        </StackPane>
+
+                        <VBox spacing="7">
+
+                            <Label fx:id="employeeNameLabel"
+                                   text="Kasun Perera"
+                                   styleClass="employee-name"/>
+
+                            <Label fx:id="employeeIdLabel"
+                                   text="Employee ID: EMP-001"
+                                   styleClass="employee-id"/>
+
+                            <HBox alignment="CENTER_LEFT"
+                                  spacing="10">
+
+                                <Label fx:id="employeeRoleLabel"
+                                       text="TECHNICIAN"
+                                       styleClass="role-badge"/>
+
+                                <Label fx:id="employeeStatusLabel"
+                                       text="ACTIVE"
+                                       styleClass="active-status"/>
+
+                            </HBox>
+
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+                <VBox styleClass="details-card"
+                      spacing="20">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="01"
+                                   styleClass="section-number"/>
+
+                            <Label text="Account Information"
+                                   styleClass="section-title"/>
+
+                        </HBox>
+
+                        <Label text="Employee account and contact information."
+                               styleClass="section-subtitle"/>
+
+                    </VBox>
+
+                    <GridPane hgap="25"
+                              vgap="22">
+
+                        <columnConstraints>
+
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+
+                        </columnConstraints>
+
+                        <VBox spacing="7"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Full Name"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="fullNameLabel"
+                                   text="Kasun Perera"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="7"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Username"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="usernameLabel"
+                                   text="kasun.perera"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="7"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Email Address"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="emailLabel"
+                                   text="kasun@example.com"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="7"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Employee ID"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="accountEmployeeIdLabel"
+                                   text="EMP-001"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                </VBox>
+
+                <VBox styleClass="details-card"
+                      spacing="20">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="02"
+                                   styleClass="section-number"/>
+
+                            <Label text="Account Access"
+                                   styleClass="section-title"/>
+
+                        </HBox>
+
+                        <Label text="Employee role and account availability."
+                               styleClass="section-subtitle"/>
+
+                    </VBox>
+
+                    <GridPane hgap="25"
+                              vgap="22">
+
+                        <columnConstraints>
+
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+
+                        </columnConstraints>
+
+                        <VBox spacing="7"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Assigned Role"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="assignedRoleLabel"
+                                   text="TECHNICIAN"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="7"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Account Status"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="accountStatusLabel"
+                                   text="Active"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                    <Separator styleClass="details-separator"/>
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="10"
+                          styleClass="information-box">
+
+                        <Label text="ⓘ"
+                               styleClass="information-icon"/>
+
+                        <Label text="An employee's role determines the level of access available within ReTech."
+                               styleClass="information-text"
+                               wrapText="true"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <HBox alignment="CENTER_RIGHT"
+                      spacing="12"
+                      styleClass="details-footer">
+
+                    <Button text="Edit Employee"
+                            fx:id="editEmployeeButton"
+                            styleClass="primary-button"/>
+
+                </HBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>
