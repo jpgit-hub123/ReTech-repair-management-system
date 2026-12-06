@@ -96,6 +96,9 @@ public class DashboardController {
     public Button allPaymentsButton;
 
     @FXML
+    public Button paymentHistoryButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -168,6 +171,7 @@ public class DashboardController {
         allInvoicesButton.getStyleClass().remove("submenu-button-active");
         createInvoiceButton.getStyleClass().remove("submenu-button-active");
         allPaymentsButton.getStyleClass().remove("submenu-button-active");
+        paymentHistoryButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
             dashboardButton.getStyleClass().add("menu-button-active");
@@ -194,6 +198,8 @@ public class DashboardController {
             createInvoiceButton.getStyleClass().add("submenu-button-active");
         } else if (selectedButton == allPaymentsButton) {
             allPaymentsButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == paymentHistoryButton)  {
+            paymentHistoryButton.getStyleClass().add("submenu-button-active");
         }
     }
 
@@ -505,6 +511,29 @@ public class DashboardController {
             );
             pageContent.getChildren().setAll(invoiceDetailsPage);
             setActiveMenuItem(allPaymentsButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    @FXML
+    private void openPaymentHistory(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/PaymentHistory.fxml"
+                    )
+            );
+            Parent invoiceDetailsPage = loader.load();
+            invoiceDetailsPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/PaymentHistory.css"
+                    )).toExternalForm()
+            );
+            PaymentHistoryController controller = loader.getController();
+            controller.setBackNavigation(this::openAllPayments);
+            pageContent.getChildren().setAll(invoiceDetailsPage);
+            setActiveMenuItem(paymentHistoryButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }

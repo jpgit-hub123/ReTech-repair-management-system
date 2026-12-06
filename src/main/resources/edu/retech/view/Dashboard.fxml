@@ -174,7 +174,8 @@
 
                     <Button text="Payment History"
                             fx:id="paymentHistoryButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openPaymentHistory"/>
 
                 </VBox>
 
