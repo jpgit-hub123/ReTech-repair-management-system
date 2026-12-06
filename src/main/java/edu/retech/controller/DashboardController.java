@@ -99,6 +99,9 @@ public class DashboardController {
     public Button paymentHistoryButton;
 
     @FXML
+    public Button allEmployeesButton;
+
+    @FXML
     private Label welcomeLabel;
 
     @FXML
@@ -172,6 +175,7 @@ public class DashboardController {
         createInvoiceButton.getStyleClass().remove("submenu-button-active");
         allPaymentsButton.getStyleClass().remove("submenu-button-active");
         paymentHistoryButton.getStyleClass().remove("submenu-button-active");
+        allEmployeesButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
             dashboardButton.getStyleClass().add("menu-button-active");
@@ -200,6 +204,8 @@ public class DashboardController {
             allPaymentsButton.getStyleClass().add("submenu-button-active");
         } else if (selectedButton == paymentHistoryButton)  {
             paymentHistoryButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == allEmployeesButton) {
+            allEmployeesButton.getStyleClass().add("submenu-button-active");
         }
     }
 
@@ -517,7 +523,7 @@ public class DashboardController {
     }
 
     @FXML
-    private void openPaymentHistory(ActionEvent event) {
+    private void openPaymentHistory() {
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(
@@ -534,6 +540,27 @@ public class DashboardController {
             controller.setBackNavigation(this::openAllPayments);
             pageContent.getChildren().setAll(invoiceDetailsPage);
             setActiveMenuItem(paymentHistoryButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    @FXML
+    private void openAllEmployees() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/AllEmployees.fxml"
+                    )
+            );
+            Parent invoiceDetailsPage = loader.load();
+            invoiceDetailsPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/AllEmployees.css"
+                    )).toExternalForm()
+            );
+            pageContent.getChildren().setAll(invoiceDetailsPage);
+            setActiveMenuItem(allEmployeesButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }

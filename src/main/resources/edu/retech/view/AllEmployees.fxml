@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.retech.controller.AllEmployeesController"
+            styleClass="employees-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="employees-scroll">
+
+            <VBox styleClass="employees-content"
+                  spacing="22">
+
+                <VBox spacing="12">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="User Management"
+                               styleClass="breadcrumb-current"/>
+
+                    </HBox>
+
+                    <VBox spacing="6">
+
+                        <Label text="Employee Management"
+                               styleClass="page-title"/>
+
+                        <Label text="Manage employee accounts, roles and access status."
+                               styleClass="page-subtitle"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <GridPane hgap="15"
+                          vgap="15"
+                          styleClass="summary-grid">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                    </columnConstraints>
+
+                    <VBox GridPane.columnIndex="0"
+                          styleClass="summary-card">
+
+                        <Label text="TOTAL EMPLOYEES"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="totalEmployeesLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="1"
+                          styleClass="summary-card">
+
+                        <Label text="ADMINISTRATORS"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="administratorsLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="2"
+                          styleClass="summary-card">
+
+                        <Label text="RECEPTIONISTS"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="receptionistsLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="3"
+                          styleClass="summary-card">
+
+                        <Label text="TECHNICIANS"
+                               styleClass="card-heading"/>
+
+                        <Label fx:id="techniciansLabel"
+                               text="0"
+                               styleClass="card-value"/>
+
+                    </VBox>
+
+                </GridPane>
+
+                <VBox styleClass="employees-section"
+                      spacing="18">
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <VBox spacing="5">
+
+                            <Label text="All Employees"
+                                   styleClass="section-title"/>
+
+                            <Label text="View and manage registered employee accounts."
+                                   styleClass="section-subtitle"/>
+
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="+  Add Employee"
+                                fx:id="addEmployeePageButton"
+                                styleClass="primary-button"/>
+
+                    </HBox>
+
+                    <TextField fx:id="searchField"
+                               promptText="Search employee ID, name, username or email..."
+                               styleClass="search-field"/>
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="12"
+                          styleClass="filter-container">
+
+                        <ComboBox fx:id="roleFilterComboBox"
+                                  promptText="All Roles"
+                                  prefWidth="170"
+                                  styleClass="filter-combo"/>
+
+                        <ComboBox fx:id="statusFilterComboBox"
+                                  promptText="All Status"
+                                  prefWidth="150"
+                                  styleClass="filter-combo"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="Clear Filters"
+                                fx:id="clearFiltersButton"
+                                styleClass="secondary-button"/>
+
+                    </HBox>
+
+                    <TableView fx:id="employeesTable"
+                               styleClass="employees-table"
+                               prefHeight="420">
+
+                        <columns>
+
+                            <TableColumn fx:id="employeeIdColumn"
+                                         text="Employee ID"
+                                         prefWidth="105"/>
+
+                            <TableColumn fx:id="employeeNameColumn"
+                                         text="Employee Name"
+                                         prefWidth="175"/>
+
+                            <TableColumn fx:id="usernameColumn"
+                                         text="Username"
+                                         prefWidth="130"/>
+
+                            <TableColumn fx:id="emailColumn"
+                                         text="Email Address"
+                                         prefWidth="190"/>
+
+                            <TableColumn fx:id="roleColumn"
+                                         text="Role"
+                                         prefWidth="125"/>
+
+                            <TableColumn fx:id="statusColumn"
+                                         text="Status"
+                                         prefWidth="100"/>
+
+                            <TableColumn fx:id="actionsColumn"
+                                         text="Actions"
+                                         prefWidth="120"/>
+
+                        </columns>
+
+                        <placeholder>
+
+                            <Label text="No employees found."
+                                   styleClass="table-placeholder"/>
+
+                        </placeholder>
+
+                    </TableView>
+
+                    <HBox alignment="CENTER_RIGHT"
+                          spacing="15"
+                          styleClass="pagination-container">
+
+                        <Label text="Showing"
+                               styleClass="pagination-text"/>
+
+                        <Label fx:id="showingCountLabel"
+                               text="0 - 0"
+                               styleClass="pagination-value"/>
+
+                        <Label text="of"
+                               styleClass="pagination-text"/>
+
+                        <Label fx:id="totalCountLabel"
+                               text="0"
+                               styleClass="pagination-value"/>
+
+                        <Button text="Previous"
+                                fx:id="previousPageButton"
+                                styleClass="pagination-button"/>
+
+                        <Label fx:id="currentPageLabel"
+                               text="1"
+                               styleClass="page-number"/>
+
+                        <Button text="Next"
+                                fx:id="nextPageButton"
+                                styleClass="pagination-button"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

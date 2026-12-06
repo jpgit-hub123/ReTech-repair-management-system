@@ -191,7 +191,8 @@
 
                     <Button text="All Employees"
                             fx:id="allEmployeesButton"
-                            styleClass="submenu-button"/>
+                            styleClass="submenu-button"
+                            onAction="#openAllEmployees"/>
 
                     <Button text="Add Employee"
                             fx:id="addEmployeeButton"
