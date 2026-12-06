@@ -13,6 +13,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -56,7 +57,7 @@ public class AllCustomersController {
     private TableColumn<CustomerDTO, String> statusColumn;
 
     @FXML
-    private TableColumn<CustomerDTO, String> actionsColumn;
+    private TableColumn<CustomerDTO, Void> actionsColumn;
 
     @FXML
     private Label showingCountLabel;
@@ -91,6 +92,8 @@ public class AllCustomersController {
 
     private Runnable addCustomerNavigation;
 
+    private Consumer<CustomerDTO> customerDetailsNavigation;
+
     private final CustomerService customerService = new CustomerServiceImpl();
 
     @FXML
@@ -102,14 +105,6 @@ public class AllCustomersController {
 
         configureTableColumns();
 
-//        totalCustomersLabel.setText("0");
-//        newCustomersLabel.setText("0");
-//        activeCustomersLabel.setText("0");
-//
-//        showingCountLabel.setText("0 - 0");
-//        totalCountLabel.setText("0");
-//        currentPageLabel.setText("1");
-
         statusFilterComboBox.getItems().addAll(
                 "All Status",
                 "Active",
@@ -118,12 +113,10 @@ public class AllCustomersController {
 
         statusFilterComboBox.setValue("All Status");
 
-        // Search
         searchField.textProperty().addListener(
                 (observable, oldValue, newValue) -> applyFilters()
         );
 
-        // Status filter
         statusFilterComboBox.valueProperty().addListener(
                 (observable, oldValue, newValue) -> applyFilters()
         );
@@ -132,12 +125,10 @@ public class AllCustomersController {
 
         nextPageButton.setOnAction(event -> nextPage());
 
-        // Clear filters
         clearFiltersButton.setOnAction(
                 event -> clearFilters()
         );
 
-        // Add Customer navigation
         addCustomerButton.setOnAction(event -> {
             if (addCustomerNavigation != null) {
                 addCustomerNavigation.run();
@@ -185,10 +176,39 @@ public class AllCustomersController {
                 )
         );
 
-        // Actions will be implemented in later steps.
-        actionsColumn.setCellValueFactory(
-                data -> new ReadOnlyStringWrapper("—")
-        );
+        actionsColumn.setCellFactory(column -> new TableCell<CustomerDTO, Void>() {
+
+            private final Button viewButton = new Button("View");
+
+            {
+                viewButton.getStyleClass().add("view-button");
+
+                viewButton.setOnAction(event -> {
+
+                    CustomerDTO customer = getTableRow().getItem();
+
+                    if (customer != null && customerDetailsNavigation != null) {
+                        customerDetailsNavigation.accept(customer);
+                    }
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+
+                super.updateItem(item, empty);
+
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    setGraphic(viewButton);
+                }
+            }
+        });
+    }
+
+    public void setCustomerDetailsNavigation(Consumer<CustomerDTO> navigation) {
+        this.customerDetailsNavigation = navigation;
     }
 
     private String displayValue(String value) {

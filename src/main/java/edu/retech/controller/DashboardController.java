@@ -1,5 +1,6 @@
 package edu.retech.controller;
 
+import edu.retech.model.dto.CustomerDTO;
 import edu.retech.model.dto.UserDTO;
 import edu.retech.util.SessionManager;
 import javafx.event.ActionEvent;
@@ -302,6 +303,7 @@ public class DashboardController {
             customersPage.getStylesheets().add(cssResource.toExternalForm());
             AllCustomersController controller = loader.getController();
             controller.setAddCustomerNavigation(this::openAddCustomer);
+            controller.setCustomerDetailsNavigation(this::openCustomerDetails);
             pageContent.getChildren().setAll(customersPage);
             setActiveMenuItem(allCustomersButton);
         } catch (IOException e) {
@@ -705,36 +707,53 @@ public class DashboardController {
     private void handleLogout() {
 
         try {
-
-            // Load Login screen
             Parent loginPage = FXMLLoader.load(
                     Objects.requireNonNull(
                             getClass().getResource("/edu/retech/view/Login.fxml")
                     )
             );
-
-            // Get current application window
             Stage stage = (Stage) pageContent.getScene().getWindow();
-
-            // Clear current user session
             SessionManager.clearSession();
-
-            // Hide profile menu if it is open
             profileMenu.hide();
-
-            // Navigate to Login screen
             stage.setScene(new Scene(loginPage));
-
-            // Restore Login window dimensions
             stage.setWidth(1100);
             stage.setHeight(700);
             stage.centerOnScreen();
 
         } catch (IOException e) {
-
             logger.log(
                     Level.SEVERE,
                     "Failed to logout and load the login screen.",
+                    e
+            );
+        }
+    }
+
+    @FXML
+    private void openCustomerDetails(CustomerDTO customer) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/CustomerDetails.fxml"
+                    )
+            );
+            Parent customerDetailsPage = loader.load();
+            customerDetailsPage.getStylesheets().add(
+                    Objects.requireNonNull(
+                            getClass().getResource(
+                                    "/edu/retech/css/CustomerDetails.css"
+                            )
+                    ).toExternalForm()
+            );
+            CustomerDetailsController controller = loader.getController();
+            controller.setCustomer(customer);
+            controller.setBackNavigation(this::openAllCustomers);
+            pageContent.getChildren().setAll(customerDetailsPage);
+            setActiveMenuItem(allCustomersButton);
+        } catch (IOException e) {
+            logger.log(
+                    Level.SEVERE,
+                    "Failed to load customer details.",
                     e
             );
         }

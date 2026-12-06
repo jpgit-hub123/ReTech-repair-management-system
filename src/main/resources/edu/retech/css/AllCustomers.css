@@ -1,7 +1,3 @@
-/* =========================================
-   ROOT & SCROLL PANE
-========================================= */
-
 .customers-root {
     -fx-background-color: #0F172A;
 }
@@ -20,11 +16,6 @@
     -fx-background-color: #0F172A;
     -fx-spacing: 25px;
 }
-
-
-/* =========================================
-   PAGE HEADER & BREADCRUMB
-========================================= */
 
 .breadcrumb-label {
     -fx-text-fill: #64748B;
@@ -52,11 +43,6 @@
     -fx-text-fill: #94A3B8;
     -fx-font-size: 13px;
 }
-
-
-/* =========================================
-   BUTTONS
-========================================= */
 
 .primary-button {
     -fx-background-color: #3B82F6;
@@ -97,11 +83,6 @@
     -fx-border-color: #475569;
 }
 
-
-/* =========================================
-   SUMMARY CARDS
-========================================= */
-
 .summary-grid {
     -fx-hgap: 18px;
     -fx-vgap: 18px;
@@ -132,11 +113,6 @@
     -fx-text-fill: #64748B;
     -fx-font-size: 11px;
 }
-
-
-/* =========================================
-   SUMMARY ICONS
-========================================= */
 
 .summary-icon-blue {
     -fx-background-color: rgba(59, 130, 246, 0.15);
@@ -180,11 +156,6 @@
     -fx-text-fill: #4ADE80;
 }
 
-
-/* =========================================
-   CUSTOMER LIST SECTION
-========================================= */
-
 .customer-list-section {
     -fx-background-color: #1E293B;
     -fx-background-radius: 12px;
@@ -204,11 +175,6 @@
     -fx-text-fill: #94A3B8;
     -fx-font-size: 12px;
 }
-
-
-/* =========================================
-   SEARCH FIELD
-========================================= */
 
 .customer-search-container {
     -fx-pref-width: 400px;
@@ -239,11 +205,6 @@
     -fx-font-size: 20px;
     -fx-translate-x: 12px;
 }
-
-
-/* =========================================
-   STATUS FILTER
-========================================= */
 
 .customer-filter {
     -fx-background-color: #263449;
@@ -287,11 +248,6 @@
     -fx-text-fill: #60A5FA;
 }
 
-
-/* =========================================
-   TABLE VIEW
-========================================= */
-
 .customers-table {
     -fx-background-color: #1E293B;
     -fx-control-inner-background: #1E293B;
@@ -301,9 +257,6 @@
     -fx-border-radius: 8px;
     -fx-background-radius: 8px;
 }
-
-
-/* TABLE HEADER */
 
 .customers-table .column-header-background,
 .customers-table .column-header,
@@ -324,9 +277,6 @@
     -fx-padding: 0 8px;
 }
 
-
-/* TABLE CELLS */
-
 .customers-table .table-cell {
     -fx-text-fill: #CBD5E1;
     -fx-font-size: 12px;
@@ -337,9 +287,6 @@
 .customers-table .virtual-flow .clipped-container .sheet {
     -fx-background-color: #1E293B;
 }
-
-
-/* TABLE ROWS */
 
 .customers-table .table-row-cell {
     -fx-background-color: #1E293B;
@@ -362,18 +309,10 @@
     -fx-text-fill: #F8FAFC;
 }
 
-
-/* EMPTY TABLE PLACEHOLDER */
-
 .customers-table .placeholder .label {
     -fx-text-fill: #64748B;
     -fx-font-size: 13px;
 }
-
-
-/* =========================================
-   TABLE SCROLLBAR
-========================================= */
 
 .customers-table .scroll-bar:vertical,
 .customers-table .scroll-bar:horizontal {
@@ -394,11 +333,6 @@
     -fx-background-color: transparent;
     -fx-padding: 0;
 }
-
-
-/* =========================================
-   PAGINATION FOOTER
-========================================= */
 
 .footer-label {
     -fx-text-fill: #94A3B8;
@@ -443,11 +377,6 @@
     -fx-background-radius: 6px;
 }
 
-
-/* =========================================
-   FOCUS EFFECTS
-========================================= */
-
 .button:focused,
 .combo-box:focused,
 .text-field:focused {
@@ -458,4 +387,18 @@
 .table-placeholder {
     -fx-text-fill: #94A3B8;
     -fx-font-size: 14px;
+}
+
+.view-button {
+    -fx-background-color: #263F68;
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 15;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.view-button:hover {
+    -fx-background-color: #31517E;
 }

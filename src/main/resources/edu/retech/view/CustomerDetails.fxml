@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.retech.controller.CustomerDetailsController"
+            styleClass="customer-details-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="details-scroll">
+
+            <VBox spacing="25"
+                  styleClass="details-content">
+
+                <padding>
+                    <Insets top="25" right="30"
+                            bottom="30" left="30"/>
+                </padding>
+
+                <VBox spacing="10">
+
+                    <HBox spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"/>
+
+                        <Label text="Customers"/>
+
+                        <Label text="/"/>
+
+                        <Label text="Customer Details"
+                               styleClass="breadcrumb-active"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <VBox spacing="6">
+
+                            <Label text="Customer Details"
+                                   styleClass="page-title"/>
+
+                            <Label text="View complete customer information."
+                                   styleClass="page-subtitle"/>
+
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="← Back to Customers"
+                                fx:id="backButton"
+                                onAction="#handleBack"
+                                styleClass="secondary-button"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <VBox spacing="15"
+                      styleClass="details-panel">
+
+                    <Label text="Customer Overview"
+                           styleClass="section-title"/>
+
+                    <HBox spacing="20"
+                          alignment="CENTER_LEFT">
+
+                        <StackPane styleClass="customer-avatar">
+
+                            <Label text="👤"/>
+
+                        </StackPane>
+
+                        <VBox spacing="7">
+
+                            <Label fx:id="customerNameLabel"
+                                   text="Customer Name"
+                                   styleClass="customer-name"/>
+
+                            <Label fx:id="customerIdLabel"
+                                   text="Customer ID"
+                                   styleClass="customer-id"/>
+
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="statusLabel"
+                               text="Active"
+                               styleClass="status-badge"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <VBox spacing="20"
+                      styleClass="details-panel">
+
+                    <Label text="Personal Information"
+                           styleClass="section-title"/>
+
+                    <GridPane hgap="25" vgap="25">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Full Name"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="fullNameLabel"
+                                   text="—"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Phone Number"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="phoneLabel"
+                                   text="—"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Email Address"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="emailLabel"
+                                   text="—"
+                                   styleClass="detail-value"
+                                   wrapText="true"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Address"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="addressLabel"
+                                   text="—"
+                                   styleClass="detail-value"
+                                   wrapText="true"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="2">
+
+                            <Label text="Registered Date"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="createdAtLabel"
+                                   text="—"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                </VBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>
