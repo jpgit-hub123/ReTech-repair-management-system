@@ -1,6 +1,7 @@
 package edu.retech.controller;
 
 import edu.retech.model.dto.CustomerDTO;
+import edu.retech.model.dto.SparePartDTO;
 import edu.retech.model.dto.UserDTO;
 import edu.retech.util.SessionManager;
 import javafx.event.ActionEvent;
@@ -468,6 +469,15 @@ public class DashboardController {
             AllSparePartsController controller = loader.getController();
             controller.setStockFilter(stockStatus);
             controller.setAddPartNavigation(this::openAddSparePart);
+            controller.setEditPartNavigation(
+                    sparePart -> {
+                        openEditSparePart(
+                                sparePart,
+                                stockStatus,
+                                selectedButton
+                        );
+                    }
+            );
             pageContent.getChildren().setAll(sparePartsPage);
             setActiveMenuItem(selectedButton);
         } catch (IOException e) {
@@ -790,6 +800,38 @@ public class DashboardController {
             logger.log(
                     Level.SEVERE,
                     "Failed to load edit customer page.",
+                    e
+            );
+        }
+    }
+
+    @FXML
+    private void openEditSparePart(SparePartDTO sparePart, String stockStatus, Button selectedButton) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/EditSparePart.fxml"
+                    )
+            );
+            Parent editSparePartPage = loader.load();
+            editSparePartPage.getStylesheets().add(
+                    Objects.requireNonNull(
+                            getClass().getResource(
+                                    "/edu/retech/css/EditSparePart.css"
+                            )
+                    ).toExternalForm()
+            );
+            EditSparePartController controller = loader.getController();
+            controller.setSparePart(sparePart);
+            controller.setCancelNavigation(
+                    () -> loadSparePartsPage(stockStatus, selectedButton)
+            );
+            pageContent.getChildren().setAll(editSparePartPage);
+            setActiveMenuItem(selectedButton);
+        } catch (IOException e) {
+            logger.log(
+                    Level.SEVERE,
+                    "Failed to load edit spare part page.",
                     e
             );
         }

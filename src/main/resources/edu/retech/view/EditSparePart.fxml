@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.retech.controller.EditSparePartController"
+            styleClass="edit-spare-part-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="edit-spare-part-scroll">
+
+            <VBox styleClass="edit-spare-part-content"
+                  spacing="22">
+
+                <padding>
+                    <Insets top="25"
+                            right="30"
+                            bottom="30"
+                            left="30"/>
+                </padding>
+
+                <VBox spacing="12">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Spare Parts"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Edit Spare Part"
+                               styleClass="breadcrumb-current"/>
+
+                    </HBox>
+
+                    <VBox spacing="6">
+
+                        <Label text="Edit Spare Part"
+                               styleClass="page-title"/>
+
+                        <Label text="Update spare part information and inventory details."
+                               styleClass="page-subtitle"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <VBox styleClass="form-card"
+                      spacing="20">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="01"
+                                   styleClass="section-number"/>
+
+                            <Label text="Spare Part Information"
+                                   styleClass="form-section-title"/>
+
+                        </HBox>
+
+                        <Label text="Update the basic information about the spare part."
+                               styleClass="form-section-description"/>
+
+                    </VBox>
+
+                    <VBox spacing="8">
+
+                        <Label text="Part ID"
+                               styleClass="field-label"/>
+
+                        <Label fx:id="partIdLabel"
+                               text="Part ID: —"
+                               styleClass="part-id-label"/>
+
+                    </VBox>
+
+                    <GridPane hgap="20" vgap="18">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Part Name *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="partNameField"
+                                       promptText="Enter spare part name"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Category *"
+                                   styleClass="field-label"/>
+
+                            <ComboBox fx:id="categoryComboBox"
+                                      promptText="Select category"
+                                      maxWidth="Infinity"
+                                      styleClass="form-combo"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Brand"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="brandField"
+                                       promptText="Enter brand name"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="2"
+                              GridPane.columnSpan="2">
+
+                            <Label text="Description"
+                                   styleClass="field-label"/>
+
+                            <TextArea fx:id="descriptionArea"
+                                      promptText="Enter additional information about the spare part..."
+                                      prefRowCount="3"
+                                      wrapText="true"
+                                      styleClass="form-text-area"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                </VBox>
+
+                <VBox styleClass="form-card"
+                      spacing="20">
+
+                    <VBox spacing="6">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="10">
+
+                            <Label text="02"
+                                   styleClass="section-number"/>
+
+                            <Label text="Inventory Information"
+                                   styleClass="form-section-title"/>
+
+                        </HBox>
+
+                        <Label text="Update pricing and stock information."
+                               styleClass="form-section-description"/>
+
+                    </VBox>
+
+                    <GridPane hgap="20" vgap="18">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Unit Price (LKR) *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="unitPriceField"
+                                       promptText="Enter unit price"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Available Quantity *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="quantityField"
+                                       promptText="Enter available quantity"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="8"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Reorder Level *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="reorderLevelField"
+                                       promptText="Enter minimum stock level"
+                                       styleClass="form-text-field"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                </VBox>
+
+                <Label text="* Required fields"
+                       styleClass="required-note"/>
+
+                <HBox alignment="CENTER_RIGHT"
+                      spacing="12"
+                      styleClass="form-footer">
+
+                    <Button text="Cancel"
+                            fx:id="cancelButton"
+                            onAction="#handleCancel"
+                            styleClass="secondary-button"/>
+
+                    <Button text="Save Changes"
+                            fx:id="saveChangesButton"
+                            styleClass="primary-button"/>
+
+                </HBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

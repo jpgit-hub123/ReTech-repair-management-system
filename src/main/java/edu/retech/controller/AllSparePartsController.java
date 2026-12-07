@@ -15,6 +15,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -90,7 +91,7 @@ public class AllSparePartsController {
     private TableColumn<SparePartDTO, String> stockStatusColumn;
 
     @FXML
-    private TableColumn<SparePartDTO, String> actionsColumn;
+    private TableColumn<SparePartDTO, Void> actionsColumn;
 
     @FXML
     private Label showingCountLabel;
@@ -113,6 +114,7 @@ public class AllSparePartsController {
     @FXML
     private Button clearFiltersButton;
 
+    private Consumer<SparePartDTO> editPartNavigation;
 
     @FXML
     private void initialize() {
@@ -246,11 +248,34 @@ public class AllSparePartsController {
         );
 
         // Actions will be implemented in later steps.
-        actionsColumn.setCellValueFactory(
-                data -> new ReadOnlyStringWrapper("—")
+        actionsColumn.setCellFactory(
+                column -> new TableCell<SparePartDTO, Void>() {
+                    private final Button editButton = new Button("Edit");
+                    {
+                        editButton.getStyleClass().add("edit-button");
+                        editButton.setOnAction(
+                                event -> {
+                                    SparePartDTO selectedSparePart = getTableRow().getItem();
+                                    if (selectedSparePart != null && editPartNavigation != null) {
+                                        editPartNavigation.accept(selectedSparePart);
+                                    }
+                                }
+                        );
+                    }
+                    @Override
+                    protected void updateItem(Void item, boolean empty) {
+
+                        super.updateItem(item, empty);
+
+                        if (empty) {
+                            setGraphic(null);
+                        } else {
+                            setGraphic(editButton);
+                        }
+                    }
+                }
         );
     }
-
 
     // Load spare parts from database
     private void loadSpareParts() {
@@ -500,10 +525,12 @@ public class AllSparePartsController {
 
 
     public void setAddPartNavigation(Runnable navigationAction) {
-
         this.addPartNavigation = navigationAction;
     }
 
+    public void setEditPartNavigation(Consumer<SparePartDTO> navigationAction) {
+        this.editPartNavigation = navigationAction;
+    }
 
     private String displayValue(String value) {
 
@@ -512,25 +539,16 @@ public class AllSparePartsController {
                 : value;
     }
 
-
     private String safeText(String value) {
-
         return value == null ? "" : value;
     }
 
-
-    private void showAlert(
-            Alert.AlertType type,
-            String title,
-            String message
-    ) {
+    private void showAlert(Alert.AlertType type, String title, String message) {
 
         Alert alert = new Alert(type);
-
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
-
         alert.showAndWait();
     }
 }

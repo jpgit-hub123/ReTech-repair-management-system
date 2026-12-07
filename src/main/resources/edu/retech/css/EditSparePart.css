@@ -1,0 +1,186 @@
+.edit-spare-part-root,
+.edit-spare-part-scroll,
+.edit-spare-part-scroll > .viewport,
+.edit-spare-part-content {
+    -fx-background-color: #0F172A;
+}
+
+.edit-spare-part-scroll {
+    -fx-border-color: transparent;
+}
+
+.page-title {
+    -fx-text-fill: #F8FAFC;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 13px;
+}
+
+.breadcrumb-label {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 12px;
+}
+
+.breadcrumb-separator {
+    -fx-text-fill: #64748B;
+}
+
+.breadcrumb-current {
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 12px;
+}
+
+.form-card {
+    -fx-background-color: #1E293B;
+    -fx-background-radius: 10;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10;
+    -fx-padding: 25;
+}
+
+.section-number {
+    -fx-background-color: #263F68;
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 10;
+    -fx-background-radius: 5;
+}
+
+.form-section-title {
+    -fx-text-fill: #F8FAFC;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.form-section-description {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 12px;
+}
+
+.field-label {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.part-id-label {
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.required-note {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 11px;
+}
+
+.form-text-field {
+    -fx-background-color: #263449;
+    -fx-text-fill: #F8FAFC;
+    -fx-prompt-text-fill: #64748B;
+    -fx-font-size: 13px;
+    -fx-background-radius: 7;
+    -fx-border-color: #334155;
+    -fx-border-radius: 7;
+    -fx-padding: 11;
+}
+
+.form-text-field:focused {
+    -fx-border-color: #3B82F6;
+}
+
+.form-text-area {
+    -fx-background-color: #263449;
+    -fx-text-fill: #F8FAFC;
+    -fx-prompt-text-fill: #64748B;
+    -fx-font-size: 13px;
+    -fx-background-radius: 7;
+    -fx-border-color: #334155;
+    -fx-border-radius: 7;
+    -fx-padding: 5;
+}
+
+.form-text-area .content {
+    -fx-background-color: #263449;
+}
+
+.form-text-area:focused {
+    -fx-border-color: #3B82F6;
+}
+
+.form-combo {
+    -fx-background-color: #263449;
+    -fx-background-radius: 7;
+    -fx-border-color: #334155;
+    -fx-border-radius: 7;
+}
+
+.form-combo .list-cell {
+    -fx-text-fill: #F8FAFC;
+    -fx-background-color: transparent;
+}
+
+.form-combo .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.form-combo .arrow {
+    -fx-background-color: #94A3B8;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #334155;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #F8FAFC;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #263F68;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #263F68;
+}
+
+.primary-button {
+    -fx-background-color: #3B82F6;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 22;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #2563EB;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #1D4ED8;
+}
+
+.secondary-button {
+    -fx-background-color: #263449;
+    -fx-text-fill: #F8FAFC;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 22;
+    -fx-background-radius: 7;
+    -fx-border-color: #334155;
+    -fx-border-radius: 7;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #334155;
+}
