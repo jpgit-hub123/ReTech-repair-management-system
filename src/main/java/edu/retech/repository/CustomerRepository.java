@@ -10,4 +10,6 @@ public interface CustomerRepository {
     boolean save(Customer customer) throws SQLException;
 
     List<Customer> findAll() throws SQLException;
+
+    boolean update(Customer customer) throws SQLException;
 }

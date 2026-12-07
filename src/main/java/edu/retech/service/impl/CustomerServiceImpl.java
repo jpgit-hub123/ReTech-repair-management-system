@@ -67,6 +67,52 @@ public class CustomerServiceImpl implements CustomerService {
         return customerDTOs;
     }
 
+    @Override
+    public boolean updateCustomer(CustomerDTO customerDTO) throws SQLException {
+
+        if (customerDTO == null) {
+            throw new IllegalArgumentException("Customer information is required.");
+        }
+
+        if (customerDTO.getId() <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid customer ID."
+            );
+        }
+
+        String fullName = normalize(customerDTO.getFullName());
+        String phone = normalize(customerDTO.getPhoneNumber());
+        String email = normalize(customerDTO.getEmail());
+        String address = normalize(customerDTO.getAddress());
+
+        validateFullName(fullName);
+        validatePhone(phone);
+        validateEmail(email);
+        validateAddress(address);
+
+        Customer customer = new Customer(
+                customerDTO.getId(),
+                fullName,
+                phone,
+                email,
+                address
+        );
+
+        try {
+            return customerRepository.update(customer);
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 1062) {
+                throw new IllegalArgumentException(
+                        "A customer with this email already exists.",
+                        e
+                );
+            }
+
+            throw e;
+        }
+
+    }
+
     private String normalize(String value) {
         if (value == null || value.isBlank()) {
             return null;

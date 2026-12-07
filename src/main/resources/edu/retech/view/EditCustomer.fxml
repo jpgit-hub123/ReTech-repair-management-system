@@ -151,6 +151,7 @@
 
                     <Button text="Save Changes"
                             fx:id="saveChangesButton"
+                            onAction="#handleSave"
                             styleClass="primary-button"/>
 
                 </HBox>

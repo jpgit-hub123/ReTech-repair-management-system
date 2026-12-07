@@ -10,4 +10,6 @@ public interface CustomerService {
     boolean saveCustomer(CustomerDTO customerDTO) throws SQLException;
 
     List<CustomerDTO> findAllCustomers() throws SQLException;
+
+    boolean updateCustomer(CustomerDTO customerDTO) throws SQLException;
 }

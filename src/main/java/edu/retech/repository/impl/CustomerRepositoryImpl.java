@@ -71,6 +71,40 @@ public class CustomerRepositoryImpl implements CustomerRepository {
 
     }
 
+    @Override
+    public boolean update(Customer customer) throws SQLException {
+
+        String sql = "UPDATE customers SET full_Name = ?, phone = ?, email = ?, address = ? WHERE customer_id = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, customer.getFullName());
+            statement.setString(2, customer.getPhone());
+            setNullableString(statement, 3, customer.getEmail());
+            setNullableString(statement, 4, customer.getAddress());
+            statement.setInt(5, customer.getCustomerId());
+
+            int affectedRows = statement.executeUpdate();
+
+            if (affectedRows > 0) {
+                return true;
+            }
+
+            String checkSql = "SELECT 1 FROM customers WHERE customer_id = ?";
+
+            try (PreparedStatement checkStatement = connection.prepareStatement(checkSql)) {
+
+                checkStatement.setInt(1, customer.getCustomerId());
+
+                try (ResultSet resultSet = checkStatement.executeQuery()) {
+                    return resultSet.next();
+                }
+
+            }
+        }
+    }
+
     private void setNullableString(PreparedStatement statement, int parameterIndex, String value) throws SQLException {
 
         if (value == null || value.isBlank()) {

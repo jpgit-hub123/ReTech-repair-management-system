@@ -22,6 +22,14 @@ public class Customer {
         this.address = address;
     }
 
+    public Customer(int customerId, String fullName, String phone, String email, String address) {
+        this.customerId = customerId;
+        this.fullName = fullName;
+        this.phone = phone;
+        this.email = email;
+        this.address = address;
+    }
+
     public Customer(int customerId, String fullName, String phone, String email, String address, Boolean active, LocalDateTime createdAt) {
         this.customerId = customerId;
         this.fullName = fullName;

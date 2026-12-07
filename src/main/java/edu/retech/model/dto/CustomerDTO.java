@@ -22,6 +22,14 @@ public class CustomerDTO {
         this.address = address;
     }
 
+    public CustomerDTO(int customerId, String fullName, String phone, String email, String address) {
+        this.customerId = customerId;
+        this.fullName = fullName;
+        this.phone = phone;
+        this.email = email;
+        this.address = address;
+    }
+
     public CustomerDTO(int id, String fullName, String phoneNumber, String email, String address, Boolean active,
                        LocalDateTime createdAt) {
         this.customerId = id;
@@ -79,5 +87,9 @@ public class CustomerDTO {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 }

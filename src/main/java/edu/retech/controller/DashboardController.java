@@ -780,6 +780,7 @@ public class DashboardController {
             EditCustomerController controller = loader.getController();
             controller.setCustomer(customer);
             controller.setCancelNavigation(() -> openCustomerDetails(customer));
+            controller.setCustomerDetailsNavigation(this::openCustomerDetails);
             pageContent.getChildren().setAll(editCustomerPage);
             setActiveMenuItem(allCustomersButton);
         } catch (IOException e) {
