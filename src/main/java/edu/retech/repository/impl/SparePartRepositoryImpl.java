@@ -81,6 +81,44 @@ public class SparePartRepositoryImpl implements SparePartRepository {
         return spareParts;
     }
 
+    @Override
+    public boolean update(SparePart sparePart) throws SQLException {
+
+        String sql = "UPDATE spare_parts SET part_name = ?, category = ?, brand = ?, unit_price = ?, quantity = ?, " +
+                "reorder_level = ?, description = ? WHERE part_id = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, sparePart.getPartName());
+            statement.setString(2, sparePart.getCategory());
+            setNullableString(statement, 3, sparePart.getBrand());
+            statement.setBigDecimal(4, sparePart.getUnitPrice());
+            statement.setInt(5, sparePart.getQuantity());
+            statement.setInt(6, sparePart.getReorderLevel());
+            setNullableString(statement, 7, sparePart.getDescription());
+
+            statement.setInt(8, sparePart.getPartId());
+
+            int rowsUpdated = statement.executeUpdate();
+
+            if (rowsUpdated > 0) {
+                return true;
+            }
+
+            String checkSql = "SELECT 1 FROM spare_parts WHERE part_id = ?";
+
+            try (PreparedStatement checkStatement = connection.prepareStatement(checkSql)) {
+
+                checkStatement.setInt(1, sparePart.getPartId());
+
+                try (ResultSet resultSet = checkStatement.executeQuery()) {
+                    return resultSet.next();
+                }
+            }
+        }
+    }
+
     private void setNullableString(PreparedStatement statement, int parameterIndex, String value) throws SQLException {
 
         if (value == null || value.isBlank()) {

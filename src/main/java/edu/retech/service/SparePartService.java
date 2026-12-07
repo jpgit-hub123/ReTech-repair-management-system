@@ -10,4 +10,6 @@ public interface SparePartService {
     boolean saveSparePart(SparePartDTO sparePartDTO) throws SQLException;
 
     List<SparePartDTO> findAllSpareParts() throws SQLException;
+
+    boolean updateSparePart(SparePartDTO sparePartDTO) throws SQLException;
 }

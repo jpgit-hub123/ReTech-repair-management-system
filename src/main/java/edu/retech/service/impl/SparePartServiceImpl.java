@@ -66,6 +66,48 @@ public class SparePartServiceImpl implements SparePartService {
         return sparePartDTOs;
     }
 
+    @Override
+    public boolean updateSparePart(SparePartDTO sparePartDTO) throws SQLException {
+        if (sparePartDTO == null) {
+            throw new IllegalArgumentException(
+                    "Spare part information is required."
+            );
+        }
+        if (sparePartDTO.getPartId() <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid Spare part ID."
+            );
+        }
+        String partName = normalize(sparePartDTO.getPartName());
+        String category = normalize(sparePartDTO.getCategory());
+        String brand = normalize(sparePartDTO.getBrand());
+        String description = normalize(sparePartDTO.getDescription());
+        BigDecimal unitPrice = sparePartDTO.getUnitPrice();
+        Integer quantity = sparePartDTO.getQuantity();
+        Integer reorderLevel = sparePartDTO.getReorderLevel();
+
+        validatePartName(partName);
+        validateCategory(category);
+        validateBrand(brand);
+        validateUnitPrice(unitPrice);
+        validateQuantity(quantity);
+        validateReorderLevel(reorderLevel);
+
+        SparePartDTO normalizedDTO = new SparePartDTO(
+                sparePartDTO.getPartId(),
+                partName,
+                category,
+                brand,
+                unitPrice,
+                quantity,
+                reorderLevel,
+                description,
+                sparePartDTO.getCreatedAt()
+        );
+
+        return sparePartRepository.update(SparePartMapper.toModelForUpdate(normalizedDTO));
+    }
+
     private String normalize(String value) {
         if (value == null || value.isBlank()) {
             return null;

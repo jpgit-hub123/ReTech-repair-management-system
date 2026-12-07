@@ -10,4 +10,6 @@ public interface SparePartRepository {
     boolean save(SparePart sparePart) throws SQLException;
 
     List<SparePart> findAll() throws SQLException;
+
+    boolean update(SparePart sparePart) throws SQLException;
 }

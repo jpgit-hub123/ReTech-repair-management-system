@@ -826,6 +826,9 @@ public class DashboardController {
             controller.setCancelNavigation(
                     () -> loadSparePartsPage(stockStatus, selectedButton)
             );
+            controller.setUpdateNavigation(
+                    () -> loadSparePartsPage(stockStatus, selectedButton)
+            );
             pageContent.getChildren().setAll(editSparePartPage);
             setActiveMenuItem(selectedButton);
         } catch (IOException e) {

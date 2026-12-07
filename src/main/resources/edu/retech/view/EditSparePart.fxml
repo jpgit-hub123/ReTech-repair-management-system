@@ -243,7 +243,8 @@
 
                     <Button text="Save Changes"
                             fx:id="saveChangesButton"
-                            styleClass="primary-button"/>
+                            styleClass="primary-button"
+                            onAction="#handleSaveChanges"/>
 
                 </HBox>
 
