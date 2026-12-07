@@ -145,7 +145,8 @@
                       styleClass="form-footer">
 
                     <Button text="Cancel"
-                            styleClass="secondary-button"/>
+                            styleClass="secondary-button"
+                            onAction="#handleCancel"/>
 
                     <Button text="Save Customer"
                             styleClass="primary-button"

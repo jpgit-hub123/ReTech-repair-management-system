@@ -331,6 +331,8 @@ public class DashboardController {
                             "/edu/retech/css/AddCustomer.css"
                     )).toExternalForm()
             );
+            AddCustomerController controller = loader.getController();
+            controller.setCancelNavigation(this::openAllCustomers);
             pageContent.getChildren().setAll(page);
             setActiveMenuItem(addCustomerButton);
         } catch (IOException e) {

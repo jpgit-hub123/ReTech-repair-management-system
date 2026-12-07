@@ -26,6 +26,8 @@ public class AddCustomerController {
     @FXML
     private TextArea addressField;
 
+    private Runnable cancelNavigation;
+
     private static final Logger logger = Logger.getLogger(AddCustomerController.class.getName());
 
     private final CustomerService customerService = new CustomerServiceImpl();
@@ -88,6 +90,17 @@ public class AddCustomerController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    public void setCancelNavigation(Runnable navigationOnAction) {
+        this.cancelNavigation = navigationOnAction;
+    }
+
+    @FXML
+    private void handleCancel() {
+        if (cancelNavigation != null) {
+            cancelNavigation.run();
+        }
     }
 
 }
