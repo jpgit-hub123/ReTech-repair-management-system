@@ -57,6 +57,11 @@
 
                         <HBox spacing="10">
 
+                            <Button fx:id="statusToggleButton"
+                                    text="Deactivate"
+                                    onAction="#handleToggleStatus"
+                                    styleClass="danger-button"/>
+
                             <Button text="Edit Customer"
                                     onAction="#handleEdit"
                                     styleClass="primary-button"/>

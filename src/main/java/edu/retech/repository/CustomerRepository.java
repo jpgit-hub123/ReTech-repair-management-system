@@ -12,4 +12,6 @@ public interface CustomerRepository {
     List<Customer> findAll() throws SQLException;
 
     boolean update(Customer customer) throws SQLException;
+
+    boolean updateStatus(int customerId, boolean active) throws SQLException;
 }

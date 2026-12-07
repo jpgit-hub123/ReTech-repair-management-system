@@ -113,6 +113,17 @@ public class CustomerServiceImpl implements CustomerService {
 
     }
 
+    @Override
+    public boolean updateCustomerStatus(int customerId, boolean active) throws SQLException {
+        if (customerId <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid customer ID."
+            );
+        }
+
+        return customerRepository.updateStatus(customerId, active);
+    }
+
     private String normalize(String value) {
         if (value == null || value.isBlank()) {
             return null;

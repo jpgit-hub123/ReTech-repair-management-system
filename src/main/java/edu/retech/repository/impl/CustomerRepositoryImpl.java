@@ -85,9 +85,9 @@ public class CustomerRepositoryImpl implements CustomerRepository {
             setNullableString(statement, 4, customer.getAddress());
             statement.setInt(5, customer.getCustomerId());
 
-            int affectedRows = statement.executeUpdate();
+            int rowsUpdated = statement.executeUpdate();
 
-            if (affectedRows > 0) {
+            if (rowsUpdated > 0) {
                 return true;
             }
 
@@ -102,6 +102,37 @@ public class CustomerRepositoryImpl implements CustomerRepository {
                 }
 
             }
+        }
+    }
+
+    @Override
+    public boolean updateStatus(int customerId, boolean active) throws SQLException {
+
+        String sql = "UPDATE customers SET is_active = ? WHERE customer_id = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setBoolean(1, active);
+            statement.setInt(2, customerId);
+
+            int rowsUpdated = statement.executeUpdate();
+
+            if (rowsUpdated > 0) {
+                return true;
+            }
+
+            String checkSql = "SELECT 1 FROM customers WHERE customer_id = ?";
+
+            try (PreparedStatement checkStatement = connection.prepareStatement(checkSql)) {
+
+                checkStatement.setInt(1, customerId);
+
+                try (ResultSet resultSet = checkStatement.executeQuery()) {
+                    return resultSet.next();
+                }
+            }
+
         }
     }
 

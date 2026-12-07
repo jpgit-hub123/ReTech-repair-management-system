@@ -12,4 +12,6 @@ public interface CustomerService {
     List<CustomerDTO> findAllCustomers() throws SQLException;
 
     boolean updateCustomer(CustomerDTO customerDTO) throws SQLException;
+
+    boolean updateCustomerStatus(int customerId, boolean active) throws SQLException;
 }

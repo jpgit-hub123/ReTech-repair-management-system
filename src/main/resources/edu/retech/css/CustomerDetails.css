@@ -70,6 +70,42 @@
     -fx-font-weight: bold;
 }
 
+.inactive-status-badge {
+    -fx-background-color: #7F1D1D;
+    -fx-text-fill: #FCA5A5;
+    -fx-padding: 7 15;
+    -fx-background-radius: 20;
+    -fx-font-weight: bold;
+}
+
+.danger-button {
+    -fx-background-color: #991B1B;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 18;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #B91C1C;
+}
+
+.success-button {
+    -fx-background-color: #15803D;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 18;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.success-button:hover {
+    -fx-background-color: #166534;
+}
+
 .field-label {
     -fx-text-fill: #94A3B8;
     -fx-font-size: 12px;
