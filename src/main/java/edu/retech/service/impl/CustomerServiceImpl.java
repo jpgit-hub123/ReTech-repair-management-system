@@ -32,8 +32,15 @@ public class CustomerServiceImpl implements CustomerService {
         validateEmail(email);
         validateAddress(address);
 
+        CustomerDTO normalizedDTO = new CustomerDTO(
+                fullName,
+                phone,
+                email,
+                address
+        );
+
         try {
-            return customerRepository.save(CustomerMapper.toModelForSave(customerDTO));
+            return customerRepository.save(CustomerMapper.toModelForSave(normalizedDTO));
         } catch (SQLException e) {
             if (e.getErrorCode() == 1062) {
                 throw new IllegalArgumentException("A customer with this email already exists.", e);
@@ -80,8 +87,16 @@ public class CustomerServiceImpl implements CustomerService {
         validateEmail(email);
         validateAddress(address);
 
+        CustomerDTO normalizedDTO = new CustomerDTO(
+                customerDTO.getId(),
+                fullName,
+                phone,
+                email,
+                address
+        );
+
         try {
-            return customerRepository.update(CustomerMapper.toModelForUpdate(customerDTO));
+            return customerRepository.update(CustomerMapper.toModelForUpdate(normalizedDTO));
         } catch (SQLException e) {
             if (e.getErrorCode() == 1062) {
                 throw new IllegalArgumentException(

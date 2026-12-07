@@ -1,0 +1,148 @@
+package edu.retech.service.impl;
+
+import edu.retech.mapper.SparePartMapper;
+import edu.retech.model.dto.SparePartDTO;
+import edu.retech.repository.SparePartRepository;
+import edu.retech.repository.impl.SparePartRepositoryImpl;
+import edu.retech.service.SparePartService;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+
+public class SparePartServiceImpl implements SparePartService {
+
+    private final SparePartRepository sparePartRepository = new SparePartRepositoryImpl();
+
+    @Override
+    public boolean saveSparePart(SparePartDTO sparePartDTO) throws SQLException {
+
+        if (sparePartDTO == null) {
+            throw new IllegalArgumentException("Spare part information is required.");
+        }
+
+        String partName = normalize(sparePartDTO.getPartName());
+        String category = normalize(sparePartDTO.getCategory());
+        String brand = normalize(sparePartDTO.getBrand());
+        BigDecimal unitPrice = sparePartDTO.getUnitPrice();
+        Integer quantity = sparePartDTO.getQuantity();
+        Integer reorderLevel = sparePartDTO.getReorderLevel();
+        String description = normalize(sparePartDTO.getDescription());
+
+        validatePartName(partName);
+        validateCategory(category);
+        validateBrand(brand);
+        validateUnitPrice(unitPrice);
+        validateQuantity(quantity);
+        validateReorderLevel(reorderLevel);
+
+        SparePartDTO normalizedDTO = new SparePartDTO(
+                partName,
+                category,
+                brand,
+                unitPrice,
+                quantity,
+                reorderLevel,
+                description
+        );
+
+        return sparePartRepository.save(SparePartMapper.toModelForSave(normalizedDTO));
+
+    }
+
+    private String normalize(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        return value.strip();
+    }
+
+    private void validateUnitPrice(BigDecimal unitPrice) {
+
+        if (unitPrice == null) {
+            throw new IllegalArgumentException(
+                    "Unit price is required."
+            );
+        }
+
+        if (unitPrice.signum() < 0) {
+            throw new IllegalArgumentException(
+                    "Unit price cannot be negative."
+            );
+        }
+
+        if (unitPrice.compareTo(new BigDecimal("99999999.99")) > 0) {
+            throw new IllegalArgumentException(
+                    "Unit price exceeds the maximum allowed value."
+            );
+        }
+
+        if (unitPrice.stripTrailingZeros().scale() > 2) {
+            throw new IllegalArgumentException(
+                    "Unit price can have a maximum of 2 decimal places."
+            );
+        }
+
+    }
+
+    private void validateQuantity(Integer quantity) {
+
+        if (quantity == null) {
+            throw new IllegalArgumentException(
+                    "Quantity is required."
+            );
+        }
+
+        if (quantity < 0) {
+            throw new IllegalArgumentException(
+                    "Quantity cannot be negative."
+            );
+        }
+    }
+
+    private void validateReorderLevel(Integer reorderLevel) {
+
+        if (reorderLevel == null) {
+            throw new IllegalArgumentException(
+                    "Reorder level is required."
+            );
+        }
+
+        if (reorderLevel < 0) {
+            throw new IllegalArgumentException(
+                    "Reorder level cannot be negative."
+            );
+        }
+    }
+
+    private void validatePartName(String partName) {
+        if (partName == null) {
+            throw new IllegalArgumentException("Spart part name is required.");
+        }
+
+        if (partName.length() > 100) {
+            throw new IllegalArgumentException("Spare part name cannot exceed 100 characters.");
+        }
+
+    }
+
+    private void validateCategory(String partCategory) {
+        if (partCategory == null) {
+            throw new IllegalArgumentException("Spart part category is required.");
+        }
+
+        if (partCategory.length() > 50) {
+            throw new IllegalArgumentException("Spare part category cannot exceed 50 characters.");
+        }
+
+    }
+
+    private void validateBrand(String brand) {
+        if (brand != null && brand.length() > 50) {
+            throw new IllegalArgumentException(
+                    "Brand cannot exceed 50 characters."
+            );
+        }
+    }
+
+
+}

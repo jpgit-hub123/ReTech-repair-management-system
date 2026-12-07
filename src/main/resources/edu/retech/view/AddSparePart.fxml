@@ -222,7 +222,8 @@
 
                     <Button text="Add Spare Part"
                             fx:id="savePartButton"
-                            styleClass="primary-button"/>
+                            styleClass="primary-button"
+                            onAction="#handleSave"/>
 
                 </HBox>
 
