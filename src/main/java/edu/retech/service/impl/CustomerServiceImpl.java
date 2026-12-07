@@ -1,5 +1,6 @@
 package edu.retech.service.impl;
 
+import edu.retech.mapper.CustomerMapper;
 import edu.retech.model.Customer;
 import edu.retech.model.dto.CustomerDTO;
 import edu.retech.repository.CustomerRepository;
@@ -31,10 +32,8 @@ public class CustomerServiceImpl implements CustomerService {
         validateEmail(email);
         validateAddress(address);
 
-        Customer customer = new Customer(fullName, phone, email, address);
-
         try {
-            return customerRepository.save(customer);
+            return customerRepository.save(CustomerMapper.toModelForSave(customerDTO));
         } catch (SQLException e) {
             if (e.getErrorCode() == 1062) {
                 throw new IllegalArgumentException("A customer with this email already exists.", e);
@@ -52,16 +51,7 @@ public class CustomerServiceImpl implements CustomerService {
         List<CustomerDTO> customerDTOs = new ArrayList<>();
 
         for (Customer customer : customers) {
-            CustomerDTO customerDTO = new CustomerDTO(
-                    customer.getCustomerId(),
-                    customer.getFullName(),
-                    customer.getPhone(),
-                    customer.getEmail(),
-                    customer.getAddress(),
-                    customer.isActive(),
-                    customer.getCreatedAt()
-            );
-            customerDTOs.add(customerDTO);
+            customerDTOs.add(CustomerMapper.toDTO(customer));
         }
 
         return customerDTOs;
@@ -90,16 +80,8 @@ public class CustomerServiceImpl implements CustomerService {
         validateEmail(email);
         validateAddress(address);
 
-        Customer customer = new Customer(
-                customerDTO.getId(),
-                fullName,
-                phone,
-                email,
-                address
-        );
-
         try {
-            return customerRepository.update(customer);
+            return customerRepository.update(CustomerMapper.toModelForUpdate(customerDTO));
         } catch (SQLException e) {
             if (e.getErrorCode() == 1062) {
                 throw new IllegalArgumentException(
