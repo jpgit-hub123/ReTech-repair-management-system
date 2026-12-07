@@ -1,6 +1,7 @@
 package edu.retech.service.impl;
 
 import edu.retech.mapper.SparePartMapper;
+import edu.retech.model.SparePart;
 import edu.retech.model.dto.SparePartDTO;
 import edu.retech.repository.SparePartRepository;
 import edu.retech.repository.impl.SparePartRepositoryImpl;
@@ -8,6 +9,8 @@ import edu.retech.service.SparePartService;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SparePartServiceImpl implements SparePartService {
 
@@ -47,6 +50,20 @@ public class SparePartServiceImpl implements SparePartService {
 
         return sparePartRepository.save(SparePartMapper.toModelForSave(normalizedDTO));
 
+    }
+
+    @Override
+    public List<SparePartDTO> findAllSpareParts() throws SQLException {
+
+        List<SparePart> spareParts = sparePartRepository.findAll();
+
+        List<SparePartDTO> sparePartDTOs = new ArrayList<>();
+
+        for (SparePart sparePart : spareParts) {
+            sparePartDTOs.add(SparePartMapper.toDTO(sparePart));
+        }
+
+        return sparePartDTOs;
     }
 
     private String normalize(String value) {

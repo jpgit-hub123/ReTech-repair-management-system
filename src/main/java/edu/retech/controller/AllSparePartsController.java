@@ -1,14 +1,39 @@
 package edu.retech.controller;
 
+import edu.retech.model.dto.SparePartDTO;
+import edu.retech.service.SparePartService;
+import edu.retech.service.impl.SparePartServiceImpl;
+
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 public class AllSparePartsController {
+
+    private static final Logger logger = Logger.getLogger(AllSparePartsController.class.getName());
+
+    private static final int PAGE_SIZE = 10;
+
+    private final SparePartService sparePartService = new SparePartServiceImpl();
+
+    private List<SparePartDTO> allSpareParts = new ArrayList<>();
+
+    private List<SparePartDTO> filteredSpareParts = new ArrayList<>();
+
+    private int currentPage = 1;
+
+    private Runnable addPartNavigation;
 
     @FXML
     private Label totalPartsLabel;
@@ -38,34 +63,34 @@ public class AllSparePartsController {
     private ComboBox<String> stockFilterComboBox;
 
     @FXML
-    private TableView<?> sparePartsTable;
+    private TableView<SparePartDTO> sparePartsTable;
 
     @FXML
-    private TableColumn<?, ?> partIdColumn;
+    private TableColumn<SparePartDTO, Integer> partIdColumn;
 
     @FXML
-    private TableColumn<?, ?> partNameColumn;
+    private TableColumn<SparePartDTO, String> partNameColumn;
 
     @FXML
-    private TableColumn<?, ?> categoryColumn;
+    private TableColumn<SparePartDTO, String> categoryColumn;
 
     @FXML
-    private TableColumn<?, ?> brandColumn;
+    private TableColumn<SparePartDTO, String> brandColumn;
 
     @FXML
-    private TableColumn<?, ?> unitPriceColumn;
+    private TableColumn<SparePartDTO, String> unitPriceColumn;
 
     @FXML
-    private TableColumn<?, ?> availableQtyColumn;
+    private TableColumn<SparePartDTO, Integer> availableQtyColumn;
 
     @FXML
-    private TableColumn<?, ?> reorderLevelColumn;
+    private TableColumn<SparePartDTO, Integer> reorderLevelColumn;
 
     @FXML
-    private TableColumn<?, ?> stockStatusColumn;
+    private TableColumn<SparePartDTO, String> stockStatusColumn;
 
     @FXML
-    private TableColumn<?, ?> actionsColumn;
+    private TableColumn<SparePartDTO, String> actionsColumn;
 
     @FXML
     private Label showingCountLabel;
@@ -88,14 +113,15 @@ public class AllSparePartsController {
     @FXML
     private Button clearFiltersButton;
 
+
     @FXML
     private void initialize() {
 
-        // Temporary summary values
-        totalPartsLabel.setText("0");
-        inStockLabel.setText("0");
-        lowStockLabel.setText("0");
-        outOfStockLabel.setText("0");
+        sparePartsTable.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
+        );
+
+        configureTableColumns();
 
         // Category options
         categoryFilterComboBox.getItems().addAll(
@@ -107,6 +133,7 @@ public class AllSparePartsController {
                 "Accessories",
                 "Other"
         );
+
         categoryFilterComboBox.setValue("All Categories");
 
         // Stock status options
@@ -116,42 +143,394 @@ public class AllSparePartsController {
                 "Low Stock",
                 "Out of Stock"
         );
+
         stockFilterComboBox.setValue("All Stock");
 
-        // Temporary pagination values
+        // Search listener
+        searchField.textProperty().addListener(
+                (observable, oldValue, newValue) -> applyFilters()
+        );
+
+        // Category filter listener
+        categoryFilterComboBox.valueProperty().addListener(
+                (observable, oldValue, newValue) -> applyFilters()
+        );
+
+        // Stock filter listener
+        stockFilterComboBox.valueProperty().addListener(
+                (observable, oldValue, newValue) -> applyFilters()
+        );
+
+        // Pagination
+        previousPageButton.setOnAction(event -> previousPage());
+
+        nextPageButton.setOnAction(event -> nextPage());
+
+        // Clear filters
+        clearFiltersButton.setOnAction(
+                event -> clearFilters()
+        );
+
+        // Add Spare Part navigation
+        addPartButton.setOnAction(event -> {
+
+            if (addPartNavigation != null) {
+                addPartNavigation.run();
+            }
+        });
+
+        // Initial values
         showingCountLabel.setText("0 - 0");
         totalCountLabel.setText("0");
         currentPageLabel.setText("1");
 
-        previousPageButton.setDisable(true);
-        nextPageButton.setDisable(true);
-
-        sparePartsTable.setColumnResizePolicy(
-                TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
-        );
-
+        // Load database records
+        loadSpareParts();
     }
 
-    // Used by DashboardController to display stock status screens
-    public void setStockFilter(String stockStatus) {
-        stockFilterComboBox.setValue(stockStatus);
-        if (stockStatus.equals("All Stock")) {
-            partsSectionTitle.setText("All Spare Parts");
-            partsSectionSubtitle.setText(
-                    "View and manage your spare parts inventory."
+
+    // Configure TableView columns
+    private void configureTableColumns() {
+
+        partIdColumn.setCellValueFactory(
+                data -> new ReadOnlyObjectWrapper<>(
+                        data.getValue().getPartId()
+                )
+        );
+
+        partNameColumn.setCellValueFactory(
+                data -> new ReadOnlyStringWrapper(
+                        data.getValue().getPartName()
+                )
+        );
+
+        categoryColumn.setCellValueFactory(
+                data -> new ReadOnlyStringWrapper(
+                        data.getValue().getCategory()
+                )
+        );
+
+        brandColumn.setCellValueFactory(
+                data -> new ReadOnlyStringWrapper(
+                        displayValue(data.getValue().getBrand())
+                )
+        );
+
+        unitPriceColumn.setCellValueFactory(data -> {
+
+            BigDecimal price = data.getValue().getUnitPrice();
+
+            String formattedPrice = price == null
+                    ? "—"
+                    : String.format(Locale.US, "LKR %,.2f", price);
+
+            return new ReadOnlyStringWrapper(formattedPrice);
+        });
+
+        availableQtyColumn.setCellValueFactory(
+                data -> new ReadOnlyObjectWrapper<>(
+                        data.getValue().getQuantity()
+                )
+        );
+
+        reorderLevelColumn.setCellValueFactory(
+                data -> new ReadOnlyObjectWrapper<>(
+                        data.getValue().getReorderLevel()
+                )
+        );
+
+        stockStatusColumn.setCellValueFactory(
+                data -> new ReadOnlyStringWrapper(
+                        getStockStatus(data.getValue())
+                )
+        );
+
+        // Actions will be implemented in later steps.
+        actionsColumn.setCellValueFactory(
+                data -> new ReadOnlyStringWrapper("—")
+        );
+    }
+
+
+    // Load spare parts from database
+    private void loadSpareParts() {
+
+        try {
+
+            allSpareParts = sparePartService.findAllSpareParts();
+
+            updateSummaryCards();
+
+            applyFilters();
+
+        } catch (SQLException e) {
+
+            logger.log(
+                    Level.SEVERE,
+                    "Failed to load spare parts.",
+                    e
             );
-        } else {
-            partsSectionTitle.setText(stockStatus + " Parts");
-            partsSectionSubtitle.setText(
-                    "View spare parts with " + stockStatus.toLowerCase() + " status."
+
+            showAlert(
+                    Alert.AlertType.ERROR,
+                    "Database Error",
+                    "Unable to load spare parts. Please try again."
             );
         }
     }
 
-    public void setAddPartNavigation(Runnable navigationAction) {
-        addPartButton.setOnAction(event ->
-                navigationAction.run()
-        );
+
+    // Update summary cards
+    private void updateSummaryCards() {
+
+        int totalParts = allSpareParts.size();
+
+        int inStock = (int) allSpareParts.stream()
+                .filter(part -> getStockStatus(part).equals("In Stock"))
+                .count();
+
+        int lowStock = (int) allSpareParts.stream()
+                .filter(part -> getStockStatus(part).equals("Low Stock"))
+                .count();
+
+        int outOfStock = (int) allSpareParts.stream()
+                .filter(part -> getStockStatus(part).equals("Out of Stock"))
+                .count();
+
+        totalPartsLabel.setText(String.valueOf(totalParts));
+        inStockLabel.setText(String.valueOf(inStock));
+        lowStockLabel.setText(String.valueOf(lowStock));
+        outOfStockLabel.setText(String.valueOf(outOfStock));
     }
 
+
+    // Determine stock status
+    private String getStockStatus(SparePartDTO sparePart) {
+
+        int quantity = sparePart.getQuantity();
+        int reorderLevel = sparePart.getReorderLevel();
+
+        if (quantity == 0) {
+            return "Out of Stock";
+        }
+
+        if (quantity <= reorderLevel) {
+            return "Low Stock";
+        }
+
+        return "In Stock";
+    }
+
+
+    // Search and filtering
+    private void applyFilters() {
+
+        String searchText = searchField.getText() == null
+                ? ""
+                : searchField.getText().trim().toLowerCase(Locale.ROOT);
+
+        String selectedCategory = categoryFilterComboBox.getValue();
+
+        String selectedStock = stockFilterComboBox.getValue();
+
+        filteredSpareParts = allSpareParts.stream()
+
+                // Search by ID, name, category and brand
+                .filter(part -> {
+
+                    String partId = String.valueOf(part.getPartId());
+
+                    String partName = safeText(part.getPartName());
+
+                    String category = safeText(part.getCategory());
+
+                    String brand = safeText(part.getBrand());
+
+                    return searchText.isEmpty()
+                            || partId.contains(searchText)
+                            || partName.toLowerCase(Locale.ROOT).contains(searchText)
+                            || category.toLowerCase(Locale.ROOT).contains(searchText)
+                            || brand.toLowerCase(Locale.ROOT).contains(searchText);
+                })
+
+                // Category filter
+                .filter(part -> {
+
+                    if (selectedCategory == null
+                            || selectedCategory.equals("All Categories")) {
+                        return true;
+                    }
+
+                    return selectedCategory.equalsIgnoreCase(
+                            part.getCategory()
+                    );
+                })
+
+                // Stock status filter
+                .filter(part -> {
+
+                    if (selectedStock == null
+                            || selectedStock.equals("All Stock")) {
+                        return true;
+                    }
+
+                    return selectedStock.equals(
+                            getStockStatus(part)
+                    );
+                })
+
+                .collect(Collectors.toList());
+
+        currentPage = 1;
+
+        updateTable();
+    }
+
+
+    // Update TableView and pagination
+    private void updateTable() {
+
+        int totalRecords = filteredSpareParts.size();
+
+        int totalPages = Math.max(
+                1,
+                (int) Math.ceil(totalRecords / (double) PAGE_SIZE)
+        );
+
+        int fromIndex = (currentPage - 1) * PAGE_SIZE;
+
+        int toIndex = Math.min(
+                fromIndex + PAGE_SIZE,
+                totalRecords
+        );
+
+        List<SparePartDTO> pageRecords =
+                filteredSpareParts.subList(fromIndex, toIndex);
+
+        sparePartsTable.setItems(
+                FXCollections.observableArrayList(pageRecords)
+        );
+
+        showingCountLabel.setText(
+                totalRecords == 0
+                        ? "0 - 0"
+                        : (fromIndex + 1) + " - " + toIndex
+        );
+
+        totalCountLabel.setText(
+                String.valueOf(totalRecords)
+        );
+
+        currentPageLabel.setText(
+                String.valueOf(currentPage)
+        );
+
+        previousPageButton.setDisable(currentPage <= 1);
+
+        nextPageButton.setDisable(currentPage >= totalPages);
+    }
+
+
+    private void previousPage() {
+
+        if (currentPage > 1) {
+
+            currentPage--;
+
+            updateTable();
+        }
+    }
+
+
+    private void nextPage() {
+
+        int totalPages = Math.max(
+                1,
+                (int) Math.ceil(
+                        filteredSpareParts.size() / (double) PAGE_SIZE
+                )
+        );
+
+        if (currentPage < totalPages) {
+
+            currentPage++;
+
+            updateTable();
+        }
+    }
+
+
+    // Clear search and filters
+    private void clearFilters() {
+
+        searchField.clear();
+
+        categoryFilterComboBox.setValue("All Categories");
+
+        stockFilterComboBox.setValue("All Stock");
+
+        applyFilters();
+    }
+
+
+    // Dashboard navigation
+    public void setStockFilter(String stockStatus) {
+
+        stockFilterComboBox.setValue(stockStatus);
+
+        if (stockStatus.equals("All Stock")) {
+
+            partsSectionTitle.setText("All Spare Parts");
+
+            partsSectionSubtitle.setText(
+                    "View and manage your spare parts inventory."
+            );
+
+        } else {
+
+            partsSectionTitle.setText(stockStatus + " Parts");
+
+            partsSectionSubtitle.setText(
+                    "View spare parts with "
+                            + stockStatus.toLowerCase(Locale.ROOT)
+                            + " status."
+            );
+        }
+    }
+
+
+    public void setAddPartNavigation(Runnable navigationAction) {
+
+        this.addPartNavigation = navigationAction;
+    }
+
+
+    private String displayValue(String value) {
+
+        return value == null || value.isBlank()
+                ? "—"
+                : value;
+    }
+
+
+    private String safeText(String value) {
+
+        return value == null ? "" : value;
+    }
+
+
+    private void showAlert(
+            Alert.AlertType type,
+            String title,
+            String message
+    ) {
+
+        Alert alert = new Alert(type);
+
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+
+        alert.showAndWait();
+    }
 }

@@ -5,6 +5,8 @@ import edu.retech.model.SparePart;
 import edu.retech.repository.SparePartRepository;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SparePartRepositoryImpl implements SparePartRepository {
 
@@ -45,6 +47,38 @@ public class SparePartRepositoryImpl implements SparePartRepository {
             return true;
 
         }
+    }
+
+    @Override
+    public List<SparePart> findAll() throws SQLException {
+
+        List<SparePart> spareParts = new ArrayList<>();
+
+        String sql = "SELECT part_id, part_name, category, brand, unit_price, quantity, reorder_level, description, " +
+                "created_at FROM spare_parts ORDER BY created_at DESC";
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+                SparePart sparePart = new SparePart(
+                        resultSet.getInt("part_id"),
+                        resultSet.getString("part_name"),
+                        resultSet.getString("category"),
+                        resultSet.getString("brand"),
+                        resultSet.getBigDecimal("unit_price"),
+                        resultSet.getInt("quantity"),
+                        resultSet.getInt("reorder_level"),
+                        resultSet.getString("description"),
+                        resultSet.getTimestamp("created_at").toLocalDateTime()
+                );
+
+                spareParts.add(sparePart);
+            }
+        }
+
+        return spareParts;
     }
 
     private void setNullableString(PreparedStatement statement, int parameterIndex, String value) throws SQLException {
