@@ -12,4 +12,6 @@ public interface SparePartRepository {
     List<SparePart> findAll() throws SQLException;
 
     boolean update(SparePart sparePart) throws SQLException;
+
+    boolean deleteById(int partId) throws SQLException;
 }

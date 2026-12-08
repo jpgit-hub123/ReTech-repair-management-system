@@ -119,6 +119,22 @@ public class SparePartRepositoryImpl implements SparePartRepository {
         }
     }
 
+    @Override
+    public boolean deleteById(int partId) throws SQLException {
+        String sql = "DELETE FROM spare_parts WHERE part_id = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)){
+
+            statement.setInt(1, partId);
+
+            int rowsDeleted = statement.executeUpdate();
+
+            return rowsDeleted > 0;
+
+        }
+    }
+
     private void setNullableString(PreparedStatement statement, int parameterIndex, String value) throws SQLException {
 
         if (value == null || value.isBlank()) {

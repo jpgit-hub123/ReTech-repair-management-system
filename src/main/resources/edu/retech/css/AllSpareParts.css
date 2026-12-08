@@ -272,3 +272,17 @@
 .edit-button:hover {
     -fx-background-color: #31517E;
 }
+
+.delete-button {
+    -fx-background-color: #7F1D1D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+    -fx-padding: 6px 14px;
+}
+
+.delete-button:hover {
+    -fx-background-color: #991B1B;
+}

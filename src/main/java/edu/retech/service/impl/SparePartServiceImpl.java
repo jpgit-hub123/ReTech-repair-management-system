@@ -67,7 +67,7 @@ public class SparePartServiceImpl implements SparePartService {
     }
 
     @Override
-    public boolean updateSparePart(SparePartDTO sparePartDTO) throws SQLException {
+    public void updateSparePart(SparePartDTO sparePartDTO) throws SQLException {
         if (sparePartDTO == null) {
             throw new IllegalArgumentException(
                     "Spare part information is required."
@@ -105,7 +105,25 @@ public class SparePartServiceImpl implements SparePartService {
                 sparePartDTO.getCreatedAt()
         );
 
-        return sparePartRepository.update(SparePartMapper.toModelForUpdate(normalizedDTO));
+        sparePartRepository.update(SparePartMapper.toModelForUpdate(normalizedDTO));
+    }
+
+    @Override
+    public boolean deleteSparePart(int partId) throws SQLException {
+        if (partId <= 0) {
+            throw new IllegalArgumentException("Invalid spare part ID.");
+        }
+        try {
+            return sparePartRepository.deleteById(partId);
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 1451) {
+                throw new IllegalStateException(
+                        "This spare part cannot be deleted because it is already associated with a repair.",
+                        e
+                );
+            }
+            throw e;
+        }
     }
 
     private String normalize(String value) {
