@@ -2,7 +2,7 @@ package edu.retech.service.impl;
 
 import edu.retech.enums.AuthenticationStatus;
 import edu.retech.enums.RoleName;
-import edu.retech.mapper.UserViewMapper;
+import edu.retech.mapper.UserMapper;
 import edu.retech.model.Role;
 import edu.retech.model.User;
 import edu.retech.model.dto.AuthenticationResultDTO;
@@ -17,6 +17,7 @@ import edu.retech.service.UserService;
 import edu.retech.util.PasswordUtil;
 import edu.retech.util.SessionManager;
 
+import java.util.List;
 import java.util.Optional;
 
 public class UserServiceImpl implements UserService {
@@ -65,7 +66,7 @@ public class UserServiceImpl implements UserService {
         userCreateDTO.setUsername(username);
         userCreateDTO.setEmail(email);
         userCreateDTO.setPassword(PasswordUtil.hashPassword(password));
-        int userId = userRepository.save(UserViewMapper.toUser(userCreateDTO, role.get()));
+        int userId = userRepository.save(UserMapper.toUser(userCreateDTO, role.get()));
         return userId > 0;
     }
 
@@ -98,12 +99,32 @@ public class UserServiceImpl implements UserService {
         return new AuthenticationResultDTO(
                 AuthenticationStatus.SUCCESS,
                 "Authentication successful!",
-                UserViewMapper.toDTO(foundUser, role.get())
+                UserMapper.toDTO(foundUser, role.get())
         );
     }
 
     @Override
     public Optional<UserDTO> findByUsername(String username) {
         return Optional.empty();
+    }
+
+    @Override
+    public List<UserDTO> findActiveTechnicians() {
+
+        Role role = roleRepository.findByRoleName(RoleName.TECHNICIAN)
+                .orElseThrow(
+                        () -> new IllegalStateException(
+                                "Technician role not found."
+                        )
+                );
+
+        List<User> activeTechnicians = userRepository.findActiveUsersByRoleName(RoleName.TECHNICIAN);
+
+         return activeTechnicians
+                .stream()
+                .map(technician ->
+                            UserMapper.toDTO(technician, role)
+                ).toList();
+
     }
 }

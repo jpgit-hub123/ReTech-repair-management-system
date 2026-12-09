@@ -146,7 +146,7 @@
                               GridPane.columnIndex="0"
                               GridPane.rowIndex="1">
 
-                            <Label text="Device Model *"
+                            <Label text="Device Model"
                                    styleClass="field-label"/>
 
                             <TextField fx:id="modelField"
@@ -316,10 +316,12 @@
 
                     <Button text="Cancel"
                             fx:id="cancelButton"
+                            onAction="#handleCancel"
                             styleClass="secondary-button"/>
 
                     <Button text="Register Repair"
                             fx:id="registerRepairButton"
+                            onAction="#handleRegisterRepair"
                             styleClass="primary-button"/>
 
                 </HBox>

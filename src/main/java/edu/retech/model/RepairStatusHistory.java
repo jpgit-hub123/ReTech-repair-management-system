@@ -25,6 +25,13 @@ public class RepairStatusHistory {
         this.remarks = remarks;
     }
 
+    public RepairStatusHistory(RepairStatus previousStatus, RepairStatus newStatus, int changedBy, String remarks) {
+        this.previousStatus = previousStatus;
+        this.newStatus = newStatus;
+        this.changedBy = changedBy;
+        this.remarks = remarks;
+    }
+
     public RepairStatusHistory(int historyId, int repairId, RepairStatus previousStatus, RepairStatus newStatus,
                                int changedBy, LocalDateTime changedAt, String remarks) {
         this.historyId = historyId;

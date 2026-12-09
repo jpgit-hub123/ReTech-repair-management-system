@@ -1,7 +1,9 @@
 package edu.retech.model;
 
+import edu.retech.enums.RepairPriority;
 import edu.retech.enums.RepairStatus;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Repair {
@@ -18,22 +20,33 @@ public class Repair {
     private RepairStatus repairStatus;
     private LocalDateTime receivedDate;
     private LocalDateTime completedDate;
+    private String accessories;
+    private LocalDate expectedCompletionDate;
+    private RepairPriority priority;
 
     public Repair() {
     }
 
-    public Repair(int customerId, String deviceType, String brand, String model, String serialNumber, String reportedIssue) {
+    public Repair(int customerId, Integer technicianId, String deviceType, String brand, String model,
+                  String serialNumber, String reportedIssue, String diagnosis, String accessories,
+                  LocalDate expectedCompletionDate, RepairPriority priority) {
         this.customerId = customerId;
+        this.technicianId = technicianId;
         this.deviceType = deviceType;
         this.brand = brand;
         this.model = model;
         this.serialNumber = serialNumber;
         this.reportedIssue = reportedIssue;
+        this.diagnosis = diagnosis;
+        this.accessories = accessories;
+        this.expectedCompletionDate = expectedCompletionDate;
+        this.priority = priority;
     }
 
     public Repair(int repairId, int customerId, Integer technicianId, String deviceType, String brand, String model,
                   String serialNumber, String reportedIssue, String diagnosis, RepairStatus repairStatus,
-                  LocalDateTime receivedDate, LocalDateTime completedDate) {
+                  LocalDateTime receivedDate, LocalDateTime completedDate, String accessories,
+                  LocalDate expectedCompletionDate, RepairPriority priority) {
         this.repairId = repairId;
         this.customerId = customerId;
         this.technicianId = technicianId;
@@ -46,6 +59,9 @@ public class Repair {
         this.repairStatus = repairStatus;
         this.receivedDate = receivedDate;
         this.completedDate = completedDate;
+        this.accessories = accessories;
+        this.expectedCompletionDate = expectedCompletionDate;
+        this.priority = priority;
     }
 
     public int getRepairId() {
@@ -142,5 +158,29 @@ public class Repair {
 
     public void setCompletedDate(LocalDateTime completedDate) {
         this.completedDate = completedDate;
+    }
+
+    public String getAccessories() {
+        return accessories;
+    }
+
+    public void setAccessories(String accessories) {
+        this.accessories = accessories;
+    }
+
+    public LocalDate getExpectedCompletionDate() {
+        return expectedCompletionDate;
+    }
+
+    public void setExpectedCompletionDate(LocalDate expectedCompletionDate) {
+        this.expectedCompletionDate = expectedCompletionDate;
+    }
+
+    public RepairPriority getPriority() {
+        return priority;
+    }
+
+    public void setPriority(RepairPriority priority) {
+        this.priority = priority;
     }
 }

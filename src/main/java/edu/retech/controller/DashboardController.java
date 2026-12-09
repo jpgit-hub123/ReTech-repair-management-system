@@ -355,6 +355,9 @@ public class DashboardController {
                     )
             );
             Parent newRepairPage = loader.load();
+            NewRepairController controller = loader.getController();
+            controller.setCancelNavigation(this::openAllRepairs);
+            controller.setSuccessNavigation(this::openAllRepairs);
             newRepairPage.getStylesheets().add(
                     Objects.requireNonNull(getClass().getResource(
                             "/edu/retech/css/NewRepair.css"

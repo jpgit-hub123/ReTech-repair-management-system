@@ -43,6 +43,9 @@ CREATE TABLE repairs (
     repair_status VARCHAR(30) NOT NULL DEFAULT 'RECEIVED',
     received_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     completed_date DATETIME NULL,
+    accessories TEXT NULL,
+    expected_completion_date DATE NULL,
+    priority VARCHAR(20) NOT NULL DEFAULT 'NORMAL',
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
     FOREIGN KEY (technician_id) REFERENCES users(user_id)
 );
@@ -70,7 +73,6 @@ create table repair_parts (
 	FOREIGN KEY (part_id) REFERENCES spare_parts(part_id)
 );
 
-.
 CREATE TABLE invoices (
     invoice_id INT PRIMARY KEY AUTO_INCREMENT,
     repair_id INT NOT NULL UNIQUE,

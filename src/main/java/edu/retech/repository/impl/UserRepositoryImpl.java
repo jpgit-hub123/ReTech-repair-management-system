@@ -1,10 +1,13 @@
 package edu.retech.repository.impl;
 
 import edu.retech.db.DBConnection;
+import edu.retech.enums.RoleName;
 import edu.retech.model.User;
 import edu.retech.repository.UserRepository;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public class UserRepositoryImpl implements UserRepository {
@@ -103,6 +106,50 @@ public class UserRepositoryImpl implements UserRepository {
 
         } catch (SQLException e) {
             throw new RuntimeException("Database error occurred while saving user.", e);
+        }
+    }
+
+    @Override
+    public List<User> findActiveUsersByRoleName(RoleName roleName) {
+
+        String sql = "SELECT u.* FROM users u INNER JOIN roles r ON u.role_id = r.role_id WHERE r.role_name = ? " +
+                "AND u.is_active = TRUE ORDER BY u.full_name";
+
+        List<User> users = new ArrayList<>();
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, roleName.name());
+
+            try (ResultSet resultSet = statement.executeQuery()){
+
+                while (resultSet.next()) {
+
+                    User user = new User(
+                            resultSet.getInt("user_id"),
+                            resultSet.getInt("role_id"),
+                            resultSet.getString("full_name"),
+                            resultSet.getString("username"),
+                            resultSet.getString("email"),
+                            resultSet.getString("password_hash"),
+                            resultSet.getBoolean("is_active"),
+                            resultSet.getTimestamp("created_at").toLocalDateTime()
+                    );
+
+                    users.add(user);
+                }
+
+            }
+
+            return users;
+
+        } catch (SQLException e) {
+
+            throw new RuntimeException(
+                    "Error retrieving active users by role.",
+                    e
+            );
         }
     }
 }

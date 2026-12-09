@@ -5,7 +5,7 @@ import edu.retech.model.User;
 import edu.retech.model.dto.UserCreateDTO;
 import edu.retech.model.dto.UserDTO;
 
-public class UserViewMapper {
+public class UserMapper {
     public static UserDTO toDTO(User user, Role role) {
         if (user == null || role == null) {
             return null;

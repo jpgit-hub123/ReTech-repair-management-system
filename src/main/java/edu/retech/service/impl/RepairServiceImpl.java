@@ -1,0 +1,157 @@
+package edu.retech.service.impl;
+
+import edu.retech.enums.RepairPriority;
+import edu.retech.enums.RepairStatus;
+import edu.retech.mapper.RepairMapper;
+import edu.retech.model.RepairStatusHistory;
+import edu.retech.model.dto.RepairDTO;
+import edu.retech.repository.RepairRepository;
+import edu.retech.repository.impl.RepairRepositoryImpl;
+import edu.retech.service.RepairService;
+
+import java.sql.SQLException;
+import java.time.LocalDate;
+
+public class RepairServiceImpl implements RepairService {
+
+    private final RepairRepository repairRepository = new RepairRepositoryImpl();
+
+    @Override
+    public boolean registerRepair(RepairDTO repairDTO, int changedBy) throws SQLException {
+
+        validateIDs(repairDTO, changedBy);
+
+        validateDates(repairDTO.getExpectedCompletionDate());
+
+        validatePriority(repairDTO.getPriority());
+
+        RepairDTO normalizedDTO = new RepairDTO(
+                repairDTO.getCustomerId(),
+                repairDTO.getTechnicianId(),
+                normalizeRequired(repairDTO.getDeviceType(), "Device type"),
+                normalizeRequired(repairDTO.getBrand(), "Brand"),
+                normalizeOptional(repairDTO.getModel(), "Model"),
+                normalizeOptional(repairDTO.getSerialNumber(), "Serial number"),
+                normalizeRequired(repairDTO.getReportedIssue()),
+                normalizeOptional(repairDTO.getDiagnosis()),
+                normalizeOptional(repairDTO.getAccessories()),
+                repairDTO.getExpectedCompletionDate(),
+                repairDTO.getPriority()
+        );
+
+        RepairStatusHistory repairStatusHistory = new RepairStatusHistory(
+                null,
+                RepairStatus.RECEIVED,
+                changedBy,
+                "Repair registered"
+        );
+
+        return repairRepository.save(RepairMapper.toModelForSave(normalizedDTO), repairStatusHistory);
+    }
+
+    private void validateIDs(RepairDTO repairDTO, int changedBy) {
+
+        if (repairDTO == null) {
+            throw new IllegalArgumentException(
+                    "Repair information cannot be null."
+            );
+        }
+
+        if (repairDTO.getCustomerId() <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid customer ID."
+            );
+        }
+
+        if (repairDTO.getTechnicianId() != null && repairDTO.getTechnicianId() <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid technician ID."
+            );
+        }
+
+        if (changedBy <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid user ID."
+            );
+        }
+    }
+
+    private void validateDates(LocalDate expectedCompletionDate) {
+
+        if (expectedCompletionDate != null && expectedCompletionDate.isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                    "Expected completion date cannot be before today."
+            );
+        }
+
+    }
+
+    private void validatePriority(RepairPriority repairPriority) {
+
+        if (repairPriority == null) {
+            throw new IllegalArgumentException(
+                    "Repair priority is required."
+            );
+        }
+
+    }
+
+    private String normalizeRequired(String value, String fieldName) {
+
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(
+                    fieldName + " is required."
+            );
+        }
+
+        String normalizedValue = value.strip();
+
+        if (normalizedValue.length() > 50) {
+            throw new IllegalArgumentException(
+                    fieldName + " cannot exceed " + 50 + " characters."
+            );
+        }
+
+        return normalizedValue;
+    }
+
+    private String normalizeRequired(String value) {
+
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Reported issue is required."
+            );
+        }
+
+        return value.strip();
+
+    }
+
+    private String normalizeOptional(String value, String fieldName) {
+
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+
+        String normalizedValue = value.strip();
+
+        if (normalizedValue.length() > 100) {
+            throw new IllegalArgumentException(
+                    fieldName + " cannot exceed " + 100 + " characters."
+            );
+        }
+
+        return normalizedValue;
+    }
+
+    private String normalizeOptional(String value) {
+
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+
+        return value.strip();
+
+    }
+
+}
