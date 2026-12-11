@@ -125,10 +125,6 @@
 
                         <Region HBox.hgrow="ALWAYS"/>
 
-                        <Button text="Preview Details"
-                                fx:id="previewDetailsButton"
-                                styleClass="secondary-button"/>
-
                         <Button text="+  New Repair"
                                 fx:id="newRepairButton"
                                 styleClass="primary-button"/>
@@ -139,7 +135,7 @@
                           styleClass="filter-container">
 
                         <TextField fx:id="searchField"
-                                   promptText="Search repair ID, customer or device..."
+                                   promptText="Search repair ID, customer, device or model..."
                                    styleClass="search-field"
                                    HBox.hgrow="ALWAYS"/>
 

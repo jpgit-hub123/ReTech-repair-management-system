@@ -3,14 +3,18 @@ package edu.retech.service.impl;
 import edu.retech.enums.RepairPriority;
 import edu.retech.enums.RepairStatus;
 import edu.retech.mapper.RepairMapper;
+import edu.retech.model.Repair;
 import edu.retech.model.RepairStatusHistory;
 import edu.retech.model.dto.RepairDTO;
+import edu.retech.model.dto.RepairListDTO;
 import edu.retech.repository.RepairRepository;
 import edu.retech.repository.impl.RepairRepositoryImpl;
 import edu.retech.service.RepairService;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class RepairServiceImpl implements RepairService {
 
@@ -47,6 +51,21 @@ public class RepairServiceImpl implements RepairService {
         );
 
         return repairRepository.save(RepairMapper.toModelForSave(normalizedDTO), repairStatusHistory);
+    }
+
+    @Override
+    public List<RepairListDTO> findAllRepairs() throws SQLException {
+
+        List<Repair> repairs = repairRepository.findAll();
+
+        List<RepairListDTO> repairListDTOs = new ArrayList<>();
+
+        for (Repair repair : repairs) {
+            repairListDTOs.add(RepairMapper.toListDTO(repair));
+        }
+
+        return repairListDTOs;
+
     }
 
     private void validateIDs(RepairDTO repairDTO, int changedBy) {

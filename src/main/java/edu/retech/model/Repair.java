@@ -10,7 +10,9 @@ public class Repair {
 
     private int repairId;
     private int customerId;
+    private String customerName;
     private Integer technicianId;
+    private String technicianName;
     private String deviceType;
     private String brand;
     private String model;
@@ -43,13 +45,27 @@ public class Repair {
         this.priority = priority;
     }
 
-    public Repair(int repairId, int customerId, Integer technicianId, String deviceType, String brand, String model,
-                  String serialNumber, String reportedIssue, String diagnosis, RepairStatus repairStatus,
-                  LocalDateTime receivedDate, LocalDateTime completedDate, String accessories,
-                  LocalDate expectedCompletionDate, RepairPriority priority) {
+    public Repair(int repairId, String customerName, String deviceType, String model, String technicianName,
+                  LocalDateTime receivedDate, LocalDate expectedCompletionDate, RepairStatus repairStatus) {
+        this.repairId = repairId;
+        this.customerName = customerName;
+        this.deviceType = deviceType;
+        this.model = model;
+        this.technicianName = technicianName;
+        this.receivedDate = receivedDate;
+        this.expectedCompletionDate = expectedCompletionDate;
+        this.repairStatus = repairStatus;
+    }
+
+    public Repair(int repairId, int customerId, String customerName, Integer technicianId, String technicianName,
+                  String deviceType, String brand, String model, String serialNumber, String reportedIssue,
+                  String diagnosis, RepairStatus repairStatus, LocalDateTime receivedDate, LocalDateTime completedDate,
+                  String accessories, LocalDate expectedCompletionDate, RepairPriority priority) {
         this.repairId = repairId;
         this.customerId = customerId;
+        this.customerName = customerName;
         this.technicianId = technicianId;
+        this.technicianName = technicianName;
         this.deviceType = deviceType;
         this.brand = brand;
         this.model = model;
@@ -80,12 +96,28 @@ public class Repair {
         this.customerId = customerId;
     }
 
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
     public Integer getTechnicianId() {
         return technicianId;
     }
 
     public void setTechnicianId(Integer technicianId) {
         this.technicianId = technicianId;
+    }
+
+    public String getTechnicianName() {
+        return technicianName;
+    }
+
+    public void setTechnicianName(String technicianName) {
+        this.technicianName = technicianName;
     }
 
     public String getDeviceType() {

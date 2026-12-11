@@ -1,6 +1,7 @@
 package edu.retech.controller;
 
 import edu.retech.model.dto.CustomerDTO;
+import edu.retech.model.dto.RepairListDTO;
 import edu.retech.model.dto.SparePartDTO;
 import edu.retech.model.dto.UserDTO;
 import edu.retech.util.SessionManager;
@@ -371,7 +372,7 @@ public class DashboardController {
     }
 
     @FXML
-    private void openRepairDetails() {
+    private void openRepairDetails(RepairListDTO repairListDTO) {
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(
@@ -392,6 +393,7 @@ public class DashboardController {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }
     }
+
     @FXML
     private void openStatusRepairs(ActionEvent event) {
         Button selectedButton = (Button) event.getSource();

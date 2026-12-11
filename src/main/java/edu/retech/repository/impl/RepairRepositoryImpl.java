@@ -1,11 +1,14 @@
 package edu.retech.repository.impl;
 
 import edu.retech.db.DBConnection;
+import edu.retech.enums.RepairStatus;
 import edu.retech.model.Repair;
 import edu.retech.model.RepairStatusHistory;
 import edu.retech.repository.RepairRepository;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class RepairRepositoryImpl implements RepairRepository {
 
@@ -115,6 +118,46 @@ public class RepairRepositoryImpl implements RepairRepository {
                 }
 
                 throw e;
+            }
+        }
+    }
+
+    @Override
+    public List<Repair> findAll() throws SQLException {
+
+        String sql = "SELECT r.repair_id, c.full_name AS customer_name, r.device_type, r.model, " +
+                "u.full_name AS technician_name, r.received_date, r.expected_completion_date, " +
+                "r.repair_status FROM repairs r INNER JOIN customers c ON r.customer_id = c.customer_id " +
+                "LEFT JOIN users u ON r.technician_id = u.user_id";
+
+        List<Repair> repairs = new ArrayList<>();
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            try (ResultSet resultSet = statement.executeQuery()){
+
+                while (resultSet.next()) {
+
+                    java.sql.Date expectedDate = resultSet.getDate("expected_completion_date");
+
+                    Repair repair = new Repair(
+                            resultSet.getInt("repair_id"),
+                            resultSet.getString("customer_name"),
+                            resultSet.getString("device_type"),
+                            resultSet.getString("model"),
+                            resultSet.getString("technician_name"),
+                            resultSet.getTimestamp("received_date").toLocalDateTime(),
+                            expectedDate == null
+                                    ? null
+                                    : expectedDate.toLocalDate(),
+                            RepairStatus.valueOf(resultSet.getString("repair_status"))
+                    );
+
+                    repairs.add(repair);
+                }
+
+                return repairs;
             }
         }
     }

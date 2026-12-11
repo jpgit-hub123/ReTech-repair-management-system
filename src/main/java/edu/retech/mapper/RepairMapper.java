@@ -2,6 +2,7 @@ package edu.retech.mapper;
 
 import edu.retech.model.Repair;
 import edu.retech.model.dto.RepairDTO;
+import edu.retech.model.dto.RepairListDTO;
 
 public class RepairMapper {
 
@@ -30,6 +31,27 @@ public class RepairMapper {
                 repair.getExpectedCompletionDate(),
                 repair.getPriority()
         );
+    }
+
+    public static RepairListDTO toListDTO(Repair repair) {
+
+        if (repair == null) {
+            throw new IllegalArgumentException(
+                    "Repair model cannot be null."
+            );
+        }
+
+        return new RepairListDTO(
+                repair.getRepairId(),
+                repair.getCustomerName(),
+                repair.getDeviceType(),
+                repair.getModel(),
+                repair.getTechnicianName(),
+                repair.getReceivedDate(),
+                repair.getExpectedCompletionDate(),
+                repair.getRepairStatus()
+        );
+
     }
 
     public static Repair toModelForSave(RepairDTO repairDTO) {

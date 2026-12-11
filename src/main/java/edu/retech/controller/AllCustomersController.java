@@ -176,7 +176,7 @@ public class AllCustomersController {
                 )
         );
 
-        actionsColumn.setCellFactory(column -> new TableCell<CustomerDTO, Void>() {
+        actionsColumn.setCellFactory(column -> new TableCell<>() {
 
             private final Button viewButton = new Button("View");
 
@@ -263,8 +263,7 @@ public class AllCustomersController {
 
         customersTable.setItems(FXCollections.observableArrayList(pageRecords));
 
-        showingCountLabel.setText(totalRecords == 0 ? "0 - 0" : (fromIndex + 1) + " - " + toIndex
-        );
+        showingCountLabel.setText(totalRecords == 0 ? "0 - 0" : (fromIndex + 1) + " - " + toIndex);
 
         totalCountLabel.setText(String.valueOf(totalRecords));
 
