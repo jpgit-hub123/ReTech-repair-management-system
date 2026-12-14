@@ -1,12 +1,14 @@
 package edu.retech.repository.impl;
 
 import edu.retech.db.DBConnection;
+import edu.retech.enums.RepairPriority;
 import edu.retech.enums.RepairStatus;
 import edu.retech.model.Repair;
 import edu.retech.model.RepairStatusHistory;
 import edu.retech.repository.RepairRepository;
 
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -158,6 +160,57 @@ public class RepairRepositoryImpl implements RepairRepository {
                 }
 
                 return repairs;
+            }
+        }
+    }
+
+    @Override
+    public Repair findById(int repairId) throws SQLException {
+
+        String sql = "SELECT r.repair_id, c.full_name AS customer_name, c.phone AS customer_phone," +
+                "c.email AS customer_email, c.address AS customer_address, u.full_name AS technician_name, " +
+                "r.device_type, r.brand, r.model, r.serial_number, r.reported_issue, r.diagnosis, r.repair_status," +
+                "r.received_date, r.accessories, r.expected_completion_date, r.priority FROM repairs r " +
+                "INNER JOIN customers c ON r.customer_id = c.customer_id LEFT JOIN users u ON " +
+                "r.technician_id = u.user_id WHERE r.repair_id = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, repairId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (resultSet.next()) {
+
+                    Date expectedDate = resultSet.getDate("expected_completion_date");
+
+                    LocalDate expectedCompletionDate = expectedDate == null
+                            ? null
+                            : expectedDate.toLocalDate();
+
+                    return new Repair(
+                            resultSet.getInt("repair_id"),
+                            resultSet.getString("device_type"),
+                            resultSet.getString("brand"),
+                            resultSet.getString("model"),
+                            resultSet.getString("serial_number"),
+                            resultSet.getString("reported_issue"),
+                            resultSet.getString("diagnosis"),
+                            RepairStatus.valueOf(resultSet.getString("repair_status")),
+                            resultSet.getTimestamp("received_date").toLocalDateTime(),
+                            expectedCompletionDate,
+                            resultSet.getString("accessories"),
+                            RepairPriority.valueOf(resultSet.getString("priority")),
+                            resultSet.getString("customer_name"),
+                            resultSet.getString("customer_phone"),
+                            resultSet.getString("customer_email"),
+                            resultSet.getString("customer_address"),
+                            resultSet.getString("technician_name")
+                    );
+                } else {
+                    return null;
+                }
             }
         }
     }

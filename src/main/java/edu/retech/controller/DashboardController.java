@@ -389,6 +389,7 @@ public class DashboardController {
             controller.setBackNavigation(this::openAllRepairs);
             pageContent.getChildren().setAll(repairDetailsPage);
             setActiveMenuItem(allRepairsButton);
+            controller.setRepairId(repairListDTO.getRepairId());
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
         }

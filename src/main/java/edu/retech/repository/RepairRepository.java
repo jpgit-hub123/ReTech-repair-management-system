@@ -11,4 +11,6 @@ public interface RepairRepository {
     boolean save(Repair repair, RepairStatusHistory repairStatusHistory) throws SQLException;
 
     List<Repair> findAll() throws SQLException;
+
+    Repair findById(int repairId) throws SQLException;
 }

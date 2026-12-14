@@ -114,7 +114,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="priorityLabel"
-                                   text="Urgent"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -126,7 +125,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="receivedDateLabel"
-                                   text="05 Dec 2026"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -138,7 +136,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="expectedDateLabel"
-                                   text="08 Dec 2026"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -150,7 +147,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="technicianLabel"
-                                   text="Technician A"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -174,7 +170,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="customerNameLabel"
-                                   text="Nimal Perera"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -185,7 +180,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="phoneLabel"
-                                   text="077 123 4567"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -196,7 +190,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="emailLabel"
-                                   text="nimal@example.com"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -207,7 +200,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="addressLabel"
-                                   text="No. 25, Colombo Road, Galle"
                                    wrapText="true"
                                    styleClass="detail-value"/>
 
@@ -228,7 +220,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="deviceTypeLabel"
-                                   text="Smart Phone"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -239,7 +230,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="brandLabel"
-                                   text="Samsung"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -250,7 +240,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="modelLabel"
-                                   text="Galaxy A54"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -261,7 +250,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="serialNumberLabel"
-                                   text="123456789012345"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -282,7 +270,6 @@
                                styleClass="small-label"/>
 
                         <Label fx:id="reportedIssueLabel"
-                               text="Device is not charging properly. Customer reports that the battery drains quickly."
                                wrapText="true"
                                styleClass="detail-description"/>
 
@@ -296,21 +283,6 @@
                                styleClass="small-label"/>
 
                         <Label fx:id="diagnosisLabel"
-                               text="Charging port inspection is required."
-                               wrapText="true"
-                               styleClass="detail-description"/>
-
-                    </VBox>
-
-                    <Separator styleClass="details-separator"/>
-
-                    <VBox spacing="7">
-
-                        <Label text="Repair Notes"
-                               styleClass="small-label"/>
-
-                        <Label fx:id="repairNotesLabel"
-                               text="Initial inspection completed."
                                wrapText="true"
                                styleClass="detail-description"/>
 
@@ -324,7 +296,6 @@
                                styleClass="small-label"/>
 
                         <Label fx:id="accessoriesLabel"
-                               text="Charger, Device Box"
                                wrapText="true"
                                styleClass="detail-value"/>
 

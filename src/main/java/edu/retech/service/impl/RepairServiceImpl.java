@@ -6,6 +6,7 @@ import edu.retech.mapper.RepairMapper;
 import edu.retech.model.Repair;
 import edu.retech.model.RepairStatusHistory;
 import edu.retech.model.dto.RepairDTO;
+import edu.retech.model.dto.RepairDetailsDTO;
 import edu.retech.model.dto.RepairListDTO;
 import edu.retech.repository.RepairRepository;
 import edu.retech.repository.impl.RepairRepositoryImpl;
@@ -65,6 +66,19 @@ public class RepairServiceImpl implements RepairService {
         }
 
         return repairListDTOs;
+
+    }
+
+    @Override
+    public RepairDetailsDTO findRepairById(int repairId) throws SQLException {
+
+        Repair repair = repairRepository.findById(repairId);
+
+        if (repair != null) {
+            return RepairMapper.toDetailsDTO(repair);
+        }
+
+        return null;
 
     }
 

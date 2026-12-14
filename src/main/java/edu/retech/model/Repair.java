@@ -25,6 +25,9 @@ public class Repair {
     private String accessories;
     private LocalDate expectedCompletionDate;
     private RepairPriority priority;
+    private String customerPhone;
+    private String customerEmail;
+    private String customerAddress;
 
     public Repair() {
     }
@@ -78,6 +81,29 @@ public class Repair {
         this.accessories = accessories;
         this.expectedCompletionDate = expectedCompletionDate;
         this.priority = priority;
+    }
+
+    public Repair(int repairId, String deviceType, String brand, String model, String serialNumber, String reportedIssue,
+                  String diagnosis, RepairStatus repairStatus, LocalDateTime receivedDate, LocalDate expectedCompletionDate,
+                  String accessories, RepairPriority priority, String customerName, String customerPhone,
+                  String customerEmail, String customerAddress, String technicianName) {
+        this.repairId = repairId;
+        this.deviceType = deviceType;
+        this.brand = brand;
+        this.model = model;
+        this.serialNumber = serialNumber;
+        this.reportedIssue = reportedIssue;
+        this.diagnosis = diagnosis;
+        this.repairStatus = repairStatus;
+        this.receivedDate = receivedDate;
+        this.expectedCompletionDate = expectedCompletionDate;
+        this.accessories = accessories;
+        this.priority = priority;
+        this.customerName = customerName;
+        this.customerPhone = customerPhone;
+        this.customerEmail = customerEmail;
+        this.customerAddress = customerAddress;
+        this.technicianName = technicianName;
     }
 
     public int getRepairId() {
@@ -214,5 +240,29 @@ public class Repair {
 
     public void setPriority(RepairPriority priority) {
         this.priority = priority;
+    }
+
+    public String getCustomerPhone() {
+        return customerPhone;
+    }
+
+    public void setCustomerPhone(String customerPhone) {
+        this.customerPhone = customerPhone;
+    }
+
+    public String getCustomerEmail() {
+        return customerEmail;
+    }
+
+    public void setCustomerEmail(String customerEmail) {
+        this.customerEmail = customerEmail;
+    }
+
+    public String getCustomerAddress() {
+        return customerAddress;
+    }
+
+    public void setCustomerAddress(String customerAddress) {
+        this.customerAddress = customerAddress;
     }
 }
