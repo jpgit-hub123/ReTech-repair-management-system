@@ -54,4 +54,64 @@ public class RepairStatusHistoryRepositoryImpl implements RepairStatusHistoryRep
         }
 
     }
+
+    @Override
+    public int updateStatusById(RepairStatusHistory repairStatusHistory) throws SQLException {
+
+        String repairSql = "UPDATE repairs SET repair_status = ? WHERE repair_id = ?";
+
+        String historySql = "INSERT INTO repair_status_history (repair_id, previous_status, new_status," +
+                "changed_by, remarks) VALUES (?, ?, ?, ?, ?)";
+
+        try (Connection connection = DBConnection.getConnection()) {
+
+            connection.setAutoCommit(false);
+
+            try (PreparedStatement repairStatement = connection.prepareStatement(repairSql)) {
+
+                repairStatement.setString(1, repairStatusHistory.getNewStatus().name());
+                repairStatement.setInt(2, repairStatusHistory.getRepairId());
+
+                int rowsUpdated = repairStatement.executeUpdate();
+
+                if (rowsUpdated != 1) {
+                    throw new SQLException(
+                            "Failed to update repair."
+                    );
+                }
+
+                try (PreparedStatement historyStatement = connection.prepareStatement(historySql)) {
+
+                    historyStatement.setInt(1, repairStatusHistory.getRepairId());
+                    historyStatement.setString(2, repairStatusHistory.getPreviousStatus().name());
+                    historyStatement.setString(3, repairStatusHistory.getNewStatus().name());
+                    historyStatement.setInt(4, repairStatusHistory.getChangedBy());
+                    historyStatement.setString(5, repairStatusHistory.getRemarks());
+
+                    int rowsInserted = historyStatement.executeUpdate();
+
+                    if (rowsInserted != 1) {
+                        throw new SQLException(
+                                "Failed to save repair status history."
+                        );
+                    }
+                }
+
+                connection.commit();
+
+                return 1;
+
+            } catch (SQLException | RuntimeException e) {
+
+                try {
+                    connection.rollback();
+                } catch (SQLException rollBackException) {
+                    e.addSuppressed(rollBackException);
+                }
+
+                throw e;
+            }
+
+        }
+    }
 }

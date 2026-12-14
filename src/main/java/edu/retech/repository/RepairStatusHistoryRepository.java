@@ -8,4 +8,6 @@ import java.util.List;
 public interface RepairStatusHistoryRepository {
 
     List<RepairStatusHistory> findAllHistoryByRepairId(int repairId) throws SQLException;
+
+    int updateStatusById(RepairStatusHistory repairStatusHistory) throws SQLException;
 }

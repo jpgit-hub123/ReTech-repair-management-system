@@ -9,7 +9,10 @@ import edu.retech.service.RepairStatusHistoryService;
 import edu.retech.service.impl.RepairServiceImpl;
 import edu.retech.service.impl.RepairStatusHistoryServiceImpl;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -17,7 +20,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -91,6 +97,8 @@ public class RepairDetailsController {
 
     private int repairId;
 
+    private RepairStatus currentStatus;
+
     private static final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern(
             "dd MMM yyyy", Locale.ENGLISH);
 
@@ -135,6 +143,8 @@ public class RepairDetailsController {
                 return;
 
             }
+
+            currentStatus = repairDetailsDTO.getRepairStatus();
 
             repairIdLabel.setText("REPAIR_ID: " + repairDetailsDTO.getRepairId());
             statusLabel.setText(formatStatus(repairDetailsDTO.getRepairStatus()));
@@ -408,5 +418,45 @@ public class RepairDetailsController {
         }
 
         return timelineStep;
+    }
+
+    @FXML
+    private void handleUpdateStatus() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/UpdateRepairStatus.fxml"
+                    )
+            );
+            Parent dialogRoot = loader.load();
+
+            dialogRoot.getStylesheets().add(
+                    Objects.requireNonNull(
+                            getClass().getResource(
+                                    "/edu/retech/css/UpdateRepairStatus.css"
+                            )
+                    ).toExternalForm()
+            );
+
+            UpdateRepairStatusController controller = loader.getController();
+            controller.setRepairData(repairId, currentStatus);
+
+            controller.setOnStatusUpdated(() -> {
+                loadDetailsOntoTheFields();
+                loadStatusHistory();
+            });
+
+            Stage dialog = new Stage();
+            dialog.initOwner(updateStatusButton.getScene().getWindow());
+            dialog.initModality(Modality.WINDOW_MODAL);
+            dialog.setTitle("Update Repair Status");
+            dialog.setResizable(false);
+            dialog.setScene(new Scene(dialogRoot));
+
+            dialog.showAndWait();
+
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to open status update dialog.", e);
+        }
     }
 }

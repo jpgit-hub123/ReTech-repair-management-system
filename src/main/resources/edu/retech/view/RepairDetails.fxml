@@ -325,6 +325,7 @@
 
                     <Button text="Update Status"
                             fx:id="updateStatusButton"
+                            onAction="#handleUpdateStatus"
                             styleClass="primary-button"/>
 
                 </HBox>
