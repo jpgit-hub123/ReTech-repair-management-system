@@ -13,6 +13,7 @@ public class RepairStatusHistory {
     private int changedBy;
     private LocalDateTime changedAt;
     private String remarks;
+    private String changedUser;
 
     public RepairStatusHistory() {
     }
@@ -30,6 +31,14 @@ public class RepairStatusHistory {
         this.newStatus = newStatus;
         this.changedBy = changedBy;
         this.remarks = remarks;
+    }
+
+    public RepairStatusHistory(RepairStatus previousStatus, RepairStatus newStatus, String changedUser,
+                               LocalDateTime changedAt) {
+        this.previousStatus = previousStatus;
+        this.newStatus = newStatus;
+        this.changedUser = changedUser;
+        this.changedAt = changedAt;
     }
 
     public RepairStatusHistory(int historyId, int repairId, RepairStatus previousStatus, RepairStatus newStatus,
@@ -97,5 +106,13 @@ public class RepairStatusHistory {
 
     public void setRemarks(String remarks) {
         this.remarks = remarks;
+    }
+
+    public String getChangedUser() {
+        return changedUser;
+    }
+
+    public void setChangedUser(String changedUser) {
+        this.changedUser = changedUser;
     }
 }
