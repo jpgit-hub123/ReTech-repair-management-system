@@ -170,7 +170,7 @@ public class RepairRepositoryImpl implements RepairRepository {
         String sql = "SELECT r.repair_id, c.full_name AS customer_name, c.phone AS customer_phone," +
                 "c.email AS customer_email, c.address AS customer_address, u.full_name AS technician_name, " +
                 "r.device_type, r.brand, r.model, r.serial_number, r.reported_issue, r.diagnosis, r.repair_status," +
-                "r.received_date, r.accessories, r.expected_completion_date, r.priority FROM repairs r " +
+                "r.received_date, r.accessories, r.expected_completion_date, r.priority, r.technician_id FROM repairs r " +
                 "INNER JOIN customers c ON r.customer_id = c.customer_id LEFT JOIN users u ON " +
                 "r.technician_id = u.user_id WHERE r.repair_id = ?";
 
@@ -206,7 +206,8 @@ public class RepairRepositoryImpl implements RepairRepository {
                             resultSet.getString("customer_phone"),
                             resultSet.getString("customer_email"),
                             resultSet.getString("customer_address"),
-                            resultSet.getString("technician_name")
+                            resultSet.getString("technician_name"),
+                            resultSet.getInt("technician_id")
                     );
                 } else {
                     return null;

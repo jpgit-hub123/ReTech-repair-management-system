@@ -127,4 +127,26 @@ public class UserServiceImpl implements UserService {
                 ).toList();
 
     }
+
+    @Override
+    public Optional<UserDTO> findById(int userId) {
+
+        if (userId <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid User ID."
+            );
+        }
+
+        return userRepository.findById(userId)
+                .map(userModel -> {
+                    Role roleModel = roleRepository.findById(
+                            userModel.getRoleId()
+                    ).orElseThrow(() ->
+                            new IllegalStateException(
+                                    "Role not found for User ID: " + userId
+                    ));
+
+                    return UserMapper.toDTO(userModel, roleModel);
+                });
+    }
 }

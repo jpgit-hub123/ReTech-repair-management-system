@@ -373,6 +373,10 @@ public class DashboardController {
 
     @FXML
     private void openRepairDetails(RepairListDTO repairListDTO) {
+        openRepairDetailsById(repairListDTO.getRepairId());
+    }
+
+    private void openRepairDetailsById(int repairId) {
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(
@@ -387,11 +391,37 @@ public class DashboardController {
             );
             RepairDetailsController controller = loader.getController();
             controller.setBackNavigation(this::openAllRepairs);
+            controller.setEditRepairNavigation(this::openEditRepair);
+            controller.setRepairId(repairId);
             pageContent.getChildren().setAll(repairDetailsPage);
             setActiveMenuItem(allRepairsButton);
-            controller.setRepairId(repairListDTO.getRepairId());
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    private void openEditRepair(int repairId) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/EditRepair.fxml"
+                    )
+            );
+            Parent editRepairPage = loader.load();
+            editRepairPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/EditRepair.css"
+                    )).toExternalForm()
+            );
+            EditRepairController controller = loader.getController();
+            controller.setRepairId(repairId);
+            controller.setBackAndCancelButtonNavigation(
+                    () -> openRepairDetailsById(repairId)
+            );
+            pageContent.getChildren().setAll(editRepairPage);
+            setActiveMenuItem(allRepairsButton);
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load Edit Repair page.", e);
         }
     }
 
@@ -476,13 +506,11 @@ public class DashboardController {
             controller.setStockFilter(stockStatus);
             controller.setAddPartNavigation(this::openAddSparePart);
             controller.setEditPartNavigation(
-                    sparePart -> {
-                        openEditSparePart(
-                                sparePart,
-                                stockStatus,
-                                selectedButton
-                        );
-                    }
+                    sparePart -> openEditSparePart(
+                            sparePart,
+                            stockStatus,
+                            selectedButton
+                    )
             );
             pageContent.getChildren().setAll(sparePartsPage);
             setActiveMenuItem(selectedButton);
@@ -845,5 +873,7 @@ public class DashboardController {
             );
         }
     }
+
+
 }
 

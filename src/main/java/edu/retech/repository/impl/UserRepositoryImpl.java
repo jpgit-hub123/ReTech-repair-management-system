@@ -50,6 +50,43 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    public Optional<User> findById(int userId) {
+
+        String sql = "SELECT user_id, role_id, full_name, username, email, password_hash, is_active, created_at" +
+                " FROM users WHERE user_id = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, userId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (resultSet.next()) {
+
+                    return Optional.of(
+                            new User(
+                                    resultSet.getInt("user_id"),
+                                    resultSet.getInt("role_id"),
+                                    resultSet.getString("full_name"),
+                                    resultSet.getString("username"),
+                                    resultSet.getString("email"),
+                                    resultSet.getString("password_hash"),
+                                    resultSet.getBoolean("is_active"),
+                                    resultSet.getTimestamp("created_at").toLocalDateTime()
+                            )
+                    );
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error finding user by User ID.", e);
+        }
+
+        return Optional.empty();
+    }
+
+    @Override
     public boolean existsByUsernameOrEmail(String username, String email) {
 
         String sqlQuery = "SELECT COUNT(*) FROM users WHERE username = ? OR email = ?";

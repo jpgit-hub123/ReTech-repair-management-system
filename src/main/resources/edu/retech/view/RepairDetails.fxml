@@ -320,7 +320,7 @@
                       styleClass="details-footer">
 
                     <Button text="Edit Repair"
-                            fx:id="editRepairButton"
+                            onAction="#handleEditRepair"
                             styleClass="secondary-button"/>
 
                     <Button text="Update Status"

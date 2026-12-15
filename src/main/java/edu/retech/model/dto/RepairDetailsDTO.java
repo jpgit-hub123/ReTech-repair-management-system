@@ -25,6 +25,7 @@ public class RepairDetailsDTO {
     private String customerEmail;
     private String customerAddress;
     private String technicianName;
+    private Integer technicianId;
 
     public RepairDetailsDTO(){
     }
@@ -33,7 +34,7 @@ public class RepairDetailsDTO {
                             String serialNumber, String reportedIssue, String diagnosis, RepairStatus repairStatus,
                             LocalDateTime receivedDate, LocalDate expectedCompletionDate, String accessories,
                             String customerName, String customerPhone, String customerEmail, String customerAddress,
-                            String technicianName) {
+                            String technicianName, Integer technicianId) {
         this.repairId = repairId;
         this.deviceType = deviceType;
         this.brand = brand;
@@ -51,6 +52,7 @@ public class RepairDetailsDTO {
         this.customerEmail = customerEmail;
         this.customerAddress = customerAddress;
         this.technicianName = technicianName;
+        this.technicianId = technicianId;
     }
 
     public int getRepairId() {
@@ -187,5 +189,9 @@ public class RepairDetailsDTO {
 
     public void setTechnicianName(String technicianName) {
         this.technicianName = technicianName;
+    }
+
+    public Integer getTechnicianId() {
+        return technicianId;
     }
 }

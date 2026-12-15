@@ -27,6 +27,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.function.IntConsumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -34,9 +35,6 @@ public class RepairDetailsController {
 
     @FXML
     private Button backButton;
-
-    @FXML
-    private Button editRepairButton;
 
     @FXML
     private Button updateStatusButton;
@@ -94,6 +92,8 @@ public class RepairDetailsController {
 
     @FXML
     private HBox timelineContainer;
+
+    private IntConsumer editRepairNavigation;
 
     private int repairId;
 
@@ -440,7 +440,6 @@ public class RepairDetailsController {
 
             UpdateRepairStatusController controller = loader.getController();
             controller.setRepairData(repairId, currentStatus);
-
             controller.setOnStatusUpdated(() -> {
                 loadDetailsOntoTheFields();
                 loadStatusHistory();
@@ -457,6 +456,17 @@ public class RepairDetailsController {
 
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to open status update dialog.", e);
+        }
+    }
+
+    public void setEditRepairNavigation(IntConsumer navigationOnAction) {
+        this.editRepairNavigation = navigationOnAction;
+    }
+
+    @FXML
+    private void handleEditRepair() {
+        if (editRepairNavigation != null) {
+            editRepairNavigation.accept(repairId);
         }
     }
 }

@@ -17,5 +17,8 @@ public interface UserService {
     Optional<UserDTO> findByUsername(String username);
 
     List<UserDTO> findActiveTechnicians();
+
+    Optional<UserDTO> findById(int userId);
 }
+
 

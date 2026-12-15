@@ -59,7 +59,8 @@ public class RepairMapper {
                 repair.getCustomerPhone(),
                 repair.getCustomerEmail(),
                 repair.getCustomerAddress(),
-                repair.getTechnicianName()
+                repair.getTechnicianName(),
+                repair.getTechnicianId()
         );
 
     }

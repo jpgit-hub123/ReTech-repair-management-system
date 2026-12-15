@@ -86,7 +86,7 @@ public class Repair {
     public Repair(int repairId, String deviceType, String brand, String model, String serialNumber, String reportedIssue,
                   String diagnosis, RepairStatus repairStatus, LocalDateTime receivedDate, LocalDate expectedCompletionDate,
                   String accessories, RepairPriority priority, String customerName, String customerPhone,
-                  String customerEmail, String customerAddress, String technicianName) {
+                  String customerEmail, String customerAddress, String technicianName, Integer technicianId) {
         this.repairId = repairId;
         this.deviceType = deviceType;
         this.brand = brand;
@@ -104,6 +104,7 @@ public class Repair {
         this.customerEmail = customerEmail;
         this.customerAddress = customerAddress;
         this.technicianName = technicianName;
+        this.technicianId = technicianId;
     }
 
     public int getRepairId() {

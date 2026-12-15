@@ -10,6 +10,8 @@ public interface UserRepository {
 
     Optional<User> findByUsername(String username);
 
+    Optional<User> findById(int userId);
+
     boolean existsByUsernameOrEmail(String username, String email);
 
     int save(User user);
