@@ -10,7 +10,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 import java.sql.SQLException;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -68,7 +69,7 @@ public class AllRepairsController {
     private TableColumn<RepairListDTO, String> receivedDateColumn;
 
     @FXML
-    private TableColumn<RepairListDTO, String> expectedDateColumn;
+    private TableColumn<RepairListDTO, LocalDate> expectedDateColumn;
 
     @FXML
     private TableColumn<RepairListDTO, String> statusColumn;
@@ -102,6 +103,8 @@ public class AllRepairsController {
     private static final int PAGE_SIZE = 8;
 
     private static final Logger logger = Logger.getLogger(AllRepairsController.class.getName());
+
+    private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.ENGLISH);
 
     private Consumer<RepairListDTO> repairDetailsNavigation;
 
@@ -224,21 +227,31 @@ public class AllRepairsController {
         receivedDateColumn.setCellValueFactory(
                 data ->  new ReadOnlyObjectWrapper<>(
                             String.format(Locale.ENGLISH,
-                                    "%1$td %1$tB %1$tY, %1$tI:%1$tM %1$Tp",
+                                    "%1$td %1$tB %1$tY",
                                     data.getValue().getReceivedDate())
                     )
         );
 
         expectedDateColumn.setCellValueFactory(
-                data -> {
-                    LocalDateTime expectedDate = data.getValue().getReceivedDate();
-                    String formattedDate = expectedDate == null
-                            ? "-"
-                            : String.format(
-                            Locale.ENGLISH,
-                            "%1$td %1$tB %1$tY, %1$tI:%1$tM %1$Tp",
-                            expectedDate);
-                    return new ReadOnlyObjectWrapper<>(formattedDate);
+                data -> new ReadOnlyObjectWrapper<>(
+                        data.getValue().getExpectedCompletionDate()
+                )
+        );
+
+        expectedDateColumn.setCellFactory(column -> new TableCell<>() {
+
+                    @Override
+                    protected void updateItem(LocalDate date, boolean empty) {
+                        super.updateItem(date, empty);
+
+                        if (empty) {
+                            setText(null);
+                        } else if (date == null) {
+                            setText("-");
+                        } else {
+                            setText(date.format(formatter));
+                        }
+                    }
                 }
         );
 
