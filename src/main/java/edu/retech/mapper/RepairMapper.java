@@ -4,6 +4,9 @@ import edu.retech.model.Repair;
 import edu.retech.model.dto.RepairDTO;
 import edu.retech.model.dto.RepairDetailsDTO;
 import edu.retech.model.dto.RepairListDTO;
+import edu.retech.model.dto.UpdateRepairDTO;
+
+import java.util.Objects;
 
 public class RepairMapper {
 
@@ -107,5 +110,29 @@ public class RepairMapper {
                 repairDTO.getExpectedCompletionDate(),
                 repairDTO.getPriority()
         );
+    }
+
+    public static void applyUpdate(UpdateRepairDTO updateRepairDTO, Repair existRepair) {
+
+        Objects.requireNonNull(
+                updateRepairDTO,
+                "UpdateRepairDTO cannot be null."
+        );
+
+        Objects.requireNonNull(
+                existRepair,
+                "Repair cannot be null."
+        );
+
+        existRepair.setDeviceType(updateRepairDTO.getDeviceType());
+        existRepair.setBrand(updateRepairDTO.getBrand());
+        existRepair.setModel(updateRepairDTO.getModel());
+        existRepair.setSerialNumber(updateRepairDTO.getSerialNumber());
+        existRepair.setReportedIssue(updateRepairDTO.getReportedIssue());
+        existRepair.setDiagnosis(updateRepairDTO.getDiagnosis());
+        existRepair.setAccessories(updateRepairDTO.getAccessories());
+        existRepair.setExpectedCompletionDate(updateRepairDTO.getExpectedCompletionDate());
+        existRepair.setPriority(updateRepairDTO.getPriority());
+        existRepair.setTechnicianId(updateRepairDTO.getTechnicianId());
     }
 }

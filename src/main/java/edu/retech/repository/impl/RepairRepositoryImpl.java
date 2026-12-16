@@ -207,12 +207,49 @@ public class RepairRepositoryImpl implements RepairRepository {
                             resultSet.getString("customer_email"),
                             resultSet.getString("customer_address"),
                             resultSet.getString("technician_name"),
-                            resultSet.getInt("technician_id")
+                            resultSet.getObject("technician_id", Integer.class)
                     );
                 } else {
                     return null;
                 }
             }
+        }
+    }
+
+    @Override
+    public int update(Repair repair) throws SQLException {
+
+        String sql = "UPDATE repairs SET device_type = ?, brand = ?, model = ?, serial_number = ?, reported_issue =?," +
+                "diagnosis = ?, accessories = ?, expected_completion_date = ?, priority = ?, technician_id = ? " +
+                "WHERE repair_id = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, repair.getDeviceType());
+            statement.setString(2, repair.getBrand());
+            statement.setString(3, repair.getModel());
+            statement.setString(4, repair.getSerialNumber());
+            statement.setString(5, repair.getReportedIssue());
+            statement.setString(6, repair.getDiagnosis());
+            statement.setString(7, repair.getAccessories());
+            if (repair.getExpectedCompletionDate() != null) {
+                statement.setDate(
+                        8,
+                        java.sql.Date.valueOf(repair.getExpectedCompletionDate())
+                );
+            } else {
+                statement.setNull(8, Types.DATE);
+            }
+            statement.setString(9, repair.getPriority().name());
+            if (repair.getTechnicianId() != null) {
+                statement.setInt(10, repair.getTechnicianId());
+            } else {
+                statement.setNull(10, Types.INTEGER);
+            }
+            statement.setInt(11, repair.getRepairId());
+
+            return statement.executeUpdate();
         }
     }
 

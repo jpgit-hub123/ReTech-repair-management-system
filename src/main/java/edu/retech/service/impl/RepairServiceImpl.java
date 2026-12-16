@@ -8,6 +8,7 @@ import edu.retech.model.RepairStatusHistory;
 import edu.retech.model.dto.RepairDTO;
 import edu.retech.model.dto.RepairDetailsDTO;
 import edu.retech.model.dto.RepairListDTO;
+import edu.retech.model.dto.UpdateRepairDTO;
 import edu.retech.repository.RepairRepository;
 import edu.retech.repository.impl.RepairRepositoryImpl;
 import edu.retech.service.RepairService;
@@ -80,6 +81,79 @@ public class RepairServiceImpl implements RepairService {
 
         return null;
 
+    }
+
+    @Override
+    public boolean updateRepair(UpdateRepairDTO updateRepairDTO) {
+
+        if (updateRepairDTO == null) {
+            throw new IllegalArgumentException(
+                    "UpdateRepairDTO cannot be null."
+            );
+        }
+
+        if (updateRepairDTO.getRepairId() <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid repair ID."
+            );
+        }
+
+        if (updateRepairDTO.getDeviceType() == null || updateRepairDTO.getDeviceType().isBlank()) {
+            throw new IllegalArgumentException(
+                    "Device type is required."
+            );
+        }
+
+        if (updateRepairDTO.getBrand() == null || updateRepairDTO.getBrand().isBlank()) {
+            throw new IllegalArgumentException(
+                    "Brand is required."
+            );
+        }
+
+        if (updateRepairDTO.getReportedIssue() == null || updateRepairDTO.getReportedIssue().isBlank()) {
+            throw new IllegalArgumentException(
+                    "Reported issue is required."
+            );
+        }
+
+        if (updateRepairDTO.getPriority() == null) {
+            throw new IllegalArgumentException(
+                    "Repair priority is required."
+            );
+        }
+
+        try {
+            Repair existRepair = repairRepository.findById(updateRepairDTO.getRepairId());
+
+            if (existRepair == null) {
+                return false;
+            }
+
+            RepairMapper.applyUpdate(updateRepairDTO, existRepair);
+
+            int rowsUpdated = repairRepository.update(existRepair);
+
+            if (rowsUpdated > 1) {
+                throw new IllegalStateException(
+                        "Unexpected number of updated repair records."
+                );
+            }
+
+            if (rowsUpdated == 0) {
+
+                Repair repair = repairRepository.findById(updateRepairDTO.getRepairId());
+                return repair != null;
+            }
+
+            return true;
+
+        } catch (SQLException e) {
+
+            throw new IllegalStateException(
+                    "Failed to update Repair with ID: " + updateRepairDTO.getRepairId(),
+                    e
+            );
+        }
     }
 
     private void validateIDs(RepairDTO repairDTO, int changedBy) {

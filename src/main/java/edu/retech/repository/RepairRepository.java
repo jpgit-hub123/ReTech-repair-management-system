@@ -13,4 +13,6 @@ public interface RepairRepository {
     List<Repair> findAll() throws SQLException;
 
     Repair findById(int repairId) throws SQLException;
+
+    int update(Repair repair) throws SQLException;
 }

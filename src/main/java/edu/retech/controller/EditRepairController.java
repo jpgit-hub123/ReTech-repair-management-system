@@ -2,6 +2,7 @@ package edu.retech.controller;
 
 import edu.retech.enums.RepairPriority;
 import edu.retech.model.dto.RepairDetailsDTO;
+import edu.retech.model.dto.UpdateRepairDTO;
 import edu.retech.model.dto.UserDTO;
 import edu.retech.service.RepairService;
 import edu.retech.service.UserService;
@@ -89,6 +90,77 @@ public class EditRepairController {
 
     @FXML
     public void handleSaveChanges() {
+
+        try {
+            UserDTO selectedTechnician = technicianComboBox.getValue();
+
+            UpdateRepairDTO updateRepairDTO = new UpdateRepairDTO(
+                    repairId,
+                    deviceTypeComboBox.getValue(),
+                    emptyToNull(brandField.getText()),
+                    emptyToNull(modelField.getText()),
+                    emptyToNull(serialNumberField.getText()),
+                    emptyToNull(reportedIssueArea.getText()),
+                    emptyToNull(diagnosisArea.getText()),
+                    emptyToNull(accessoriesField.getText()),
+                    expectedDatePicker.getValue(),
+                    priorityComboBox.getValue(),
+                    selectedTechnician == null ? null : selectedTechnician.getUserId()
+            );
+
+            boolean isUpdated = repairService.updateRepair(updateRepairDTO);
+
+            if (isUpdated) {
+                showSaveAlert(
+                        Alert.AlertType.INFORMATION,
+                        "Repair Updated",
+                        "Repair details have been updated successfully."
+                );
+                if (backAndCancelNavigation != null) {
+                    backAndCancelNavigation.run();
+                }
+
+            } else {
+                showSaveAlert(
+                        Alert.AlertType.WARNING,
+                        "Update Failed",
+                        "Unable to update the repair. The repair record may no longer exist."
+                );
+            }
+
+        } catch (IllegalArgumentException e) {
+            showSaveAlert(
+                    Alert.AlertType.WARNING,
+                    "Invalid Input",
+                    e.getMessage()
+            );
+
+        } catch (IllegalStateException e) {
+            logger.log(Level.SEVERE, "Failed to update repair.", e);
+
+            showSaveAlert(
+                    Alert.AlertType.ERROR,
+                    "Database Error",
+                    "An unexpected error occurred while updating the repair."
+            );
+        }
+    }
+
+    private String emptyToNull(String value) {
+
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        return value.trim();
+    }
+
+    private void showSaveAlert(Alert.AlertType alertType, String title, String message) {
+
+        Alert alert = new Alert(alertType);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
     public void setBackAndCancelButtonNavigation(Runnable navigationAction) {
@@ -175,7 +247,7 @@ public class EditRepairController {
 
             UserDTO assignedTechnician = null;
 
-            if (currentTechnicianId != null) {
+            if (currentTechnicianId != null && currentTechnicianId > 0) {
 
                 assignedTechnician = activeTechnicians.stream().
                         filter(
