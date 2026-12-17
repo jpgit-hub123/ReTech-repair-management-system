@@ -82,6 +82,39 @@ public class SparePartRepositoryImpl implements SparePartRepository {
     }
 
     @Override
+    public List<SparePart> findAvailable() throws SQLException {
+
+        String sql = "SELECT part_id, part_name, category, brand, unit_price, quantity, reorder_level, description, " +
+                "created_at FROM spare_parts WHERE quantity > 0 ORDER BY part_name ASC";
+
+        List<SparePart> spareParts = new ArrayList<>();
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+
+                SparePart sparePart = new SparePart(
+                        resultSet.getInt("part_id"),
+                        resultSet.getString("part_name"),
+                        resultSet.getString("category"),
+                        resultSet.getString("brand"),
+                        resultSet.getBigDecimal("unit_price"),
+                        resultSet.getInt("quantity"),
+                        resultSet.getInt("reorder_level"),
+                        resultSet.getString("description"),
+                        resultSet.getTimestamp("created_at").toLocalDateTime()
+                );
+
+                spareParts.add(sparePart);
+            }
+        }
+
+        return spareParts;
+    }
+
+    @Override
     public boolean update(SparePart sparePart) throws SQLException {
 
         String sql = "UPDATE spare_parts SET part_name = ?, category = ?, brand = ?, unit_price = ?, quantity = ?, " +

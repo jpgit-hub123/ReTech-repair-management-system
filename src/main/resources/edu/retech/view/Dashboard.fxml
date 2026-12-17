@@ -88,6 +88,11 @@
                             styleClass="submenu-button"
                             onAction="#openAllRepairs"/>
 
+                    <Button text="Parts Allocation"
+                            fx:id="partsAllocationButton"
+                            styleClass="submenu-button"
+                            onAction="#openPartsAllocation"/>
+
                     <Button text="Received"
                             fx:id="receivedRepairsButton"
                             styleClass="submenu-button"

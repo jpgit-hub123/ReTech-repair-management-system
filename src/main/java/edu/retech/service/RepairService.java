@@ -14,6 +14,8 @@ public interface RepairService {
 
     List<RepairListDTO> findAllRepairs() throws SQLException;
 
+    List<RepairListDTO> findActiveRepairs() throws SQLException;
+
     RepairDetailsDTO findRepairById(int repairId) throws SQLException;
 
     boolean updateRepair(UpdateRepairDTO updateRepairDTO);

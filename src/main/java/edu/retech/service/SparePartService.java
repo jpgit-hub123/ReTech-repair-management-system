@@ -11,6 +11,8 @@ public interface SparePartService {
 
     List<SparePartDTO> findAllSpareParts() throws SQLException;
 
+    List<SparePartDTO> findAvailableSpareParts() throws SQLException;
+
     void updateSparePart(SparePartDTO sparePartDTO) throws SQLException;
 
     boolean deleteSparePart(int partId) throws SQLException;

@@ -29,103 +29,106 @@ public class DashboardController {
     private static final Logger logger = Logger.getLogger(DashboardController.class.getName());
 
     @FXML
-    public Label userInitialsLabel;
+    private Label userInitialsLabel;
 
     @FXML
-    public VBox repairsSubmenu;
+    private VBox repairsSubmenu;
 
     @FXML
-    public VBox customersSubmenu;
+    private VBox customersSubmenu;
 
     @FXML
-    public VBox sparePartsSubmenu;
+    private VBox sparePartsSubmenu;
 
     @FXML
-    public VBox invoicesSubmenu;
+    private VBox invoicesSubmenu;
 
     @FXML
-    public VBox userManagementSubmenu;
+    private VBox userManagementSubmenu;
 
     @FXML
-    public VBox reportsSubmenu;
+    private VBox reportsSubmenu;
 
     @FXML
-    public Button allCustomersButton;
+    private Button allCustomersButton;
 
     @FXML
-    public StackPane pageContent;
+    private StackPane pageContent;
 
     @FXML
-    public Button dashboardButton;
+    private Button dashboardButton;
 
     @FXML
-    public Button addCustomerButton;
+    private Button addCustomerButton;
 
     @FXML
-    public Button allRepairsButton;
+    private Button allRepairsButton;
 
     @FXML
-    public Button receivedRepairsButton;
+    private Button receivedRepairsButton;
 
     @FXML
-    public Button diagnosingRepairsButton;
+    private Button diagnosingRepairsButton;
 
     @FXML
-    public Button inProgressRepairsButton;
+    private Button inProgressRepairsButton;
 
     @FXML
-    public Button readyForCollectionButton;
+    private Button readyForCollectionButton;
 
     @FXML
-    public Button collectedRepairsButton;
+    private Button collectedRepairsButton;
 
     @FXML
-    public Button cancelledRepairsButton;
+    private Button cancelledRepairsButton;
 
     @FXML
-    public Button allSparePartsButton;
+    private Button allSparePartsButton;
 
     @FXML
-    public Button addSparePartButton;
+    private Button addSparePartButton;
 
     @FXML
-    public Button lowStockPartsButton;
+    private Button lowStockPartsButton;
 
     @FXML
-    public Button allInvoicesButton;
+    private Button allInvoicesButton;
 
     @FXML
     public Button createInvoiceButton;
 
     @FXML
-    public Button allPaymentsButton;
+    private Button allPaymentsButton;
 
     @FXML
-    public Button paymentHistoryButton;
+    private Button paymentHistoryButton;
 
     @FXML
-    public Button allEmployeesButton;
+    private Button allEmployeesButton;
 
     @FXML
-    public Button addEmployeeButton;
+    private Button addEmployeeButton;
 
     @FXML
-    public Button repairReportsButton;
+    private Button repairReportsButton;
 
     @FXML
-    public Button revenueReportsButton;
+    private Button revenueReportsButton;
 
     @FXML
-    public Button sparePartsReportsButton;
+    private Button sparePartsReportsButton;
 
     @FXML
-    public Button customerReportsButton;
+    private Button customerReportsButton;
 
     @FXML
-    public Button technicianReportsButton;
+    private Button technicianReportsButton;
 
     @FXML
-    public Button logoutButton;
+    private Button logoutButton;
+
+    @FXML
+    private Button partsAllocationButton;
 
     @FXML
     private Label welcomeLabel;
@@ -209,6 +212,7 @@ public class DashboardController {
         sparePartsReportsButton.getStyleClass().remove("submenu-button-active");
         customerReportsButton.getStyleClass().remove("submenu-button-active");
         technicianReportsButton.getStyleClass().remove("submenu-button-active");
+        partsAllocationButton.getStyleClass().remove("submenu-button-active");
 
         if (selectedButton == dashboardButton) {
             dashboardButton.getStyleClass().add("menu-button-active");
@@ -247,6 +251,8 @@ public class DashboardController {
                 || selectedButton == customerReportsButton
                 || selectedButton == technicianReportsButton) {
             selectedButton.getStyleClass().add("submenu-button-active");
+        } else if (selectedButton == partsAllocationButton) {
+            partsAllocationButton.getStyleClass().add("submenu-button-active");
         }
     }
 
@@ -874,6 +880,32 @@ public class DashboardController {
         }
     }
 
+    @FXML
+    public void openPartsAllocation() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/RepairPartsAllocation.fxml"
+                    )
+            );
+            Parent allocationPage = loader.load();
+            allocationPage.getStylesheets().add(
+                    Objects.requireNonNull(
+                            getClass().getResource(
+                                    "/edu/retech/css/RepairPartsAllocation.css"
+                            )
+                    ).toExternalForm()
+            );
+            pageContent.getChildren().setAll(allocationPage);
+            setActiveMenuItem(partsAllocationButton);
+        } catch (IOException e) {
+            logger.log(
+                    Level.SEVERE,
+                    "Failed to load Repair Parts Allocation page.",
+                    e
+            );
+        }
+    }
 
 }
 

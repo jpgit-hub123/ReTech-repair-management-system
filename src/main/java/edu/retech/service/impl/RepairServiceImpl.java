@@ -71,6 +71,21 @@ public class RepairServiceImpl implements RepairService {
     }
 
     @Override
+    public List<RepairListDTO> findActiveRepairs() throws SQLException {
+
+        List<Repair> repairs = repairRepository.findActiveRepairs();
+
+        List<RepairListDTO> repairListDTOs = new ArrayList<>();
+
+        for (Repair repair : repairs) {
+
+            repairListDTOs.add(RepairMapper.toListDTO(repair));
+        }
+
+        return repairListDTOs;
+    }
+
+    @Override
     public RepairDetailsDTO findRepairById(int repairId) throws SQLException {
 
         Repair repair = repairRepository.findById(repairId);

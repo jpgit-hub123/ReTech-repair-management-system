@@ -67,6 +67,20 @@ public class SparePartServiceImpl implements SparePartService {
     }
 
     @Override
+    public List<SparePartDTO> findAvailableSpareParts() throws SQLException {
+
+        List<SparePart> spareParts = sparePartRepository.findAvailable();
+
+        List<SparePartDTO> sparePartDTOs = new ArrayList<>();
+
+        for (SparePart sparePart : spareParts) {
+            sparePartDTOs.add(SparePartMapper.toDTO(sparePart));
+        }
+
+        return sparePartDTOs;
+    }
+
+    @Override
     public void updateSparePart(SparePartDTO sparePartDTO) throws SQLException {
         if (sparePartDTO == null) {
             throw new IllegalArgumentException(
