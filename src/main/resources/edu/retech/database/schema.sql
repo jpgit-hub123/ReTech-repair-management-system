@@ -76,7 +76,6 @@ create table repair_parts (
 CREATE TABLE invoices (
     invoice_id INT PRIMARY KEY AUTO_INCREMENT,
     repair_id INT NOT NULL UNIQUE,
-    service_charge DECIMAL(10,2) NOT NULL CHECK (service_charge >= 0),
     total_amount DECIMAL(10,2) NOT NULL CHECK (total_amount >= 0),
     invoice_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     labor_charge DECIMAL(10,2) NOT NULL DEFAULT 0.00,
