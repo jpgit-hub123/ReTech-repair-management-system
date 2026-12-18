@@ -225,10 +225,6 @@
                                          text="Received By"
                                          prefWidth="130"/>
 
-                            <TableColumn fx:id="referenceColumn"
-                                         text="Reference"
-                                         prefWidth="125"/>
-
                         </columns>
 
                         <placeholder>
