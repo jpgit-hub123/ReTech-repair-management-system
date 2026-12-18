@@ -17,4 +17,6 @@ public interface RepairRepository {
     Repair findById(int repairId) throws SQLException;
 
     int update(Repair repair) throws SQLException;
+
+    List<Repair> findReadyForCollection() throws SQLException;
 }

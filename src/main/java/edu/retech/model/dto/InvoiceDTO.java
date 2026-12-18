@@ -12,7 +12,8 @@ public class InvoiceDTO {
     private String brand;
     private String model;
     private BigDecimal partsSubTotal;
-    private BigDecimal serviceCharge;
+    private BigDecimal labourCharge;
+    private BigDecimal additionalCharge;
     private BigDecimal totalAmount;
     private LocalDateTime invoiceDate;
     private boolean paid;
@@ -21,8 +22,8 @@ public class InvoiceDTO {
     }
 
     public InvoiceDTO(int invoiceId, int repairId, String customerName, String deviceType, String brand, String model,
-                      BigDecimal partsSubTotal, BigDecimal serviceCharge, BigDecimal totalAmount,
-                      LocalDateTime invoiceDate, boolean paid) {
+                      BigDecimal partsSubTotal, BigDecimal labourCharge, BigDecimal additionalCharge,
+                      BigDecimal totalAmount, LocalDateTime invoiceDate, boolean paid) {
         this.invoiceId = invoiceId;
         this.repairId = repairId;
         this.customerName = customerName;
@@ -30,7 +31,8 @@ public class InvoiceDTO {
         this.brand = brand;
         this.model = model;
         this.partsSubTotal = partsSubTotal;
-        this.serviceCharge = serviceCharge;
+        this.labourCharge = labourCharge;
+        this.additionalCharge = additionalCharge;
         this.totalAmount = totalAmount;
         this.invoiceDate = invoiceDate;
         this.paid = paid;
@@ -92,14 +94,6 @@ public class InvoiceDTO {
         this.partsSubTotal = partsSubTotal;
     }
 
-    public BigDecimal getServiceCharge() {
-        return serviceCharge;
-    }
-
-    public void setServiceCharge(BigDecimal serviceCharge) {
-        this.serviceCharge = serviceCharge;
-    }
-
     public BigDecimal getTotalAmount() {
         return totalAmount;
     }
@@ -122,5 +116,21 @@ public class InvoiceDTO {
 
     public void setPaid(boolean paid) {
         this.paid = paid;
+    }
+
+    public BigDecimal getLabourCharge() {
+        return labourCharge;
+    }
+
+    public void setLabourCharge(BigDecimal labourCharge) {
+        this.labourCharge = labourCharge;
+    }
+
+    public BigDecimal getAdditionalCharge() {
+        return additionalCharge;
+    }
+
+    public void setAdditionalCharge(BigDecimal additionalCharge) {
+        this.additionalCharge = additionalCharge;
     }
 }

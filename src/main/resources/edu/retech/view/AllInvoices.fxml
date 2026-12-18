@@ -94,11 +94,11 @@
                     <VBox GridPane.columnIndex="3"
                           styleClass="summary-card">
 
-                        <Label text="TOTAL REVENUE"
+                        <Label text="TOTAL COLLECTED"
                                styleClass="card-heading"/>
 
                         <Label fx:id="totalRevenueLabel"
-                               text="Rs. 0.00"
+                               text="0.00"
                                styleClass="card-value"/>
 
                     </VBox>

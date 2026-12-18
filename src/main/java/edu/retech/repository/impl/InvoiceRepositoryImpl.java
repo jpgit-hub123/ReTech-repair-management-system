@@ -41,7 +41,8 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         String partsSubtotalSql = "SELECT COALESCE(SUM(quantity * unit_price), 0.00) AS parts_subtotal " +
                 "FROM repair_parts WHERE repair_id = ?";
 
-        String insertSql = "INSERT INTO invoices (repair_id, service_charge, total_amount) VALUES (?, ?, ?)";
+        String insertSql = "INSERT INTO invoices (repair_id, total_amount, labor_charge, " +
+                "additional_charge) VALUES (?, ?, ?, ?)";
 
         try (Connection connection = DBConnection.getConnection()) {
 
@@ -84,11 +85,13 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
                     }
                 }
 
-                BigDecimal expectedTotal = actualPartsSubtotal.add(invoice.getServiceCharge());
+                BigDecimal expectedTotal = actualPartsSubtotal
+                        .add(invoice.getLabourCharge())
+                        .add(invoice.getAdditionalCharge());
 
                 if (invoice.getTotalAmount() == null || expectedTotal.compareTo(invoice.getTotalAmount()) != 0) {
                     throw new SQLException(
-                            "Invoice total does not match the current allocated parts cost and service charge."
+                            "Invoice total does not match the current allocated parts cost and charges."
                     );
                 }
 
@@ -100,8 +103,9 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
                                 Statement.RETURN_GENERATED_KEYS)) {
 
                     insertStatement.setInt(1, invoice.getRepairId());
-                    insertStatement.setBigDecimal(2, invoice.getServiceCharge());
-                    insertStatement.setBigDecimal(3, invoice.getTotalAmount());
+                    insertStatement.setBigDecimal(2, invoice.getTotalAmount());
+                    insertStatement.setBigDecimal(3, invoice.getLabourCharge());
+                    insertStatement.setBigDecimal(4, invoice.getAdditionalCharge());
 
                     insertStatement.executeUpdate();
 
@@ -143,8 +147,8 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
     @Override
     public Invoice findById(int invoiceId) throws SQLException {
 
-        String sql = "SELECT invoice_id, repair_id, service_charge, total_amount, invoice_date FROM invoices " +
-                "WHERE invoiceId = ?";
+        String sql = "SELECT invoice_id, repair_id, labor_charge, additional_charge, total_amount, " +
+                "invoice_date FROM invoices WHERE invoice_id = ?";
 
         try (Connection connection = DBConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -165,8 +169,8 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
     @Override
     public Invoice findByRepairId(int repairId) throws SQLException {
 
-        String sql = "SELECT invoice_id, repair_id, service_charge, total_amount, invoice_date FROM invoices " +
-                "WHERE repairId = ?";
+        String sql = "SELECT invoice_id, repair_id, labor_charge, additional_charge, total_amount, " +
+                "invoice_date FROM invoices WHERE repair_id = ?";
 
         try (Connection connection = DBConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -186,8 +190,8 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
     @Override
     public List<Invoice> findAll() throws SQLException {
 
-        String sql = "SELECT invoice_id, repair_id, service_charge, total_amount, invoice_date FROM invoices " +
-                "ORDER BY invoice_date DESC";
+        String sql = "SELECT invoice_id, repair_id, labor_charge, additional_charge, total_amount, " +
+                "invoice_date FROM invoices ORDER BY invoice_date DESC";
 
         List<Invoice> invoices = new ArrayList<>();
 
@@ -210,7 +214,8 @@ public class InvoiceRepositoryImpl implements InvoiceRepository {
         return new Invoice(
                 resultSet.getInt("invoice_id"),
                 resultSet.getInt("repair_id"),
-                resultSet.getBigDecimal("service_charge"),
+                resultSet.getBigDecimal("labor_charge"),
+                resultSet.getBigDecimal("additional_charge"),
                 resultSet.getBigDecimal("total_amount"),
                 timestamp == null ? null : timestamp.toLocalDateTime()
         );

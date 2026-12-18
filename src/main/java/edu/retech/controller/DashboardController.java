@@ -1,9 +1,6 @@
 package edu.retech.controller;
 
-import edu.retech.model.dto.CustomerDTO;
-import edu.retech.model.dto.RepairListDTO;
-import edu.retech.model.dto.SparePartDTO;
-import edu.retech.model.dto.UserDTO;
+import edu.retech.model.dto.*;
 import edu.retech.util.SessionManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -573,7 +570,7 @@ public class DashboardController {
     }
 
     @FXML
-    private void openInvoiceDetails() {
+    private void openInvoiceDetails(InvoiceDTO invoiceDTO) {
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(
@@ -588,6 +585,7 @@ public class DashboardController {
             );
             InvoiceDetailsController controller = loader.getController();
             controller.setBackNavigation(this::openAllInvoices);
+            controller.setInvoice(invoiceDTO);
             pageContent.getChildren().setAll(invoiceDetailsPage);
             setActiveMenuItem(allInvoicesButton);
         } catch (IOException e) {

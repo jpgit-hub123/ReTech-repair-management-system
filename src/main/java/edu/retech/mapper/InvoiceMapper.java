@@ -11,7 +11,8 @@ public class InvoiceMapper {
 
         return new Invoice(
                 invoiceDTO.getRepairId(),
-                invoiceDTO.getServiceCharge(),
+                invoiceDTO.getLabourCharge(),
+                invoiceDTO.getAdditionalCharge(),
                 invoiceDTO.getTotalAmount()
         );
     }
@@ -27,7 +28,8 @@ public class InvoiceMapper {
                 brand,
                 model,
                 partsSubtotal,
-                invoice.getServiceCharge(),
+                invoice.getLabourCharge(),
+                invoice.getAdditionalCharge(),
                 invoice.getTotalAmount(),
                 invoice.getInvoiceDate(),
                 paid

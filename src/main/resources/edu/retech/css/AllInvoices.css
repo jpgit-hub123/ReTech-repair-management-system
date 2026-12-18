@@ -315,3 +315,17 @@
     -fx-padding: 8px 13px;
     -fx-font-weight: bold;
 }
+
+.view-button {
+    -fx-background-color: #263F68;
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 15;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.view-button:hover {
+    -fx-background-color: #31517E;
+}

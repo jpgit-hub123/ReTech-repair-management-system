@@ -7,23 +7,27 @@ public class Invoice {
 
     private int invoiceId;
     private int repairId;
-    private BigDecimal serviceCharge;
     private BigDecimal totalAmount;
     private LocalDateTime invoiceDate;
+    private BigDecimal labourCharge;
+    private BigDecimal additionalCharge;
 
     public Invoice() {
     }
 
-    public Invoice(int repairId, BigDecimal serviceCharge, BigDecimal totalAmount) {
+    public Invoice(int repairId, BigDecimal labourCharge, BigDecimal additionalCharge, BigDecimal totalAmount) {
         this.repairId = repairId;
-        this.serviceCharge = serviceCharge;
+        this.labourCharge = labourCharge;
+        this.additionalCharge = additionalCharge;
         this.totalAmount = totalAmount;
     }
 
-    public Invoice(int invoiceId, int repairId, BigDecimal serviceCharge, BigDecimal totalAmount, LocalDateTime invoiceDate) {
+    public Invoice(int invoiceId, int repairId, BigDecimal labourCharge, BigDecimal additionalCharge,
+                   BigDecimal totalAmount, LocalDateTime invoiceDate) {
         this.invoiceId = invoiceId;
         this.repairId = repairId;
-        this.serviceCharge = serviceCharge;
+        this.labourCharge = labourCharge;
+        this.additionalCharge = additionalCharge;
         this.totalAmount = totalAmount;
         this.invoiceDate = invoiceDate;
     }
@@ -44,14 +48,6 @@ public class Invoice {
         this.repairId = repairId;
     }
 
-    public BigDecimal getServiceCharge() {
-        return serviceCharge;
-    }
-
-    public void setServiceCharge(BigDecimal serviceCharge) {
-        this.serviceCharge = serviceCharge;
-    }
-
     public BigDecimal getTotalAmount() {
         return totalAmount;
     }
@@ -66,5 +62,21 @@ public class Invoice {
 
     public void setInvoiceDate(LocalDateTime invoiceDate) {
         this.invoiceDate = invoiceDate;
+    }
+
+    public BigDecimal getLabourCharge() {
+        return labourCharge;
+    }
+
+    public void setLabourCharge(BigDecimal labourCharge) {
+        this.labourCharge = labourCharge;
+    }
+
+    public BigDecimal getAdditionalCharge() {
+        return additionalCharge;
+    }
+
+    public void setAdditionalCharge(BigDecimal additionalCharge) {
+        this.additionalCharge = additionalCharge;
     }
 }

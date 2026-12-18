@@ -79,6 +79,8 @@ CREATE TABLE invoices (
     service_charge DECIMAL(10,2) NOT NULL CHECK (service_charge >= 0),
     total_amount DECIMAL(10,2) NOT NULL CHECK (total_amount >= 0),
     invoice_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    labor_charge DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    additional_charge DECIMAL(10,2) NOT NULL DEFAULT 0.00,
 	FOREIGN KEY (repair_id) REFERENCES repairs(repair_id)
 );
 

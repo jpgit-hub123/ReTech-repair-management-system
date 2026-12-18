@@ -72,7 +72,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="invoiceIdLabel"
-                                   text="INV-2026-001"
                                    styleClass="invoice-id"/>
 
                         </VBox>
@@ -86,7 +85,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="paymentStatusLabel"
-                                   text="UNPAID"
                                    styleClass="unpaid-status"/>
 
                         </VBox>
@@ -103,7 +101,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="invoiceDateLabel"
-                                   text="06 Dec 2026"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -114,7 +111,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="repairIdLabel"
-                                   text="REP-001"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -124,7 +120,7 @@
                             <Label text="Currency"
                                    styleClass="small-label"/>
 
-                            <Label text="LKR"
+                            <Label fx:id="currencyLabel"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -148,7 +144,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="customerNameLabel"
-                                   text="Nimal Perera"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -159,7 +154,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="customerPhoneLabel"
-                                   text="077 123 4567"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -170,7 +164,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="customerEmailLabel"
-                                   text="nimal@example.com"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -181,7 +174,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="customerAddressLabel"
-                                   text="No. 25, Colombo Road, Galle"
                                    wrapText="true"
                                    styleClass="detail-value"/>
 
@@ -202,7 +194,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="deviceTypeLabel"
-                                   text="Smart Phone"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -213,7 +204,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="brandLabel"
-                                   text="Samsung"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -224,7 +214,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="modelLabel"
-                                   text="Galaxy A54"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -235,7 +224,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="technicianLabel"
-                                   text="Technician A"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -311,7 +299,6 @@
                         <Region HBox.hgrow="ALWAYS"/>
 
                         <Label fx:id="partsSubtotalLabel"
-                               text="Rs. 0.00"
                                styleClass="summary-value"/>
 
                     </HBox>
@@ -324,7 +311,6 @@
                         <Region HBox.hgrow="ALWAYS"/>
 
                         <Label fx:id="laborChargesLabel"
-                               text="Rs. 0.00"
                                styleClass="summary-value"/>
 
                     </HBox>
@@ -337,7 +323,6 @@
                         <Region HBox.hgrow="ALWAYS"/>
 
                         <Label fx:id="additionalChargesLabel"
-                               text="Rs. 0.00"
                                styleClass="summary-value"/>
 
                     </HBox>
@@ -352,7 +337,6 @@
                         <Region HBox.hgrow="ALWAYS"/>
 
                         <Label fx:id="grandTotalLabel"
-                               text="Rs. 0.00"
                                styleClass="grand-total-value"/>
 
                     </HBox>
@@ -381,7 +365,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="paymentInformationStatusLabel"
-                                   text="Unpaid"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -393,7 +376,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="paymentMethodLabel"
-                                   text="Not Paid"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -405,7 +387,6 @@
                                    styleClass="small-label"/>
 
                             <Label fx:id="paymentDateLabel"
-                                   text="—"
                                    styleClass="detail-value"/>
 
                         </VBox>
@@ -433,6 +414,7 @@
 
                     <Button text="Print Invoice"
                             fx:id="printInvoiceButton"
+                            onAction="#handlePrintInvoice"
                             styleClass="primary-button"/>
 
                 </HBox>

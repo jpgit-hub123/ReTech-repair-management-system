@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface InvoiceService {
 
-    InvoiceDTO generateInvoice(int repairId, BigDecimal serviceCharge) throws SQLException;
+    InvoiceDTO generateInvoice(int repairId, BigDecimal labourCharge, BigDecimal additionalCharge) throws SQLException;
 
     List<InvoiceDTO> findAllInvoices() throws SQLException;
 
@@ -16,3 +16,4 @@ public interface InvoiceService {
 
     InvoiceDTO findInvoiceByRepairId(int repairId) throws SQLException;
 }
+

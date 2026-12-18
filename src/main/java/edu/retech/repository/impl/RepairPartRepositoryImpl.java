@@ -2,12 +2,15 @@ package edu.retech.repository.impl;
 
 import edu.retech.db.DBConnection;
 import edu.retech.model.RepairPart;
+import edu.retech.model.dto.InvoicePartDTO;
 import edu.retech.repository.RepairPartRepository;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class RepairPartRepositoryImpl implements RepairPartRepository {
@@ -101,6 +104,44 @@ public class RepairPartRepositoryImpl implements RepairPartRepository {
                 connection.setAutoCommit(originalAutoCommit);
             }
         }
+    }
 
+    @Override
+    public List<InvoicePartDTO> findByRepairId(int repairId) throws SQLException {
+
+        String sql = "SELECT sp.part_name, rp.quantity, rp.unit_price, (rp.quantity * rp.unit_price) AS line_total " +
+            "FROM repair_parts rp INNER JOIN spare_parts sp ON rp.part_id = sp.part_id WHERE rp.repair_id = ? " +
+            "ORDER BY sp.part_name";
+
+        List<InvoicePartDTO> parts = new ArrayList<>();
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, repairId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                while (resultSet.next()) {
+
+                    String partName = resultSet.getString("part_name");
+                    int quantity = resultSet.getInt("quantity");
+
+                    BigDecimal unitPrice = resultSet.getBigDecimal("unit_price");
+                    BigDecimal lineTotal = resultSet.getBigDecimal("line_total");
+
+                    InvoicePartDTO part = new InvoicePartDTO(
+                            partName,
+                            quantity,
+                            unitPrice,
+                            lineTotal
+                    );
+
+                    parts.add(part);
+                }
+            }
+        }
+
+        return parts;
     }
 }

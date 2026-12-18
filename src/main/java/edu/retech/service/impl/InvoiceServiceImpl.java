@@ -28,9 +28,9 @@ public class InvoiceServiceImpl implements InvoiceService {
     private final PaymentRepository paymentRepository = new PaymentRepositoryImpl();
 
     @Override
-    public InvoiceDTO generateInvoice(int repairId, BigDecimal serviceCharge) throws SQLException {
+    public InvoiceDTO generateInvoice(int repairId, BigDecimal labourCharge, BigDecimal additionalCharge) throws SQLException {
 
-        validateInvoiceRequest(repairId, serviceCharge);
+        validateInvoiceRequest(repairId, labourCharge, additionalCharge);
 
         Repair repair = repairRepository.findById(repairId);
 
@@ -56,11 +56,12 @@ public class InvoiceServiceImpl implements InvoiceService {
 
         BigDecimal partsSubtotal = invoiceRepository.calculatePartsSubtotal(repairId);
 
-        BigDecimal totalAmount = partsSubtotal.add(serviceCharge);
+        BigDecimal totalAmount = partsSubtotal.add(labourCharge).add(additionalCharge);
 
         Invoice invoice = new Invoice(
                 repairId,
-                serviceCharge,
+                labourCharge,
+                additionalCharge,
                 totalAmount
         );
 
@@ -125,7 +126,7 @@ public class InvoiceServiceImpl implements InvoiceService {
         return buildInvoiceDTO(invoice);
     }
 
-    private void validateInvoiceRequest(int repairId, BigDecimal serviceCharge) {
+    private void validateInvoiceRequest(int repairId, BigDecimal labourCharge, BigDecimal additionalCharge) {
 
         if (repairId <= 0) {
             throw new IllegalArgumentException(
@@ -133,15 +134,19 @@ public class InvoiceServiceImpl implements InvoiceService {
             );
         }
 
-        if (serviceCharge == null) {
+        if (labourCharge == null || additionalCharge == null) {
+            throw new IllegalArgumentException("All charges are required.");
+        }
+
+        if (labourCharge.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException(
-                    "Service charge is required."
+                    "Labour charge cannot be negative."
             );
         }
 
-        if (serviceCharge.compareTo(BigDecimal.ZERO) < 0) {
+        if (additionalCharge.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException(
-                    "Service charge cannot be negative."
+                    "Additional charge cannot be negative."
             );
         }
     }

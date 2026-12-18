@@ -302,6 +302,42 @@ public class RepairRepositoryImpl implements RepairRepository {
         }
     }
 
+    @Override
+    public List<Repair> findReadyForCollection() throws SQLException {
+
+        String sql = "SELECT r.repair_id, c.full_name AS customer_name, r.device_type, r.brand, r.model " +
+                "FROM repairs r " +
+                "INNER JOIN customers c ON r.customer_id = c.customer_id " +
+                "WHERE r.repair_status = ? " +
+                "ORDER BY received_date DESC";
+
+        List<Repair> repairs = new ArrayList<>();
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, RepairStatus.READY_FOR_COLLECTION.name());
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                while (resultSet.next()) {
+
+                    Repair repair = new Repair();
+
+                    repair.setRepairId(resultSet.getInt("repair_id"));
+                    repair.setCustomerName(resultSet.getString("customer_name"));
+                    repair.setDeviceType(resultSet.getString("device_type"));
+                    repair.setBrand(resultSet.getString("brand"));
+                    repair.setModel(resultSet.getString("model"));
+
+                    repairs.add(repair);
+                }
+            }
+        }
+
+        return repairs;
+    }
+
     private void setNullableInteger(PreparedStatement repairStatement, Integer technicianId) throws SQLException {
 
         if (technicianId == null) {

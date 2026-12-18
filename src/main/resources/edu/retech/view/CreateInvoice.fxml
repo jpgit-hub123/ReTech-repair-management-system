@@ -78,7 +78,7 @@
                                styleClass="field-label"/>
 
                         <ComboBox fx:id="repairComboBox"
-                                  promptText="Select a completed repair"
+                                  promptText="Select a repair ready for collection"
                                   maxWidth="Infinity"
                                   styleClass="form-combo"/>
 
@@ -121,7 +121,6 @@
                                    styleClass="field-label"/>
 
                             <Label fx:id="customerNameLabel"
-                                   text="—"
                                    styleClass="detail-value"/>
 
                         </VBox>
