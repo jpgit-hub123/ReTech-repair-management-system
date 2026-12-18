@@ -16,13 +16,16 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 public class PaymentHistoryController {
+
+    @FXML
+    private TableColumn<PaymentDTO, Void> actionsColumn;
 
     @FXML
     private Button backToPaymentsButton;
@@ -79,7 +82,7 @@ public class PaymentHistoryController {
     private TableColumn<PaymentDTO, BigDecimal> amountColumn;
 
     @FXML
-    private TableColumn<PaymentDTO, Integer> receivedByColumn;
+    private TableColumn<PaymentDTO, String> receivedByColumn;
 
     @FXML
     private Label showingCountLabel;
@@ -105,6 +108,8 @@ public class PaymentHistoryController {
     private static final int PAGE_SIZE = 10;
 
     private int currentPage = 0;
+
+    private Consumer<PaymentDTO> paymentDetailsNavigation;
 
     private ObservableList<PaymentDTO> currentPagePayments = FXCollections.observableArrayList();
 
@@ -155,6 +160,8 @@ public class PaymentHistoryController {
         amountColumn.setCellValueFactory(new PropertyValueFactory<>("amountPaid"));
 
         receivedByColumn.setCellValueFactory(new PropertyValueFactory<>("receivedByName"));
+
+        setupActionsColumn();
 
         paymentDateColumn.setCellFactory(column -> new TableCell<>() {
             private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
@@ -396,5 +403,44 @@ public class PaymentHistoryController {
                 loadCurrentPage();
             }
         });
+    }
+
+    private void setupActionsColumn() {
+
+        actionsColumn.setCellFactory(column -> new TableCell<>() {
+
+            private final Button viewButton = new Button("View");
+
+            {
+                viewButton.getStyleClass().add("secondary-button");
+
+                viewButton.setOnAction(event -> {
+
+                    PaymentDTO payment = getTableView()
+                            .getItems()
+                            .get(getIndex());
+
+                    if (payment != null) {
+                        if (paymentDetailsNavigation != null) {
+                            paymentDetailsNavigation.accept(payment);
+                        }
+                    }
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+
+                super.updateItem(item, empty);
+
+                setGraphic(empty ? null : viewButton);
+            }
+        });
+    }
+
+    public void setPaymentDetailsNavigation(
+            Consumer<PaymentDTO> navigationAction) {
+
+        this.paymentDetailsNavigation = navigationAction;
     }
 }

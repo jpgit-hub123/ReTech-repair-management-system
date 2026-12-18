@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.retech.controller.PaymentDetailsController"
+            styleClass="payment-details-root">
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="payment-details-scroll">
+
+            <VBox spacing="22"
+                  styleClass="payment-details-content">
+
+                <!-- Page Header -->
+
+                <VBox spacing="12">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="8">
+
+                        <Label text="Dashboard"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Invoices &amp; Payments"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Payment History"
+                               styleClass="breadcrumb-label"/>
+
+                        <Label text="/"
+                               styleClass="breadcrumb-separator"/>
+
+                        <Label text="Payment Details"
+                               styleClass="breadcrumb-current"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <VBox spacing="6">
+
+                            <Label text="Payment Details"
+                                   styleClass="page-title"/>
+
+                            <Label text="View complete information about this payment transaction."
+                                   styleClass="page-subtitle"/>
+
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="← Back to Payment History"
+                                fx:id="backButton"
+                                styleClass="secondary-button"/>
+
+                    </HBox>
+
+                </VBox>
+
+
+                <!-- Payment Overview -->
+
+                <VBox styleClass="details-card"
+                      spacing="18">
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <VBox spacing="7">
+
+                            <Label text="PAYMENT NUMBER"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="paymentIdLabel"
+                                   text="PAY-0001"
+                                   styleClass="invoice-id"/>
+
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <VBox alignment="CENTER_RIGHT"
+                              spacing="7">
+
+                            <Label text="PAYMENT STATUS"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="paymentStatusLabel"
+                                   text="PAID"
+                                   styleClass="paid-status"/>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <Separator styleClass="details-separator"/>
+
+                    <GridPane hgap="30"
+                              vgap="18">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="33"/>
+                            <ColumnConstraints percentWidth="33"/>
+                            <ColumnConstraints percentWidth="34"/>
+                        </columnConstraints>
+
+                        <VBox spacing="6"
+                              GridPane.columnIndex="0">
+
+                            <Label text="Payment Date"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="paymentDateLabel"
+                                   text="18 Dec 2026"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="6"
+                              GridPane.columnIndex="1">
+
+                            <Label text="Payment Time"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="paymentTimeLabel"
+                                   text="10:30 AM"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="6"
+                              GridPane.columnIndex="2">
+
+                            <Label text="Related Invoice"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="invoiceIdLabel"
+                                   text="INV-0001"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                </VBox>
+
+
+                <!-- Customer Information -->
+
+                <HBox spacing="18">
+
+                    <VBox styleClass="details-card"
+                          spacing="16"
+                          HBox.hgrow="ALWAYS">
+
+                        <Label text="Customer Information"
+                               styleClass="section-title"/>
+
+                        <VBox spacing="6">
+
+                            <Label text="Customer Name"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="customerNameLabel"
+                                   text="Customer Name"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                    </VBox>
+
+
+                    <!-- Transaction Information -->
+
+                    <VBox styleClass="details-card"
+                          spacing="16"
+                          HBox.hgrow="ALWAYS">
+
+                        <Label text="Transaction Information"
+                               styleClass="section-title"/>
+
+                        <VBox spacing="6">
+
+                            <Label text="Payment Method"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="paymentMethodLabel"
+                                   text="Cash"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                        <VBox spacing="6">
+
+                            <Label text="Received By"
+                                   styleClass="small-label"/>
+
+                            <Label fx:id="receivedByLabel"
+                                   text="Admin"
+                                   styleClass="detail-value"/>
+
+                        </VBox>
+
+                    </VBox>
+
+                </HBox>
+
+
+                <!-- Payment Summary -->
+
+                <VBox styleClass="details-card"
+                      spacing="18">
+
+                    <Label text="Payment Summary"
+                           styleClass="section-title"/>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <Label text="Invoice ID"
+                               styleClass="summary-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="summaryInvoiceIdLabel"
+                               text="INV-0001"
+                               styleClass="summary-value"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <Label text="Payment Method"
+                               styleClass="summary-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="summaryPaymentMethodLabel"
+                               text="Cash"
+                               styleClass="summary-value"/>
+
+                    </HBox>
+
+                    <Separator styleClass="details-separator"/>
+
+                    <HBox alignment="CENTER_LEFT">
+
+                        <Label text="TOTAL AMOUNT PAID"
+                               styleClass="grand-total-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="amountPaidLabel"
+                               text="Rs. 0.00"
+                               styleClass="grand-total-value"/>
+
+                    </HBox>
+
+                </VBox>
+
+
+                <!-- Information -->
+
+                <HBox alignment="CENTER_LEFT"
+                      styleClass="information-box"
+                      spacing="10">
+
+                    <Label text="ⓘ"
+                           styleClass="information-icon"/>
+
+                    <Label text="This payment has been successfully recorded in the system."
+                           styleClass="information-text"
+                           wrapText="true"/>
+
+                </HBox>
+
+
+                <!-- Footer -->
+
+                <HBox alignment="CENTER_RIGHT"
+                      spacing="12"
+                      styleClass="details-footer">
+
+                    <Button text="Print Receipt"
+                            fx:id="printReceiptButton"
+                            styleClass="primary-button"/>
+
+                </HBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

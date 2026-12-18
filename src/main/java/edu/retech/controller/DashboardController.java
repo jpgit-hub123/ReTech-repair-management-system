@@ -630,10 +630,35 @@ public class DashboardController {
             );
             PaymentHistoryController controller = loader.getController();
             controller.setBackNavigation(this::openAllPayments);
+            controller.setPaymentDetailsNavigation(this::openPaymentDetails);
             pageContent.getChildren().setAll(invoiceDetailsPage);
             setActiveMenuItem(paymentHistoryButton);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Failed to load the requested UI.", e);
+        }
+    }
+
+    private void openPaymentDetails(PaymentDTO paymentDTO) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/edu/retech/view/PaymentDetails.fxml"
+                    )
+            );
+            Parent paymentDetailsPage = loader.load();
+            paymentDetailsPage.getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(
+                            "/edu/retech/css/PaymentDetails.css"
+                    )).toExternalForm()
+            );
+            PaymentDetailsController controller = loader.getController();
+            controller.setPaymentDetails(paymentDTO);
+            controller.setBackNavigation(this::openPaymentHistory);
+            pageContent.getChildren().setAll(paymentDetailsPage);
+            setActiveMenuItem(paymentHistoryButton);
+
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to load Payment Details UI.", e);
         }
     }
 
