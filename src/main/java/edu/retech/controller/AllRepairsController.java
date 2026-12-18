@@ -100,7 +100,7 @@ public class AllRepairsController {
 
     private int currentPage = 1;
 
-    private static final int PAGE_SIZE = 8;
+    private static final int PAGE_SIZE = 2;
 
     private static final Logger logger = Logger.getLogger(AllRepairsController.class.getName());
 

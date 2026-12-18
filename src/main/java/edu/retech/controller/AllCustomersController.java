@@ -57,7 +57,7 @@ public class AllCustomersController {
     private TableColumn<CustomerDTO, String> statusColumn;
 
     @FXML
-    private TableColumn<CustomerDTO, Void> actionsColumn;
+    private TableColumn<CustomerDTO, CustomerDTO> actionsColumn;
 
     @FXML
     private Label showingCountLabel;
@@ -176,6 +176,10 @@ public class AllCustomersController {
                 )
         );
 
+        actionsColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(
+                data.getValue()
+        ));
+
         actionsColumn.setCellFactory(column -> new TableCell<>() {
 
             private final Button viewButton = new Button("View");
@@ -185,7 +189,7 @@ public class AllCustomersController {
 
                 viewButton.setOnAction(event -> {
 
-                    CustomerDTO customer = getTableRow().getItem();
+                    CustomerDTO customer = getItem();
 
                     if (customer != null && customerDetailsNavigation != null) {
                         customerDetailsNavigation.accept(customer);
@@ -194,9 +198,9 @@ public class AllCustomersController {
             }
 
             @Override
-            protected void updateItem(Void item, boolean empty) {
+            protected void updateItem(CustomerDTO customerDTO, boolean empty) {
 
-                super.updateItem(item, empty);
+                super.updateItem(customerDTO, empty);
 
                 if (empty) {
                     setGraphic(null);

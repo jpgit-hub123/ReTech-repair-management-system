@@ -93,7 +93,7 @@ public class AllSparePartsController {
     private TableColumn<SparePartDTO, String> stockStatusColumn;
 
     @FXML
-    private TableColumn<SparePartDTO, Void> actionsColumn;
+    private TableColumn<SparePartDTO, SparePartDTO> actionsColumn;
 
     @FXML
     private Label showingCountLabel;
@@ -227,6 +227,9 @@ public class AllSparePartsController {
         );
         actionsColumn.setMinWidth(150);
         actionsColumn.setPrefWidth(170);
+        actionsColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(
+                data.getValue()
+        ));
         actionsColumn.setCellFactory(
                 column -> new TableCell<>() {
                     private final Button editButton = new Button("Edit");
@@ -243,7 +246,7 @@ public class AllSparePartsController {
                         editButton.getStyleClass().add("edit-button");
                         editButton.setOnAction(
                                 event -> {
-                                    SparePartDTO selectedSparePart = getTableRow().getItem();
+                                    SparePartDTO selectedSparePart = getItem();
                                     if (selectedSparePart != null && editPartNavigation != null) {
                                         editPartNavigation.accept(selectedSparePart);
                                     }
@@ -252,15 +255,15 @@ public class AllSparePartsController {
 
                         deleteButton.getStyleClass().add("delete-button");
                         deleteButton.setOnAction(event -> {
-                            SparePartDTO selectedSparePart = getTableRow().getItem();
+                            SparePartDTO selectedSparePart = getItem();
                             if (selectedSparePart != null) {
                                 handleDeleteSparePart(selectedSparePart);
                             }
                         });
                     }
                     @Override
-                    protected void updateItem(Void item, boolean empty) {
-                        super.updateItem(item, empty);
+                    protected void updateItem(SparePartDTO sparePartDTO, boolean empty) {
+                        super.updateItem(sparePartDTO, empty);
 
                         if (empty) {
                             setGraphic(null);
